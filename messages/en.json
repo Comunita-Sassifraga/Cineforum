@@ -84,7 +84,8 @@
     "limite": "You have already made all the suggestions you can.",
     "non_valido": "Check the fields and try again.",
     "non_autorizzato": "To do this, sign in first.",
-    "errore": "Something went wrong. Please try again shortly."
+    "errore": "Something went wrong. Please try again shortly.",
+    "fatto": "Done."
   },
   "presenza": {
     "titolo": "Were you in the room?",
@@ -135,5 +136,28 @@
     "valutazioni": "{n} ratings",
     "pochiVoti": "Few ratings: it enters the ranking with at least {min} ratings.",
     "vuota": "No film has been rated yet."
+  },
+  "amministrazione": {
+    "titolo": "Administration",
+    "proposteAttesa": "Suggestions to approve",
+    "nessunaProposta": "No suggestions waiting.",
+    "approva": "Approve",
+    "rifiuta": "Reject",
+    "filmApprovati": "Films in the running",
+    "ritira": "Withdraw",
+    "serate": "Evenings",
+    "votiTotali": "Votes: {n}",
+    "apriAlVoto": "Open for voting",
+    "giaVotabile": "Open for voting",
+    "oraInizio": "Start time (HH:MM, empty = all day)",
+    "luogo": "Place",
+    "salva": "Save",
+    "mostraCodice": "Show the attendance code",
+    "codiceTitolo": "Code to show in the room",
+    "persone": "Registered people",
+    "personaSenzaNome": "Person {id}",
+    "rimuovi": "Remove",
+    "confermaRimozione": "I confirm: remove this person and their votes",
+    "nessunaPersona": "Nobody registered yet."
   }
 }

@@ -1,6 +1,6 @@
 import type { Messaggi } from "@/lib/i18n";
 
-const BUONI = new Set(["votoOk", "votoTolto", "codiceOk", "valutazioneOk", "propostaOk", "inviato"]);
+const BUONI = new Set(["votoOk", "votoTolto", "codiceOk", "valutazioneOk", "propostaOk", "inviato", "fatto"]);
 
 /** Una riga con l'esito dell'ultima azione. Un codice sconosciuto non mostra nulla. */
 export function Esito({ codice, t }: { codice: string | undefined; t: Messaggi }) {

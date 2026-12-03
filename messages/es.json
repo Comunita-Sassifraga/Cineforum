@@ -84,7 +84,8 @@
     "limite": "Ya has hecho todas las propuestas que puedes.",
     "non_valido": "Revisa los campos e inténtalo de nuevo.",
     "non_autorizzato": "Para hacerlo, accede primero.",
-    "errore": "Algo no ha funcionado. Inténtalo de nuevo en un momento."
+    "errore": "Algo no ha funcionado. Inténtalo de nuevo en un momento.",
+    "fatto": "Hecho."
   },
   "presenza": {
     "titolo": "¿Estabas en la sala?",
@@ -135,5 +136,28 @@
     "valutazioni": "{n} puntuaciones",
     "pochiVoti": "Pocas puntuaciones: entra en la clasificación con al menos {min}.",
     "vuota": "Todavía no se ha puntuado ninguna película."
+  },
+  "amministrazione": {
+    "titolo": "Administración",
+    "proposteAttesa": "Propuestas por aprobar",
+    "nessunaProposta": "Ninguna propuesta en espera.",
+    "approva": "Aprobar",
+    "rifiuta": "Rechazar",
+    "filmApprovati": "Películas en juego",
+    "ritira": "Retirar",
+    "serate": "Sesiones",
+    "votiTotali": "Votos: {n}",
+    "apriAlVoto": "Abrir a la votación",
+    "giaVotabile": "Abierta a la votación",
+    "oraInizio": "Hora de inicio (HH:MM, vacío = todo el día)",
+    "luogo": "Lugar",
+    "salva": "Guardar",
+    "mostraCodice": "Mostrar el código de asistencia",
+    "codiceTitolo": "Código para mostrar en la sala",
+    "persone": "Personas registradas",
+    "personaSenzaNome": "Persona {id}",
+    "rimuovi": "Quitar",
+    "confermaRimozione": "Confirmo: quito a esta persona y sus votos",
+    "nessunaPersona": "Todavía no hay nadie registrado."
   }
 }

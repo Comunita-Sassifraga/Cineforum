@@ -84,7 +84,8 @@
     "limite": "Hai già fatto tutte le proposte che puoi.",
     "non_valido": "Controlla i campi e riprova.",
     "non_autorizzato": "Per farlo devi prima accedere.",
-    "errore": "Qualcosa non ha funzionato. Riprova tra poco."
+    "errore": "Qualcosa non ha funzionato. Riprova tra poco.",
+    "fatto": "Fatto."
   },
   "presenza": {
     "titolo": "Eri in sala?",
@@ -135,5 +136,28 @@
     "valutazioni": "{n} voti",
     "pochiVoti": "Pochi voti: entra in classifica con almeno {min} voti.",
     "vuota": "Nessun film è ancora stato votato."
+  },
+  "amministrazione": {
+    "titolo": "Amministrazione",
+    "proposteAttesa": "Proposte da approvare",
+    "nessunaProposta": "Nessuna proposta in attesa.",
+    "approva": "Approva",
+    "rifiuta": "Rifiuta",
+    "filmApprovati": "Film in gara",
+    "ritira": "Ritira",
+    "serate": "Serate",
+    "votiTotali": "Voti: {n}",
+    "apriAlVoto": "Apri al voto",
+    "giaVotabile": "Aperta al voto",
+    "oraInizio": "Ora d'inizio (HH:MM, vuoto = tutto il giorno)",
+    "luogo": "Luogo",
+    "salva": "Salva",
+    "mostraCodice": "Mostra il codice di presenza",
+    "codiceTitolo": "Codice da mostrare in sala",
+    "persone": "Persone iscritte",
+    "personaSenzaNome": "Persona {id}",
+    "rimuovi": "Rimuovi",
+    "confermaRimozione": "Confermo: tolgo questa persona e i suoi voti",
+    "nessunaPersona": "Nessuna persona iscritta."
   }
 }

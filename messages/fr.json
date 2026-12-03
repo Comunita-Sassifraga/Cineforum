@@ -84,7 +84,8 @@
     "limite": "Vous avez déjà fait toutes les propositions possibles.",
     "non_valido": "Vérifiez les champs et réessayez.",
     "non_autorizzato": "Pour cela, connectez-vous d'abord.",
-    "errore": "Quelque chose n'a pas fonctionné. Réessayez dans un instant."
+    "errore": "Quelque chose n'a pas fonctionné. Réessayez dans un instant.",
+    "fatto": "C'est fait."
   },
   "presenza": {
     "titolo": "Étiez-vous dans la salle ?",
@@ -135,5 +136,28 @@
     "valutazioni": "{n} notes",
     "pochiVoti": "Peu de notes : il entre au classement à partir de {min} notes.",
     "vuota": "Aucun film n'a encore été noté."
+  },
+  "amministrazione": {
+    "titolo": "Administration",
+    "proposteAttesa": "Propositions à approuver",
+    "nessunaProposta": "Aucune proposition en attente.",
+    "approva": "Approuver",
+    "rifiuta": "Refuser",
+    "filmApprovati": "Films en lice",
+    "ritira": "Retirer",
+    "serate": "Soirées",
+    "votiTotali": "Votes : {n}",
+    "apriAlVoto": "Ouvrir au vote",
+    "giaVotabile": "Ouverte au vote",
+    "oraInizio": "Heure de début (HH:MM, vide = toute la journée)",
+    "luogo": "Lieu",
+    "salva": "Enregistrer",
+    "mostraCodice": "Afficher le code de présence",
+    "codiceTitolo": "Code à montrer dans la salle",
+    "persone": "Personnes inscrites",
+    "personaSenzaNome": "Personne {id}",
+    "rimuovi": "Supprimer",
+    "confermaRimozione": "Je confirme : je supprime cette personne et ses votes",
+    "nessunaPersona": "Aucune personne inscrite."
   }
 }
