@@ -293,11 +293,14 @@ max_frequency = "5s"
 # that column to decide who is dormant: without this line it could close the
 # account of somebody who never stopped coming.
 # No timebox: a session that is being used is not a session to interrupt.
-[auth.sessions]
-# Force log out if the user has been inactive longer than the specified duration.
-# 720h = 30 days, the value of §10. Change it and DURATA_SESSIONE_GIORNI
-# together.
-inactivity_timeout = "720h"
+#
+# DISATTIVATO: il limite di inattività lato server esiste solo nei piani Pro di
+# Supabase (il piano gratuito risponde 402 a `config push`). Resta il limite del
+# cookie: lib/auth/cookie.ts lo scade dopo DURATA_SESSIONE_GIORNI senza visite e
+# lo rinnova a ogni visita. Con un piano Pro, riattiva queste righe (720h = 30
+# giorni, insieme a DURATA_SESSIONE_GIORNI).
+# [auth.sessions]
+# inactivity_timeout = "720h"
 
 # This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
 # [auth.hook.before_user_created]
@@ -441,3 +444,29 @@ enabled = true
 # formatted with uppercase keywords, indent 2, max width 180, trailing commas,
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
+
+# Impostazioni del progetto ONLINE. `supabase config push` le applica solo al
+# progetto con questo project_id; in locale restano quelle sopra.
+# La password SMTP (chiave API di Resend) non sta nel file: si legge dalla
+# variabile d'ambiente RESEND_API_KEY.
+[remotes.produzione]
+project_id = "olrscqrgmkufahfksmdp"
+
+[remotes.produzione.auth]
+site_url = "https://cineforum.sassifraga.org"
+additional_redirect_urls = ["https://cineforum.sassifraga.org"]
+
+# Email di accesso inviabili in un'ora da tutto il sito (con Resend, piano
+# gratuito: 100 al giorno e 3000 al mese). Il limite per persona e per indirizzo
+# è già nell'app (consenti_richiesta_link).
+[remotes.produzione.auth.rate_limit]
+email_sent = 60
+
+[remotes.produzione.auth.email.smtp]
+enabled = true
+host = "smtp.resend.com"
+port = 465
+user = "resend"
+pass = "env(RESEND_API_KEY)"
+admin_email = "noreply@cineforum.sassifraga.org"
+sender_name = "Cineforum Ronco Canavese"
