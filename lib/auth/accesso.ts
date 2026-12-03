@@ -8,6 +8,7 @@
  */
 
 import { MAX_LINK_PER_EMAIL_ORA, MAX_LINK_PER_RETE_ORA } from "@/config/limits";
+import type { Lingua } from "@/config/cineforum";
 import type { Client } from "@/lib/db/client";
 import { impronta, normalizzaEmail } from "./impronte";
 
@@ -27,6 +28,8 @@ export type RichiestaLink = {
   rete: string;
   /** Server-side secret for the fingerprints (never the same as any key). */
   chiaveImpronte: string;
+  /** Language of the email: passed to the provider as user data, read by the templates. */
+  lingua?: Lingua;
 };
 
 /**
@@ -50,7 +53,13 @@ export async function richiediLink(client: Client, richiesta: RichiestaLink): Pr
 
   // shouldCreateUser: registration and sign-in are one flow (§6.1). The
   // profile row is created by the database when the link is used, not now.
-  const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  const { error } = await client.auth.signInWithOtp({
+    email,
+    options: {
+      shouldCreateUser: true,
+      ...(richiesta.lingua ? { data: { lingua: richiesta.lingua } } : {}),
+    },
+  });
   if (error) return "ERRORE";
   return "INVIATO";
 }

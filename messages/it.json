@@ -1,0 +1,31 @@
+{
+  "app": {
+    "nome": "Cineforum Ronco Canavese",
+    "nomeBreve": "Cineforum"
+  },
+  "intestazione": {
+    "calendario": "Calendario",
+    "classifica": "Classifica",
+    "proponi": "Proponi un film",
+    "accedi": "Accedi",
+    "esci": "Esci",
+    "impostazioni": "Impostazioni"
+  },
+  "accesso": {
+    "titolo": "Entra nel Cineforum",
+    "spiegazione": "Scrivi il tuo indirizzo email: ti mandiamo un link per entrare, senza password.",
+    "etichettaEmail": "Il tuo indirizzo email",
+    "pulsante": "Mandami il link",
+    "inviato": "Se l'indirizzo è corretto, ti abbiamo mandato un link. Vale {minuti} minuti e si usa una volta sola.",
+    "emailNonValida": "Questo non sembra un indirizzo email. Controlla e riprova.",
+    "errore": "Non siamo riusciti a mandare il link. Riprova tra poco."
+  },
+  "lingua": {
+    "etichetta": "Lingua",
+    "cambia": "Cambia lingua"
+  },
+  "pieDiPagina": {
+    "organizzatori": "Un servizio di Comunità Sassifraga APS",
+    "privacy": "Informativa privacy"
+  }
+}

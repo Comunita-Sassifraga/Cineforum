@@ -237,15 +237,16 @@ otp_length = 6
 # config/limits.ts. tests/accesso.test.ts asserts the two agree.
 otp_expiry = 900
 
-# Sign-in emails, in Italian (SPEC §6.1, §13.9). `confirmation` goes to a
+# Sign-in emails, in four languages (italiano, français, English, español).
+# `confirmation` goes to a
 # first-time address, `magic_link` to a known one; same wording, different
 # link type. `supabase config push` sends these to the linked project.
 [auth.email.template.confirmation]
-subject = "Il tuo link per entrare in Wild Working"
+subject = "Cineforum Ronco Canavese: accesso · connexion · sign in · acceso"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.magic_link]
-subject = "Il tuo link per entrare in Wild Working"
+subject = "Cineforum Ronco Canavese: accesso · connexion · sign in · acceso"
 content_path = "./supabase/templates/magic_link.html"
 
 # Use a production-ready SMTP server

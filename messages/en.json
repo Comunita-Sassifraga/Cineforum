@@ -1,0 +1,31 @@
+{
+  "app": {
+    "nome": "Ronco Canavese Film Club",
+    "nomeBreve": "Film Club"
+  },
+  "intestazione": {
+    "calendario": "Calendar",
+    "classifica": "Ranking",
+    "proponi": "Suggest a film",
+    "accedi": "Sign in",
+    "esci": "Sign out",
+    "impostazioni": "Settings"
+  },
+  "accesso": {
+    "titolo": "Join the Film Club",
+    "spiegazione": "Enter your email address: we send you a link to sign in, no password needed.",
+    "etichettaEmail": "Your email address",
+    "pulsante": "Send me the link",
+    "inviato": "If the address is correct, we have sent you a link. It is valid for {minuti} minutes and works once.",
+    "emailNonValida": "This does not look like an email address. Please check and try again.",
+    "errore": "We could not send the link. Please try again shortly."
+  },
+  "lingua": {
+    "etichetta": "Language",
+    "cambia": "Change language"
+  },
+  "pieDiPagina": {
+    "organizzatori": "A service of Comunità Sassifraga APS",
+    "privacy": "Privacy notice"
+  }
+}

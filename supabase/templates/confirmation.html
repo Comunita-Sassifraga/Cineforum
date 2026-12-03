@@ -1,9 +1,35 @@
-<!-- Sign-in link for a first-time address — SPEC §6.1 point 4. The wording
-     is the same as magic_link.html; only the link type differs. Opening it
-     creates the profile with the email and nothing else (rule 17). -->
+<!-- Link di accesso per un indirizzo nuovo: stesse parole, tipo di link diverso.
+     La lingua arriva come dato dell'utente (lib/auth/accesso.ts → options.data.lingua)
+     ed è letta senza errori anche quando manca: in quel caso si scrive in italiano.
+     "15 minuti" riflette VALIDITA_LINK_MINUTI in config/limits.ts e otp_expiry in config.toml:
+     tests/modelli-email.test.ts controlla che coincidano. -->
+{{ $lingua := "it" }}{{ if .Data }}{{ if .Data.lingua }}{{ $lingua = .Data.lingua }}{{ end }}{{ end }}
+{{ if eq $lingua "fr" }}
+<p>Bonjour,</p>
+<p>voici le lien pour entrer dans le ciné-club de Ronco Canavese, le ciné-club de la communauté :</p>
+<p><a href="{{ .SiteURL }}/auth/conferma?token_hash={{ .TokenHash }}&amp;type=signup">Entrer</a></p>
+<p>Le lien est valable 15 minutes et ne sert qu'une fois. S'il a expiré, demandez-en un autre depuis la page de connexion.</p>
+<p>Si ce n'est pas vous qui avez demandé ce lien, ignorez cet e-mail : sans l'ouvrir, personne ne peut entrer.</p>
+<p>Comunità Sassifraga APS</p>
+{{ else if eq $lingua "en" }}
+<p>Hello,</p>
+<p>here is the link to join the Ronco Canavese Film Club, the community film club:</p>
+<p><a href="{{ .SiteURL }}/auth/conferma?token_hash={{ .TokenHash }}&amp;type=signup">Sign in</a></p>
+<p>The link is valid for 15 minutes and works once. If it has expired, ask for another one from the sign-in page.</p>
+<p>If you did not ask for this link, ignore this email: nobody can sign in without opening it.</p>
+<p>Comunità Sassifraga APS</p>
+{{ else if eq $lingua "es" }}
+<p>Hola,</p>
+<p>aquí tienes el enlace para entrar en el Cineclub de Ronco Canavese, el cineclub de la comunidad:</p>
+<p><a href="{{ .SiteURL }}/auth/conferma?token_hash={{ .TokenHash }}&amp;type=signup">Entrar</a></p>
+<p>El enlace vale 15 minutos y se usa una sola vez. Si ha caducado, pide otro desde la página de acceso.</p>
+<p>Si no has pedido tú este enlace, ignora este correo: sin abrirlo nadie puede entrar.</p>
+<p>Comunità Sassifraga APS</p>
+{{ else }}
 <p>Ciao,</p>
-<p>ecco il link per entrare in Wild Working, il servizio di prenotazione degli spazi di coworking della Valle Soana:</p>
+<p>ecco il link per entrare nel Cineforum di Ronco Canavese, il cineforum della comunità:</p>
 <p><a href="{{ .SiteURL }}/auth/conferma?token_hash={{ .TokenHash }}&amp;type=signup">Entra</a></p>
 <p>Il link vale 15 minuti e si usa una volta sola. Se è scaduto, chiedine un altro dalla pagina di accesso.</p>
-<p>Se non hai chiesto tu questo link, ignora questa email: senza aprirlo nessuno può entrare e nessun profilo viene creato.</p>
+<p>Se non hai chiesto tu questo link, ignora questa email: senza aprirlo nessuno può entrare.</p>
 <p>Comunità Sassifraga APS</p>
+{{ end }}

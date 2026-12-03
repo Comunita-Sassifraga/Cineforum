@@ -1,0 +1,31 @@
+{
+  "app": {
+    "nome": "Ciné-club de Ronco Canavese",
+    "nomeBreve": "Ciné-club"
+  },
+  "intestazione": {
+    "calendario": "Calendrier",
+    "classifica": "Classement",
+    "proponi": "Proposer un film",
+    "accedi": "Se connecter",
+    "esci": "Se déconnecter",
+    "impostazioni": "Réglages"
+  },
+  "accesso": {
+    "titolo": "Entrer dans le ciné-club",
+    "spiegazione": "Écrivez votre adresse e-mail : nous vous envoyons un lien pour entrer, sans mot de passe.",
+    "etichettaEmail": "Votre adresse e-mail",
+    "pulsante": "Envoyez-moi le lien",
+    "inviato": "Si l'adresse est correcte, nous vous avons envoyé un lien. Il est valable {minuti} minutes et ne sert qu'une fois.",
+    "emailNonValida": "Ceci ne ressemble pas à une adresse e-mail. Vérifiez et réessayez.",
+    "errore": "Nous n'avons pas pu envoyer le lien. Réessayez dans un instant."
+  },
+  "lingua": {
+    "etichetta": "Langue",
+    "cambia": "Changer de langue"
+  },
+  "pieDiPagina": {
+    "organizzatori": "Un service de Comunità Sassifraga APS",
+    "privacy": "Politique de confidentialité"
+  }
+}
