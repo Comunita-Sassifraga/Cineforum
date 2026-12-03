@@ -85,7 +85,8 @@
     "non_valido": "Controlla i campi e riprova.",
     "non_autorizzato": "Per farlo devi prima accedere.",
     "errore": "Qualcosa non ha funzionato. Riprova tra poco.",
-    "fatto": "Fatto."
+    "fatto": "Fatto.",
+    "nome_non_valido": "Il nome non può avere indirizzi, link o più di 40 caratteri."
   },
   "presenza": {
     "titolo": "Eri in sala?",
@@ -159,5 +160,20 @@
     "rimuovi": "Rimuovi",
     "confermaRimozione": "Confermo: tolgo questa persona e i suoi voti",
     "nessunaPersona": "Nessuna persona iscritta."
+  },
+  "impostazioni": {
+    "titolo": "Impostazioni",
+    "nomeTitolo": "Il tuo nome pubblico",
+    "nomeSpiegazione": "Facoltativo. Compare accanto alle tue proposte solo se, proponendo, scegli di mostrarlo. Lascia vuoto per toglierlo.",
+    "etichettaNome": "Nome pubblico (al massimo 40 caratteri)",
+    "salvaNome": "Salva il nome",
+    "linguaTitolo": "Lingua",
+    "linguaSpiegazione": "È anche la lingua delle email che ti mandiamo.",
+    "cancellaTitolo": "Cancella il mio account",
+    "cancellaSpiegazione": "Togliamo il tuo indirizzo email, i tuoi voti, le presenze e le valutazioni. Le proposte già approvate restano, senza il tuo nome. Non si può annullare.",
+    "confermaCancella": "Ho capito: voglio cancellare il mio account",
+    "pulsanteCancella": "Cancella il mio account",
+    "accedi": "Accedi per cambiare le impostazioni.",
+    "amministrazione": "Pannello di amministrazione"
   }
 }

@@ -85,7 +85,8 @@
     "non_valido": "Vérifiez les champs et réessayez.",
     "non_autorizzato": "Pour cela, connectez-vous d'abord.",
     "errore": "Quelque chose n'a pas fonctionné. Réessayez dans un instant.",
-    "fatto": "C'est fait."
+    "fatto": "C'est fait.",
+    "nome_non_valido": "Le nom ne peut contenir ni adresse, ni lien, ni plus de 40 caractères."
   },
   "presenza": {
     "titolo": "Étiez-vous dans la salle ?",
@@ -159,5 +160,20 @@
     "rimuovi": "Supprimer",
     "confermaRimozione": "Je confirme : je supprime cette personne et ses votes",
     "nessunaPersona": "Aucune personne inscrite."
+  },
+  "impostazioni": {
+    "titolo": "Paramètres",
+    "nomeTitolo": "Votre nom public",
+    "nomeSpiegazione": "Facultatif. Il apparaît à côté de vos propositions seulement si, en proposant, vous choisissez de l'afficher. Laissez vide pour l'enlever.",
+    "etichettaNome": "Nom public (40 caractères au maximum)",
+    "salvaNome": "Enregistrer le nom",
+    "linguaTitolo": "Langue",
+    "linguaSpiegazione": "C'est aussi la langue des e-mails que nous vous envoyons.",
+    "cancellaTitolo": "Supprimer mon compte",
+    "cancellaSpiegazione": "Nous supprimons votre adresse e-mail, vos votes, vos présences et vos notes. Les propositions déjà approuvées restent, sans votre nom. Impossible d'annuler.",
+    "confermaCancella": "J'ai compris : je veux supprimer mon compte",
+    "pulsanteCancella": "Supprimer mon compte",
+    "accedi": "Connectez-vous pour changer les paramètres.",
+    "amministrazione": "Panneau d'administration"
   }
 }

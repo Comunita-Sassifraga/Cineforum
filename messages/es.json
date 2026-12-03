@@ -85,7 +85,8 @@
     "non_valido": "Revisa los campos e inténtalo de nuevo.",
     "non_autorizzato": "Para hacerlo, accede primero.",
     "errore": "Algo no ha funcionado. Inténtalo de nuevo en un momento.",
-    "fatto": "Hecho."
+    "fatto": "Hecho.",
+    "nome_non_valido": "El nombre no puede contener direcciones, enlaces ni más de 40 caracteres."
   },
   "presenza": {
     "titolo": "¿Estabas en la sala?",
@@ -159,5 +160,20 @@
     "rimuovi": "Quitar",
     "confermaRimozione": "Confirmo: quito a esta persona y sus votos",
     "nessunaPersona": "Todavía no hay nadie registrado."
+  },
+  "impostazioni": {
+    "titolo": "Ajustes",
+    "nomeTitolo": "Tu nombre público",
+    "nomeSpiegazione": "Opcional. Aparece junto a tus propuestas solo si, al proponer, eliges mostrarlo. Déjalo vacío para quitarlo.",
+    "etichettaNome": "Nombre público (40 caracteres como máximo)",
+    "salvaNome": "Guardar el nombre",
+    "linguaTitolo": "Idioma",
+    "linguaSpiegazione": "Es también el idioma de los correos que te enviamos.",
+    "cancellaTitolo": "Borrar mi cuenta",
+    "cancellaSpiegazione": "Quitamos tu correo, tus votos, asistencias y puntuaciones. Las propuestas ya aprobadas se quedan, sin tu nombre. No se puede deshacer.",
+    "confermaCancella": "Lo entiendo: quiero borrar mi cuenta",
+    "pulsanteCancella": "Borrar mi cuenta",
+    "accedi": "Accede para cambiar los ajustes.",
+    "amministrazione": "Panel de administración"
   }
 }

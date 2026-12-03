@@ -85,7 +85,8 @@
     "non_valido": "Check the fields and try again.",
     "non_autorizzato": "To do this, sign in first.",
     "errore": "Something went wrong. Please try again shortly.",
-    "fatto": "Done."
+    "fatto": "Done.",
+    "nome_non_valido": "The name cannot contain addresses, links or more than 40 characters."
   },
   "presenza": {
     "titolo": "Were you in the room?",
@@ -159,5 +160,20 @@
     "rimuovi": "Remove",
     "confermaRimozione": "I confirm: remove this person and their votes",
     "nessunaPersona": "Nobody registered yet."
+  },
+  "impostazioni": {
+    "titolo": "Settings",
+    "nomeTitolo": "Your public name",
+    "nomeSpiegazione": "Optional. It appears next to your suggestions only if you choose to show it when suggesting. Leave empty to remove it.",
+    "etichettaNome": "Public name (40 characters at most)",
+    "salvaNome": "Save the name",
+    "linguaTitolo": "Language",
+    "linguaSpiegazione": "It is also the language of the emails we send you.",
+    "cancellaTitolo": "Delete my account",
+    "cancellaSpiegazione": "We remove your email address, your votes, attendance and ratings. Suggestions already approved stay, without your name. This cannot be undone.",
+    "confermaCancella": "I understand: I want to delete my account",
+    "pulsanteCancella": "Delete my account",
+    "accedi": "Sign in to change the settings.",
+    "amministrazione": "Administration panel"
   }
 }
