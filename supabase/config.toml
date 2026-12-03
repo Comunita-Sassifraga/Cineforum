@@ -441,3 +441,23 @@ enabled = true
 # formatted with uppercase keywords, indent 2, max width 180, trailing commas,
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
+
+# Impostazioni del progetto ONLINE. `supabase config push` le applica solo al
+# progetto con questo project_id; in locale restano quelle sopra.
+# La password SMTP (chiave API di Resend) non sta nel file: si legge dalla
+# variabile d'ambiente RESEND_API_KEY.
+[remotes.produzione]
+project_id = "olrscqrgmkufahfksmdp"
+
+[remotes.produzione.auth]
+site_url = "https://cineforum.sassifraga.org"
+additional_redirect_urls = ["https://cineforum.sassifraga.org"]
+
+[remotes.produzione.auth.email.smtp]
+enabled = true
+host = "smtp.resend.com"
+port = 465
+user = "resend"
+pass = "env(RESEND_API_KEY)"
+admin_email = "cineforum@mail.sassifraga.org"
+sender_name = "Cineforum Ronco Canavese"
