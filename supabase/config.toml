@@ -456,6 +456,12 @@ project_id = "olrscqrgmkufahfksmdp"
 site_url = "https://cineforum.sassifraga.org"
 additional_redirect_urls = ["https://cineforum.sassifraga.org"]
 
+# Email di accesso inviabili in un'ora da tutto il sito (con Resend, piano
+# gratuito: 100 al giorno e 3000 al mese). Il limite per persona e per indirizzo
+# è già nell'app (consenti_richiesta_link).
+[remotes.produzione.auth.rate_limit]
+email_sent = 60
+
 [remotes.produzione.auth.email.smtp]
 enabled = true
 host = "smtp.resend.com"
