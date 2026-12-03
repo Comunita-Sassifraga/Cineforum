@@ -1,0 +1,11 @@
+<!-- Sign-in link for a person who already has a profile — SPEC §6.1.
+     Plain and unhurried, like the site (§13.9). The link carries the token
+     hash and is verified server-side by app/auth/conferma/route.ts.
+     "15 minuti" mirrors VALIDITA_LINK_MINUTI in config/limits.ts and
+     otp_expiry in config.toml: tests/accesso.test.ts checks they agree. -->
+<p>Ciao,</p>
+<p>ecco il link per entrare in Wild Working, il servizio di prenotazione degli spazi di coworking della Valle Soana:</p>
+<p><a href="{{ .SiteURL }}/auth/conferma?token_hash={{ .TokenHash }}&amp;type=magiclink">Entra</a></p>
+<p>Il link vale 15 minuti e si usa una volta sola. Se è scaduto, chiedine un altro dalla pagina di accesso.</p>
+<p>Se non hai chiesto tu questo link, ignora questa email: senza aprirlo nessuno può entrare.</p>
+<p>Comunità Sassifraga APS</p>

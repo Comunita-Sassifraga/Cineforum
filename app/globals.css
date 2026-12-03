@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* The stock breakpoints (sm, md, lg…) survive the config below: clear them,
+   so that `grande:` from the tokens is the only one (§13.4). */
+@theme {
+  --breakpoint-*: initial;
+}
+
+@config "../tailwind.config.ts";
+
+/*
+ * Base rules — SPEC §13. Written with @apply on the token classes, so that
+ * every value comes from config/tokens.ts through tailwind.config.ts
+ * (CLAUDE.md rule 12): no literal here. Values from the config are inlined
+ * by Tailwind, not exposed as CSS variables, which is why @apply is used
+ * instead of var().
+ */
+@layer base {
+  html {
+    color-scheme: light;
+    @apply bg-sfondo text-testo;
+  }
+
+  /* Body size goes on body, not html: rem units stay relative to the
+     browser's root size, so system text zoom (§13.7) keeps working. */
+  body {
+    @apply text-corpo;
+  }
+
+  /* Links: verde-testo, always underlined (§13.6). On a Stile 2 block a
+     component sets text-testo instead: verde-testo on verde is 2.6:1. */
+  a {
+    @apply text-verde-testo underline;
+  }
+
+  /* Every keyboard-focusable element shows an outline (§13.7). */
+  :focus-visible {
+    @apply outline-fuoco outline-testo outline-offset-fuoco;
+  }
+
+  /*
+   * Printing the cards of SPEC §15.9. The only screen in the app meant to
+   * reach paper is the one that prints the invite cards, and a sheet of
+   * cards that has to be cut up has no room for the site header and footer.
+   *
+   * A screen that prints marks its block `data-stampa`; on paper, the
+   * sections of the body that do not contain it go away. Everything else on
+   * that page hides itself with `print:hidden`, which is nearer to what it
+   * describes. No other page carries the attribute, so no other page
+   * prints any differently than it did before.
+   */
+  @media print {
+    body:has([data-stampa]) > *:not(:has([data-stampa])) {
+      display: none;
+    }
+  }
+}
