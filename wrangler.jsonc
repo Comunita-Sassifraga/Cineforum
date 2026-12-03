@@ -13,6 +13,9 @@
 	// Next). Senza, il programma pesa 2 683 KiB compressi, sotto il limite di
 	// 3 MB del piano gratuito.
 	"minify": false,
+	// Registri dell'applicazione: senza, un errore dentro una pagina non lascia
+	// nessuna traccia nel pannello di Cloudflare (Observability).
+	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } },
 	// Indirizzo pubblico, usato nei link delle email e dalla pulizia notturna.
 	"vars": { "URL_APP": "https://cineforum.sassifraga.org" },
 	// Collega il sito al dominio: Cloudflare crea da solo il record DNS e il
