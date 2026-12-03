@@ -53,3 +53,8 @@ export function calcolaProgramma(serate: SerataIn[], film: FilmIn[], voti: VotoI
       return { serataId: s.id, filmId: vincitore?.id ?? null, conteggi };
     });
 }
+
+/** Il film che il programma dà a una serata, o null se la serata è vuota o non esiste. */
+export function filmDellaSerata(programma: VoceProgramma[], serataId: string): string | null {
+  return programma.find((v) => v.serataId === serataId)?.filmId ?? null;
+}

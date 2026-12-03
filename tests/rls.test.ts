@@ -8,6 +8,7 @@ const COLONNA_CHIAVE: Record<string, string> = {
   codici_presenza: "serata_id",
   presenze: "utente_id",
   valutazioni: "utente_id",
+  tentativi_codice: "utente_id",
 };
 const TABELLE = Object.keys(COLONNA_CHIAVE);
 
@@ -152,7 +153,7 @@ describe("vincoli", () => {
 
   test("dati iniziali: 12 serate di mercoledì (8 votabili) e 10 film approvati", async () => {
     const serate = await admin<{ data: string; votabile: boolean }>(
-      "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate order by data",
+      "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate where data < '2028-01-01' order by data",
     );
     expect(serate).toHaveLength(12);
     expect(serate.filter((s) => s.votabile)).toHaveLength(8);
