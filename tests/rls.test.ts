@@ -127,8 +127,16 @@ describe("viste pubbliche", () => {
     const [riga] = await come("anon", null, (q) =>
       q<{ media: string; valutazioni: string }>("select media, valutazioni from public.classifica_pubblica where film_id = $1", [film]),
     );
-    expect(Number(riga.valutazioni)).toBe(2);
-    expect(Number(riga.media)).toBeCloseTo(7.5, 5);
+    // Gli altri file di prova votano lo stesso film nello stesso database:
+    // il confronto è con ciò che le valutazioni contengono davvero, non con
+    // un numero fisso.
+    const [vero] = await admin<{ media: string; valutazioni: string }>(
+      "select avg(voto) as media, count(*) as valutazioni from public.valutazioni where film_id = $1",
+      [film],
+    );
+    expect(Number(riga.valutazioni)).toBe(Number(vero.valutazioni));
+    expect(Number(riga.valutazioni)).toBeGreaterThanOrEqual(2);
+    expect(Number(riga.media)).toBeCloseTo(Number(vero.media), 5);
   });
 });
 

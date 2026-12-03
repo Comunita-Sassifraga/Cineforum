@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { colori } from "@/config/tokens";
 import { linguaCorrente } from "@/lib/lingua-corrente";
 import { messaggi } from "@/lib/i18n";
+import { RegistraCopiaLocale } from "@/components/RegistraCopiaLocale";
 import { Intestazione } from "@/components/Intestazione";
 import { SelettoreLingua } from "@/components/SelettoreLingua";
 import { URL_INFORMATIVA_PRIVACY } from "@/config/limits";
@@ -11,7 +12,14 @@ import { inclusiveSans } from "./font";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: messaggi(await linguaCorrente()).app.nome };
+  const t = messaggi(await linguaCorrente());
+  return {
+    title: t.app.nome,
+    description: t.app.descrizione,
+    // L'iPhone ignora le icone del manifesto e prende solo questa.
+    icons: { icon: "/icona-192.png", apple: "/icona-apple-180.png" },
+    appleWebApp: { capable: true, title: t.app.nomeBreve, statusBarStyle: "default" },
+  };
 }
 
 export const viewport: Viewport = { themeColor: colori.sfondo };
@@ -23,6 +31,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={lingua} className={inclusiveSans.variable}>
       <body className="flex min-h-dvh flex-col">
+        <RegistraCopiaLocale />
         <Intestazione t={t} connesso={connesso} />
         <main className="mx-auto w-full max-w-contenuto flex-1 px-4 py-10">{children}</main>
         <footer className="mx-auto flex w-full max-w-contenuto flex-col gap-4 px-4 pb-8">

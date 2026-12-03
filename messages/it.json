@@ -1,7 +1,8 @@
 {
   "app": {
     "nome": "Cineforum Ronco Canavese",
-    "nomeBreve": "Cineforum"
+    "nomeBreve": "Cineforum",
+    "descrizione": "Il cineforum della comunità di Ronco Canavese: scegli i film, vota e dai il tuo voto dopo la proiezione."
   },
   "intestazione": {
     "calendario": "Calendario",
@@ -175,5 +176,10 @@
     "pulsanteCancella": "Cancella il mio account",
     "accedi": "Accedi per cambiare le impostazioni.",
     "amministrazione": "Pannello di amministrazione"
+  },
+  "senzaCollegamento": {
+    "titolo": "Senza collegamento",
+    "testo": "Non c'è connessione. Il calendario che avevi già aperto resta qui da leggere; per votare, proporre o dare un voto serve la connessione.",
+    "riprova": "Riprova"
   }
 }

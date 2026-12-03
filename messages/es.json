@@ -1,7 +1,8 @@
 {
   "app": {
     "nome": "Cineclub de Ronco Canavese",
-    "nomeBreve": "Cineclub"
+    "nomeBreve": "Cineclub",
+    "descrizione": "El cineclub de la comunidad de Ronco Canavese: elige las películas, vota y puntúa después de la proyección."
   },
   "intestazione": {
     "calendario": "Calendario",
@@ -175,5 +176,10 @@
     "pulsanteCancella": "Borrar mi cuenta",
     "accedi": "Accede para cambiar los ajustes.",
     "amministrazione": "Panel de administración"
+  },
+  "senzaCollegamento": {
+    "titolo": "Sin conexión",
+    "testo": "No hay conexión. El calendario que ya habías abierto sigue aquí para leerlo; para votar, proponer o puntuar hace falta conexión.",
+    "riprova": "Reintentar"
   }
 }
