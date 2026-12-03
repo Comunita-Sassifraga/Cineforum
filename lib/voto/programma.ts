@@ -58,3 +58,10 @@ export function calcolaProgramma(serate: SerataIn[], film: FilmIn[], voti: VotoI
 export function filmDellaSerata(programma: VoceProgramma[], serataId: string): string | null {
   return programma.find((v) => v.serataId === serataId)?.filmId ?? null;
 }
+
+/** Il film ha già vinto una serata precedente a questa? Allora non può più concorrere. */
+export function vintoPrima(programma: VoceProgramma[], serataId: string, filmId: string): boolean {
+  const posizione = programma.findIndex((v) => v.serataId === serataId);
+  if (posizione < 0) return false;
+  return programma.slice(0, posizione).some((v) => v.filmId === filmId);
+}

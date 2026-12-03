@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { calcolaProgramma, type FilmIn, type SerataIn, type VotoIn } from "@/lib/voto/programma";
+import { calcolaProgramma, vintoPrima, type FilmIn, type SerataIn, type VotoIn } from "@/lib/voto/programma";
 
 const serata = (id: string, data: string, filmAssegnatoId: string | null = null, votabile = true): SerataIn => ({
   id, data, votabile, filmAssegnatoId,
@@ -63,5 +63,30 @@ describe("esito del voto", () => {
     const f = [film("A", 1), film("B", 2, "in_attesa"), film("C", 3, "rifiutato")];
     const p = calcolaProgramma([serata("s1", "2027-01-20", "A")], f, voti("s1", "B", "C", "C"));
     expect(p[0].filmId).toBe("A");
+  });
+});
+
+describe("film già in programma", () => {
+  const programma = calcolaProgramma(
+    [serata("s1", "2027-01-20", "A"), serata("s2", "2027-02-03", "B"), serata("s3", "2027-02-17", "C")],
+    FILM,
+    [],
+  );
+
+  test("un film vinto in una serata precedente è già in programma", () => {
+    expect(vintoPrima(programma, "s2", "A")).toBe(true);
+    expect(vintoPrima(programma, "s3", "A")).toBe(true);
+    expect(vintoPrima(programma, "s3", "B")).toBe(true);
+  });
+
+  test("il film della serata stessa, delle serate seguenti o mai vinto non lo è", () => {
+    expect(vintoPrima(programma, "s1", "A")).toBe(false);
+    expect(vintoPrima(programma, "s1", "B")).toBe(false);
+    expect(vintoPrima(programma, "s2", "C")).toBe(false);
+    expect(vintoPrima(programma, "s2", "Z")).toBe(false);
+  });
+
+  test("una serata sconosciuta non dà nulla per vinto", () => {
+    expect(vintoPrima(programma, "nessuna", "A")).toBe(false);
   });
 });

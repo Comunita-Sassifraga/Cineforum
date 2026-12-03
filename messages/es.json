@@ -18,7 +18,8 @@
     "pulsante": "Envíame el enlace",
     "inviato": "Si la dirección es correcta, te hemos enviado un enlace. Vale {minuti} minutos y se usa una sola vez.",
     "emailNonValida": "Esto no parece un correo electrónico. Revísalo e inténtalo de nuevo.",
-    "errore": "No hemos podido enviar el enlace. Inténtalo de nuevo en un momento."
+    "errore": "No hemos podido enviar el enlace. Inténtalo de nuevo en un momento.",
+    "linkNonValido": "El enlace no es válido o ha caducado. Pide otro más abajo."
   },
   "lingua": {
     "etichetta": "Idioma",
@@ -27,5 +28,112 @@
   "pieDiPagina": {
     "organizzatori": "Un servicio de Comunità Sassifraga APS",
     "privacy": "Política de privacidad"
+  },
+  "categorie": {
+    "montagna": "Montaña",
+    "mondo": "De todo el mundo",
+    "bambini": "Para niños"
+  },
+  "calendario": {
+    "titolo": "Calendario del cineclub",
+    "introduzione": "Un miércoles por la noche de cada dos, de enero a junio. Puedes cambiar la película de una sesión votando hasta 7 días antes.",
+    "daDecidere": "Por decidir: ya veremos",
+    "votoChiuso": "Votación cerrada",
+    "chiudeStanotte": "Hoy aún se vota: cierra esta noche a medianoche",
+    "chiudeTra": "Se vota aún durante {giorni} días",
+    "nessunFilm": "Ninguna película",
+    "alleOre": "a las {ora}",
+    "apri": "Ver las películas y votar"
+  },
+  "serata": {
+    "titolo": "Sesión del {data}",
+    "indietro": "← Volver al calendario",
+    "candidati": "Las películas en juego",
+    "voti": "Votos: {voti}",
+    "votaQuesto": "Voto esta",
+    "haiVotato": "Es la película que has votado",
+    "togliVoto": "Quitar mi voto",
+    "giaInProgramma": "Ya programada en otra sesión",
+    "inTesta": "En cabeza",
+    "votoChiuso": "La votación de esta sesión está cerrada.",
+    "daDecidereTesto": "Esta sesión se decidirá más adelante.",
+    "accediPerVotare": "Accede para votar",
+    "propostaInvito": "¿No encuentras la película que quieres?",
+    "proponiLink": "Proponer una película",
+    "meta": "{paese}, {anno}",
+    "proposto": "Propuesta de {nome}",
+    "scheda": "Ficha de la película",
+    "nessunCandidato": "Todavía no hay películas entre las que elegir."
+  },
+  "esiti": {
+    "votoOk": "Voto registrado.",
+    "votoTolto": "Voto retirado.",
+    "chiuso": "La votación de esta sesión está cerrada.",
+    "serata_non_votabile": "En esta sesión no se vota.",
+    "film_non_votabile": "Esta película no está en juego.",
+    "codiceOk": "Asistencia registrada. Ya puedes puntuar la película.",
+    "codice_errato": "El código no es correcto. Revisa el que se muestra en la sala.",
+    "fuori_orario": "El código solo se puede introducir la noche de la proyección, desde el comienzo.",
+    "troppi_tentativi": "Demasiados intentos fallidos. Inténtalo de nuevo dentro de una hora.",
+    "valutazioneOk": "Gracias, tu puntuación está registrada.",
+    "non_presente": "Para puntuar la película, introduce antes el código de la sesión.",
+    "voto_non_valido": "Elige una puntuación del 1 al 10.",
+    "chiusa": "Ya ha pasado el tiempo para dar o cambiar la puntuación.",
+    "senza_film": "Todavía no hay película para esta sesión.",
+    "propostaOk": "¡Gracias! Tu propuesta espera la aprobación de Comunità Sassifraga.",
+    "limite": "Ya has hecho todas las propuestas que puedes.",
+    "non_valido": "Revisa los campos e inténtalo de nuevo.",
+    "non_autorizzato": "Para hacerlo, accede primero.",
+    "errore": "Algo no ha funcionado. Inténtalo de nuevo en un momento."
+  },
+  "presenza": {
+    "titolo": "¿Estabas en la sala?",
+    "spiegazione": "La noche de la proyección, escribe el código que se muestra en la sala.",
+    "etichettaCodice": "Código de la sesión",
+    "pulsante": "Confirmar que estuve",
+    "valutaTitolo": "¿Qué puntuación das a la película?",
+    "valutaSpiegazione": "De 1 (malísima) a 10 (buenísima). Puedes cambiarla durante {giorni} días.",
+    "etichettaVoto": "Tu puntuación, de 1 a 10",
+    "pulsanteVoto": "Guardar la puntuación",
+    "tuoVoto": "Tu puntuación: {voto}",
+    "accediPerValutare": "Accede para decir que estuviste y puntuar la película."
+  },
+  "proponi": {
+    "titolo": "Proponer una película",
+    "spiegazione": "Escribe la película que te gustaría ver. Comunità Sassifraga la revisa antes de que aparezca.",
+    "rimaste": "Aún puedes hacer {n} propuestas.",
+    "finite": "Has usado todas tus propuestas.",
+    "accediPrima": "Para proponer una película, accede primero.",
+    "campoTitolo": "Título",
+    "campoAnno": "Año",
+    "campoPaese": "País",
+    "campoMotivazione": "¿Por qué la propones?",
+    "campoCategoria": "Tema",
+    "campoLink": "Enlace a la ficha (opcional)",
+    "campoMostraNome": "Mostrar mi nombre público junto a la propuesta",
+    "invia": "Enviar la propuesta",
+    "mieProposte": "Tus propuestas",
+    "stati": {
+      "in_attesa": "en espera",
+      "approvato": "aprobada",
+      "rifiutato": "no aceptada",
+      "ritirato": "retirada"
+    },
+    "errori": {
+      "titolo": "El título debe tener de 1 a 120 caracteres.",
+      "anno": "El año debe ser un número entre {min} y {max}.",
+      "paese": "Escribe el país (80 caracteres como máximo).",
+      "motivazione": "Explica en pocas palabras por qué (500 caracteres como máximo).",
+      "categoria": "Elige un tema.",
+      "link": "El enlace debe empezar por http:// o https://."
+    }
+  },
+  "classifica": {
+    "titolo": "Clasificación de las películas",
+    "introduzione": "La puntuación de quienes vieron la película en la sala, del 1 al 10.",
+    "media": "Media {media}",
+    "valutazioni": "{n} puntuaciones",
+    "pochiVoti": "Pocas puntuaciones: entra en la clasificación con al menos {min}.",
+    "vuota": "Todavía no se ha puntuado ninguna película."
   }
 }

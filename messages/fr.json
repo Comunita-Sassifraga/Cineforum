@@ -18,7 +18,8 @@
     "pulsante": "Envoyez-moi le lien",
     "inviato": "Si l'adresse est correcte, nous vous avons envoyé un lien. Il est valable {minuti} minutes et ne sert qu'une fois.",
     "emailNonValida": "Ceci ne ressemble pas à une adresse e-mail. Vérifiez et réessayez.",
-    "errore": "Nous n'avons pas pu envoyer le lien. Réessayez dans un instant."
+    "errore": "Nous n'avons pas pu envoyer le lien. Réessayez dans un instant.",
+    "linkNonValido": "Le lien n'est pas valide ou a expiré. Demandez-en un autre ci-dessous."
   },
   "lingua": {
     "etichetta": "Langue",
@@ -27,5 +28,112 @@
   "pieDiPagina": {
     "organizzatori": "Un service de Comunità Sassifraga APS",
     "privacy": "Politique de confidentialité"
+  },
+  "categorie": {
+    "montagna": "Montagne",
+    "mondo": "Du monde entier",
+    "bambini": "Pour les enfants"
+  },
+  "calendario": {
+    "titolo": "Calendrier du ciné-club",
+    "introduzione": "Un mercredi soir sur deux, de janvier à juin. Vous pouvez changer le film d'une soirée en votant jusqu'à 7 jours avant.",
+    "daDecidere": "À décider : on verra",
+    "votoChiuso": "Vote clos",
+    "chiudeStanotte": "On vote encore aujourd'hui : clôture cette nuit à minuit",
+    "chiudeTra": "On vote encore pendant {giorni} jours",
+    "nessunFilm": "Aucun film",
+    "alleOre": "à {ora}",
+    "apri": "Voir les films et voter"
+  },
+  "serata": {
+    "titolo": "Soirée du {data}",
+    "indietro": "← Retour au calendrier",
+    "candidati": "Les films en lice",
+    "voti": "Votes : {voti}",
+    "votaQuesto": "Je vote pour celui-ci",
+    "haiVotato": "C'est le film pour lequel vous avez voté",
+    "togliVoto": "Retirer mon vote",
+    "giaInProgramma": "Déjà au programme d'une autre soirée",
+    "inTesta": "En tête",
+    "votoChiuso": "Le vote pour cette soirée est clos.",
+    "daDecidereTesto": "Cette soirée sera décidée plus tard.",
+    "accediPerVotare": "Connectez-vous pour voter",
+    "propostaInvito": "Vous ne trouvez pas le film que vous voudriez ?",
+    "proponiLink": "Proposer un film",
+    "meta": "{paese}, {anno}",
+    "proposto": "Proposé par {nome}",
+    "scheda": "Fiche du film",
+    "nessunCandidato": "Il n'y a pas encore de film à choisir."
+  },
+  "esiti": {
+    "votoOk": "Vote enregistré.",
+    "votoTolto": "Vote retiré.",
+    "chiuso": "Le vote pour cette soirée est clos.",
+    "serata_non_votabile": "On ne vote pas pour cette soirée.",
+    "film_non_votabile": "Ce film n'est pas en lice.",
+    "codiceOk": "Présence enregistrée. Vous pouvez maintenant noter le film.",
+    "codice_errato": "Le code n'est pas bon. Vérifiez celui affiché dans la salle.",
+    "fuori_orario": "Le code ne peut être saisi que le soir de la projection, à partir du début.",
+    "troppi_tentativi": "Trop d'essais ratés. Réessayez dans une heure.",
+    "valutazioneOk": "Merci, votre note est enregistrée.",
+    "non_presente": "Pour noter le film, saisissez d'abord le code de la soirée.",
+    "voto_non_valido": "Choisissez une note de 1 à 10.",
+    "chiusa": "Le temps pour donner ou changer la note est écoulé.",
+    "senza_film": "Il n'y a pas encore de film pour cette soirée.",
+    "propostaOk": "Merci ! Votre proposition attend l'approbation de Comunità Sassifraga.",
+    "limite": "Vous avez déjà fait toutes les propositions possibles.",
+    "non_valido": "Vérifiez les champs et réessayez.",
+    "non_autorizzato": "Pour cela, connectez-vous d'abord.",
+    "errore": "Quelque chose n'a pas fonctionné. Réessayez dans un instant."
+  },
+  "presenza": {
+    "titolo": "Étiez-vous dans la salle ?",
+    "spiegazione": "Le soir de la projection, saisissez le code affiché dans la salle.",
+    "etichettaCodice": "Code de la soirée",
+    "pulsante": "Confirmer ma présence",
+    "valutaTitolo": "Quelle note donnez-vous au film ?",
+    "valutaSpiegazione": "De 1 (très mauvais) à 10 (superbe). Vous pouvez la changer pendant {giorni} jours.",
+    "etichettaVoto": "Votre note, de 1 à 10",
+    "pulsanteVoto": "Enregistrer la note",
+    "tuoVoto": "Votre note : {voto}",
+    "accediPerValutare": "Connectez-vous pour dire que vous étiez là et noter le film."
+  },
+  "proponi": {
+    "titolo": "Proposer un film",
+    "spiegazione": "Écrivez le film que vous aimeriez voir. Comunità Sassifraga le regarde avant qu'il n'apparaisse.",
+    "rimaste": "Vous pouvez encore faire {n} propositions.",
+    "finite": "Vous avez utilisé toutes vos propositions.",
+    "accediPrima": "Pour proposer un film, connectez-vous d'abord.",
+    "campoTitolo": "Titre",
+    "campoAnno": "Année",
+    "campoPaese": "Pays",
+    "campoMotivazione": "Pourquoi le proposez-vous ?",
+    "campoCategoria": "Thème",
+    "campoLink": "Lien vers la fiche (facultatif)",
+    "campoMostraNome": "Afficher mon nom public à côté de la proposition",
+    "invia": "Envoyer la proposition",
+    "mieProposte": "Vos propositions",
+    "stati": {
+      "in_attesa": "en attente",
+      "approvato": "approuvée",
+      "rifiutato": "non retenue",
+      "ritirato": "retirée"
+    },
+    "errori": {
+      "titolo": "Le titre doit avoir de 1 à 120 caractères.",
+      "anno": "L'année doit être un nombre entre {min} et {max}.",
+      "paese": "Indiquez le pays (80 caractères au maximum).",
+      "motivazione": "Expliquez en quelques mots pourquoi (500 caractères au maximum).",
+      "categoria": "Choisissez un thème.",
+      "link": "Le lien doit commencer par http:// ou https://."
+    }
+  },
+  "classifica": {
+    "titolo": "Classement des films",
+    "introduzione": "La note de celles et ceux qui ont vu le film dans la salle, de 1 à 10.",
+    "media": "Moyenne {media}",
+    "valutazioni": "{n} notes",
+    "pochiVoti": "Peu de notes : il entre au classement à partir de {min} notes.",
+    "vuota": "Aucun film n'a encore été noté."
   }
 }

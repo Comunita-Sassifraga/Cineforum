@@ -10,7 +10,7 @@ import {
   GIORNI_MODIFICA_VALUTAZIONE,
 } from "@/config/cineforum";
 import { FUSO_ORARIO } from "@/config/limits";
-import { aggiungiGiorni, type DataISO } from "@/lib/dates";
+import { aggiungiGiorni, giorniTra, oggiRoma, type DataISO } from "@/lib/dates";
 
 const parti = new Intl.DateTimeFormat("en-US", {
   timeZone: FUSO_ORARIO,
@@ -72,4 +72,19 @@ export function finestraCodice(
 /** Primo istante in cui la valutazione non si può più cambiare (esclusivo). */
 export function fineModificaValutazione(dataSerata: DataISO): Date {
   return istanteRoma(aggiungiGiorni(dataSerata, GIORNI_MODIFICA_VALUTAZIONE + 1));
+}
+
+/**
+ * Stato del voto per chi guarda: aperto o chiuso e, se aperto, quanti giorni di
+ * calendario (Roma) mancano alla chiusura. 1 vuol dire che oggi è l'ultimo giorno.
+ */
+export function statoVoto(
+  dataSerata: DataISO,
+  adesso: Date,
+): { aperto: boolean; giorniAllaChiusura: number } {
+  if (!votoAperto(dataSerata, adesso)) return { aperto: false, giorniAllaChiusura: 0 };
+  return {
+    aperto: true,
+    giorniAllaChiusura: giorniTra(oggiRoma(adesso), aggiungiGiorni(dataSerata, -GIORNI_CHIUSURA_VOTO)),
+  };
 }

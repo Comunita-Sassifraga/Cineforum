@@ -50,3 +50,10 @@ export function sceglieLingua(acceptLanguage: string | null, cookie: string | un
   const prima = candidati[0]?.lingua;
   return eLingua(prima) ? prima : LINGUA_BASE;
 }
+
+/** Mette i valori al posto dei segnaposto: riempi("Tra {n} giorni", { n: 3 }). */
+export function riempi(testo: string, valori: Record<string, string | number>): string {
+  return testo.replace(/\{(\w+)\}/g, (intero, nome: string) =>
+    nome in valori ? String(valori[nome]) : intero,
+  );
+}

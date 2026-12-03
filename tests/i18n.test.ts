@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { LINGUA_BASE, LINGUE } from "@/config/cineforum";
 import { richiediLink } from "@/lib/auth/accesso";
 import type { Client } from "@/lib/db/client";
-import { messaggi, sceglieLingua } from "@/lib/i18n";
+import { messaggi, riempi, sceglieLingua } from "@/lib/i18n";
 import en from "@/messages/en.json";
 import es from "@/messages/es.json";
 import fr from "@/messages/fr.json";
@@ -120,5 +120,20 @@ describe("lingua nelle email di accesso", () => {
     expect(chiamate).toEqual([
       { email: "persona@example.test", options: { shouldCreateUser: true, data: { lingua: "fr" } } },
     ]);
+  });
+});
+
+describe("segnaposto", () => {
+  test("riempi sostituisce ogni {nome} e lascia intatto ciò che non conosce", () => {
+    expect(riempi("Tra {n} giorni, {n}!", { n: 3 })).toBe("Tra 3 giorni, 3!");
+    expect(riempi("Ciao {nome}", {})).toBe("Ciao {nome}");
+  });
+
+  test("i testi dei film con segnaposto si riempiono in ogni lingua", () => {
+    for (const lingua of LINGUE) {
+      const t = messaggi(lingua);
+      expect(riempi(t.serata.meta, { paese: "Iran", anno: 2007 })).toBe("Iran, 2007");
+      expect(riempi(t.calendario.chiudeTra, { giorni: 5 })).toContain("5");
+    }
   });
 });

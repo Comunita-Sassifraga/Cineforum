@@ -37,3 +37,23 @@ export function giornoSettimana(data: DataISO): number {
   const domenicaZero = new Date(Date.UTC(anno, mese - 1, giorno)).getUTCDay();
   return domenicaZero === 0 ? 7 : domenicaZero;
 }
+
+/** Giorni di calendario da `da` a `a` (negativi se `a` precede `da`). */
+export function giorniTra(da: DataISO, a: DataISO): number {
+  const ms = (d: DataISO) => {
+    const [anno, mese, giorno] = d.split("-").map(Number);
+    return Date.UTC(anno, mese - 1, giorno);
+  };
+  return Math.round((ms(a) - ms(da)) / 86_400_000);
+}
+
+/** "mercoledì 20 gennaio", nella lingua di chi legge. Il giorno non si sposta mai di fuso. */
+export function formattaData(data: DataISO, lingua: string): string {
+  const [anno, mese, giorno] = data.split("-").map(Number);
+  return new Intl.DateTimeFormat(lingua, {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date(Date.UTC(anno, mese - 1, giorno)));
+}
