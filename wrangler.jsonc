@@ -15,6 +15,11 @@
 	// of them, so here it costs nothing. Nothing in the app changes — only the
 	// spelling of names nobody reads.
 	"minify": true,
+	// Indirizzo pubblico, usato nei link delle email e dalla pulizia notturna.
+	"vars": { "URL_APP": "https://cineforum.sassifraga.org" },
+	// Collega il sito al dominio: Cloudflare crea da solo il record DNS e il
+	// certificato (il dominio sassifraga.org deve stare su Cloudflare).
+	"routes": [{ "pattern": "cineforum.sassifraga.org", "custom_domain": true }],
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
