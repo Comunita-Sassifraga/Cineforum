@@ -1,0 +1,55 @@
+/**
+ * Esito del voto: quale film va in quale serata. Funzione pura, nessun accesso
+ * al database: le serate, i film e i voti arrivano dal chiamante.
+ */
+
+export type StatoFilm = "in_attesa" | "approvato" | "rifiutato" | "ritirato";
+
+export type SerataIn = { id: string; data: string; votabile: boolean; filmAssegnatoId: string | null };
+export type FilmIn = { id: string; ordineIniziale: number; stato: StatoFilm };
+export type VotoIn = { serataId: string; filmId: string };
+export type VoceProgramma = { serataId: string; filmId: string | null; conteggi: Record<string, number> };
+
+/**
+ * Le serate si esaminano in ordine di data. In ognuna vince, tra i film
+ * approvati non ancora vinti, quello con più voti; a parità quello con
+ * `ordineIniziale` più basso. Senza voti resta il film assegnato, se è ancora
+ * disponibile, altrimenti passa il primo disponibile. Una serata non votabile
+ * senza assegnazione resta vuota. I voti su una serata non votabile non contano.
+ */
+export function calcolaProgramma(serate: SerataIn[], film: FilmIn[], voti: VotoIn[]): VoceProgramma[] {
+  const perOrdine = film
+    .filter((f) => f.stato === "approvato")
+    .sort((a, b) => a.ordineIniziale - b.ordineIniziale);
+  const vinti = new Set<string>();
+
+  return [...serate]
+    .sort((a, b) => a.data.localeCompare(b.data))
+    .map((s): VoceProgramma => {
+      const conteggi: Record<string, number> = {};
+      if (s.votabile) {
+        for (const v of voti) {
+          if (v.serataId === s.id) conteggi[v.filmId] = (conteggi[v.filmId] ?? 0) + 1;
+        }
+      }
+      const disponibili = perOrdine.filter((f) => !vinti.has(f.id));
+
+      let vincitore: FilmIn | undefined;
+      let massimo = 0;
+      for (const f of disponibili) {
+        const n = conteggi[f.id] ?? 0;
+        if (n > massimo) {
+          massimo = n;
+          vincitore = f;
+        }
+      }
+      if (!vincitore) {
+        if (!s.votabile && s.filmAssegnatoId === null) {
+          return { serataId: s.id, filmId: null, conteggi };
+        }
+        vincitore = disponibili.find((f) => f.id === s.filmAssegnatoId) ?? disponibili[0];
+      }
+      if (vincitore) vinti.add(vincitore.id);
+      return { serataId: s.id, filmId: vincitore?.id ?? null, conteggi };
+    });
+}
