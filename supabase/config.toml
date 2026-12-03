@@ -293,11 +293,14 @@ max_frequency = "5s"
 # that column to decide who is dormant: without this line it could close the
 # account of somebody who never stopped coming.
 # No timebox: a session that is being used is not a session to interrupt.
-[auth.sessions]
-# Force log out if the user has been inactive longer than the specified duration.
-# 720h = 30 days, the value of §10. Change it and DURATA_SESSIONE_GIORNI
-# together.
-inactivity_timeout = "720h"
+#
+# DISATTIVATO: il limite di inattività lato server esiste solo nei piani Pro di
+# Supabase (il piano gratuito risponde 402 a `config push`). Resta il limite del
+# cookie: lib/auth/cookie.ts lo scade dopo DURATA_SESSIONE_GIORNI senza visite e
+# lo rinnova a ogni visita. Con un piano Pro, riattiva queste righe (720h = 30
+# giorni, insieme a DURATA_SESSIONE_GIORNI).
+# [auth.sessions]
+# inactivity_timeout = "720h"
 
 # This hook runs before a new user is created and allows developers to reject the request based on the incoming user object.
 # [auth.hook.before_user_created]
