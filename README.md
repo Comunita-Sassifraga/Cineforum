@@ -35,6 +35,38 @@ psql -h 127.0.0.1 -p 54329 -U postgres -c "create database cineforum_test"
 giro completo va fatto una volta anche con `npx supabase start` su una macchina
 con Docker: l'invio delle email e i permessi dell'API non sono provati dallo shim.
 
+## Prova completa con Docker (sul tuo computer)
+
+Serve Docker Desktop (o Docker Engine) acceso. Parte tutto Supabase in locale:
+database, accesso con link per email, API e **Mailpit**, la casella che cattura
+le email di prova.
+
+```bash
+npm install
+npx supabase@latest start        # la prima volta scarica le immagini (qualche minuto)
+npx supabase@latest status -o env   # stampa gli indirizzi e le chiavi
+cp .env.local.example .env.local
+```
+
+Nel file `.env.local` copia: `SUPABASE_URL` = `API_URL`, `SUPABASE_ANON_KEY` =
+`ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` = `SERVICE_ROLE_KEY`; per
+`CHIAVE_IMPRONTE_ACCESSO` e `CRON_SECRET` due stringhe lunghe a caso (per
+esempio `openssl rand -hex 32`); `URL_APP=http://127.0.0.1:3000`.
+
+```bash
+npm run db:reset                 # applica tutte le migrazioni e i dati iniziali
+npm run dev                      # http://127.0.0.1:3000
+```
+
+- Le email arrivano su Mailpit: <http://127.0.0.1:54324>.
+- Per diventare amministratore: accedi una volta, poi
+  `npx supabase@latest db query "insert into public.amministratori (utente_id) select id from auth.users where email = 'tua@email'"`
+  (oppure dallo Studio, <http://127.0.0.1:54323>, sezione SQL Editor).
+- Per spegnere: `npx supabase@latest stop`.
+
+Il giro da controllare (lingue delle email, link, codice di sala, installazione
+su telefono) è nell'elenco in fondo a `PUBBLICAZIONE.md`.
+
 ## Regole di chi modifica il database
 
 - Ogni tabella nasce **chiusa**: nessun permesso a `anon` e `authenticated` finché
