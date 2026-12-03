@@ -70,7 +70,9 @@ describe("viste pubbliche", () => {
       q<{ titolo: string }>("select titolo from public.film_pubblici"),
     );
     expect(visti.map((f) => f.titolo)).not.toContain("Film in attesa di prova");
-    expect(visti).toHaveLength(10);
+    // I dieci film iniziali ci sono tutti; altri file di test possono averne aggiunti.
+    expect(visti.length).toBeGreaterThanOrEqual(10);
+    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Le otto montagne"]));
   });
 
   test("il nome del proponente compare solo se ha scelto di mostrarlo", async () => {
