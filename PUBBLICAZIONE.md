@@ -44,10 +44,10 @@ GitHub Actions (pulizia notturna).
 
 ## 3. Mittente email (Resend)
 
-- Aggiungi il dominio `sassifraga.org` (o `cineforum.sassifraga.org`) a Resend e
+- Aggiungi il dominio `cineforum.sassifraga.org` a Resend e
   inserisci nel DNS i record SPF, DKIM e (consigliato) DMARC che Resend elenca.
 - Crea una chiave API e usala come password SMTP in Supabase.
-- Mittente suggerito: `Cineforum Sassifraga <cineforum@sassifraga.org>`.
+- Mittente: `Cineforum Ronco Canavese <noreply@cineforum.sassifraga.org>`.
 
 ## 4. Segreti sul sito (Cloudflare)
 

@@ -459,5 +459,5 @@ host = "smtp.resend.com"
 port = 465
 user = "resend"
 pass = "env(RESEND_API_KEY)"
-admin_email = "cineforum@mail.sassifraga.org"
+admin_email = "noreply@cineforum.sassifraga.org"
 sender_name = "Cineforum Ronco Canavese"
