@@ -1,0 +1,185 @@
+{
+  "app": {
+    "nome": "Cineforum Ronco Canavese",
+    "nomeBreve": "Cineforum",
+    "descrizione": "Il cineforum della comunità di Ronco Canavese: scegli i film, vota e dai il tuo voto dopo la proiezione."
+  },
+  "intestazione": {
+    "calendario": "Calendario",
+    "classifica": "Classifica",
+    "proponi": "Proponi un film",
+    "accedi": "Accedi",
+    "esci": "Esci",
+    "impostazioni": "Impostazioni"
+  },
+  "accesso": {
+    "titolo": "Entra nel Cineforum",
+    "spiegazione": "Scrivi il tuo indirizzo email: ti mandiamo un link per entrare, senza password.",
+    "etichettaEmail": "Il tuo indirizzo email",
+    "pulsante": "Mandami il link",
+    "inviato": "Se l'indirizzo è corretto, ti abbiamo mandato un link. Vale {minuti} minuti e si usa una volta sola.",
+    "emailNonValida": "Questo non sembra un indirizzo email. Controlla e riprova.",
+    "errore": "Non siamo riusciti a mandare il link. Riprova tra poco.",
+    "linkNonValido": "Il link non è valido o è scaduto. Chiedine un altro qui sotto."
+  },
+  "lingua": {
+    "etichetta": "Lingua",
+    "cambia": "Cambia lingua"
+  },
+  "pieDiPagina": {
+    "organizzatori": "Un servizio di Comunità Sassifraga APS",
+    "privacy": "Informativa privacy"
+  },
+  "categorie": {
+    "montagna": "Montagna",
+    "mondo": "Dal mondo",
+    "bambini": "Per bambini"
+  },
+  "calendario": {
+    "titolo": "Calendario del cineforum",
+    "introduzione": "Ogni due mercoledì sera, da gennaio a giugno. Puoi cambiare il film di una serata votando fino a 7 giorni prima.",
+    "daDecidere": "Da decidere: poi vediamo",
+    "votoChiuso": "Voto chiuso",
+    "chiudeStanotte": "Si vota ancora oggi: chiude stanotte a mezzanotte",
+    "chiudeTra": "Si vota ancora per {giorni} giorni",
+    "nessunFilm": "Nessun film",
+    "alleOre": "alle {ora}",
+    "apri": "Vedi i film e vota"
+  },
+  "serata": {
+    "titolo": "Serata di {data}",
+    "indietro": "← Torna al calendario",
+    "candidati": "I film in gara",
+    "voti": "Voti: {voti}",
+    "votaQuesto": "Voto questo",
+    "haiVotato": "È il film che hai votato",
+    "togliVoto": "Togli il mio voto",
+    "giaInProgramma": "Già in programma in un'altra serata",
+    "inTesta": "In testa",
+    "votoChiuso": "Il voto per questa serata è chiuso.",
+    "daDecidereTesto": "Questa serata si deciderà più avanti.",
+    "accediPerVotare": "Accedi per votare",
+    "propostaInvito": "Non trovi il film che vorresti?",
+    "proponiLink": "Proponi un film",
+    "meta": "{paese}, {anno}",
+    "proposto": "Proposto da {nome}",
+    "scheda": "Scheda del film",
+    "nessunCandidato": "Non ci sono ancora film tra cui scegliere."
+  },
+  "esiti": {
+    "votoOk": "Voto registrato.",
+    "votoTolto": "Voto tolto.",
+    "chiuso": "Il voto per questa serata è chiuso.",
+    "serata_non_votabile": "Per questa serata non si vota.",
+    "film_non_votabile": "Questo film non è tra quelli in gara.",
+    "codiceOk": "Presenza registrata. Ora puoi dare il tuo voto al film.",
+    "codice_errato": "Il codice non è giusto. Controlla quello mostrato in sala.",
+    "fuori_orario": "Il codice si può inserire solo la sera della proiezione, a partire dall'inizio.",
+    "troppi_tentativi": "Troppi tentativi sbagliati. Riprova tra un'ora.",
+    "valutazioneOk": "Grazie, il tuo voto è registrato.",
+    "non_presente": "Per dare un voto devi prima inserire il codice della serata.",
+    "voto_non_valido": "Scegli un voto da 1 a 10.",
+    "chiusa": "Il tempo per dare o cambiare il voto è finito.",
+    "senza_film": "Per questa serata non c'è ancora un film.",
+    "propostaOk": "Grazie! La tua proposta aspetta di essere approvata da Comunità Sassifraga.",
+    "limite": "Hai già fatto tutte le proposte che puoi.",
+    "non_valido": "Controlla i campi e riprova.",
+    "non_autorizzato": "Per farlo devi prima accedere.",
+    "errore": "Qualcosa non ha funzionato. Riprova tra poco.",
+    "fatto": "Fatto.",
+    "nome_non_valido": "Il nome non può avere indirizzi, link o più di 40 caratteri."
+  },
+  "presenza": {
+    "titolo": "Eri in sala?",
+    "spiegazione": "La sera della proiezione, scrivi il codice mostrato in sala.",
+    "etichettaCodice": "Codice della serata",
+    "pulsante": "Conferma che c'ero",
+    "valutaTitolo": "Che voto dai al film?",
+    "valutaSpiegazione": "Da 1 (pessimo) a 10 (bellissimo). Puoi cambiarlo per {giorni} giorni.",
+    "etichettaVoto": "Il tuo voto, da 1 a 10",
+    "pulsanteVoto": "Salva il voto",
+    "tuoVoto": "Il tuo voto: {voto}",
+    "accediPerValutare": "Accedi per dire che c'eri e dare un voto al film."
+  },
+  "proponi": {
+    "titolo": "Proponi un film",
+    "spiegazione": "Scrivi il film che vorresti vedere. Prima di comparire lo guarda Comunità Sassifraga.",
+    "rimaste": "Puoi ancora fare {n} proposte.",
+    "finite": "Hai usato tutte le tue proposte.",
+    "accediPrima": "Per proporre un film devi prima accedere.",
+    "campoTitolo": "Titolo",
+    "campoAnno": "Anno",
+    "campoPaese": "Paese",
+    "campoMotivazione": "Perché lo proponi?",
+    "campoCategoria": "Tema",
+    "campoLink": "Link alla scheda (facoltativo)",
+    "campoMostraNome": "Mostra il mio nome pubblico accanto alla proposta",
+    "invia": "Invia la proposta",
+    "mieProposte": "Le tue proposte",
+    "stati": {
+      "in_attesa": "in attesa",
+      "approvato": "approvata",
+      "rifiutato": "non accettata",
+      "ritirato": "ritirata"
+    },
+    "errori": {
+      "titolo": "Il titolo deve avere da 1 a 120 caratteri.",
+      "anno": "L'anno deve essere un numero tra {min} e {max}.",
+      "paese": "Scrivi il paese (al massimo 80 caratteri).",
+      "motivazione": "Spiega in poche parole perché (al massimo 500 caratteri).",
+      "categoria": "Scegli un tema.",
+      "link": "Il link deve cominciare con http:// o https://."
+    }
+  },
+  "classifica": {
+    "titolo": "Classifica dei film",
+    "introduzione": "Il voto di chi ha visto il film in sala, da 1 a 10.",
+    "media": "Media {media}",
+    "valutazioni": "{n} voti",
+    "pochiVoti": "Pochi voti: entra in classifica con almeno {min} voti.",
+    "vuota": "Nessun film è ancora stato votato."
+  },
+  "amministrazione": {
+    "titolo": "Amministrazione",
+    "proposteAttesa": "Proposte da approvare",
+    "nessunaProposta": "Nessuna proposta in attesa.",
+    "approva": "Approva",
+    "rifiuta": "Rifiuta",
+    "filmApprovati": "Film in gara",
+    "ritira": "Ritira",
+    "serate": "Serate",
+    "votiTotali": "Voti: {n}",
+    "apriAlVoto": "Apri al voto",
+    "giaVotabile": "Aperta al voto",
+    "oraInizio": "Ora d'inizio (HH:MM, vuoto = tutto il giorno)",
+    "luogo": "Luogo",
+    "salva": "Salva",
+    "mostraCodice": "Mostra il codice di presenza",
+    "codiceTitolo": "Codice da mostrare in sala",
+    "persone": "Persone iscritte",
+    "personaSenzaNome": "Persona {id}",
+    "rimuovi": "Rimuovi",
+    "confermaRimozione": "Confermo: tolgo questa persona e i suoi voti",
+    "nessunaPersona": "Nessuna persona iscritta."
+  },
+  "impostazioni": {
+    "titolo": "Impostazioni",
+    "nomeTitolo": "Il tuo nome pubblico",
+    "nomeSpiegazione": "Facoltativo. Compare accanto alle tue proposte solo se, proponendo, scegli di mostrarlo. Lascia vuoto per toglierlo.",
+    "etichettaNome": "Nome pubblico (al massimo 40 caratteri)",
+    "salvaNome": "Salva il nome",
+    "linguaTitolo": "Lingua",
+    "linguaSpiegazione": "È anche la lingua delle email che ti mandiamo.",
+    "cancellaTitolo": "Cancella il mio account",
+    "cancellaSpiegazione": "Togliamo il tuo indirizzo email, i tuoi voti, le presenze e le valutazioni. Le proposte già approvate restano, senza il tuo nome. Non si può annullare.",
+    "confermaCancella": "Ho capito: voglio cancellare il mio account",
+    "pulsanteCancella": "Cancella il mio account",
+    "accedi": "Accedi per cambiare le impostazioni.",
+    "amministrazione": "Pannello di amministrazione"
+  },
+  "senzaCollegamento": {
+    "titolo": "Senza collegamento",
+    "testo": "Non c'è connessione. Il calendario che avevi già aperto resta qui da leggere; per votare, proporre o dare un voto serve la connessione.",
+    "riprova": "Riprova"
+  }
+}

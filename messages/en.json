@@ -1,0 +1,185 @@
+{
+  "app": {
+    "nome": "Ronco Canavese Film Club",
+    "nomeBreve": "Film Club",
+    "descrizione": "The community film club of Ronco Canavese: choose the films, vote and rate after the screening."
+  },
+  "intestazione": {
+    "calendario": "Calendar",
+    "classifica": "Ranking",
+    "proponi": "Suggest a film",
+    "accedi": "Sign in",
+    "esci": "Sign out",
+    "impostazioni": "Settings"
+  },
+  "accesso": {
+    "titolo": "Join the Film Club",
+    "spiegazione": "Enter your email address: we send you a link to sign in, no password needed.",
+    "etichettaEmail": "Your email address",
+    "pulsante": "Send me the link",
+    "inviato": "If the address is correct, we have sent you a link. It is valid for {minuti} minutes and works once.",
+    "emailNonValida": "This does not look like an email address. Please check and try again.",
+    "errore": "We could not send the link. Please try again shortly.",
+    "linkNonValido": "The link is not valid or has expired. Ask for another one below."
+  },
+  "lingua": {
+    "etichetta": "Language",
+    "cambia": "Change language"
+  },
+  "pieDiPagina": {
+    "organizzatori": "A service of Comunità Sassifraga APS",
+    "privacy": "Privacy notice"
+  },
+  "categorie": {
+    "montagna": "Mountains",
+    "mondo": "From around the world",
+    "bambini": "For children"
+  },
+  "calendario": {
+    "titolo": "Film club calendar",
+    "introduzione": "Every other Wednesday evening, from January to June. You can change the film of an evening by voting up to 7 days before.",
+    "daDecidere": "To be decided: we'll see",
+    "votoChiuso": "Voting closed",
+    "chiudeStanotte": "Voting is open today: it closes tonight at midnight",
+    "chiudeTra": "Voting is open for {giorni} more days",
+    "nessunFilm": "No film",
+    "alleOre": "at {ora}",
+    "apri": "See the films and vote"
+  },
+  "serata": {
+    "titolo": "Evening of {data}",
+    "indietro": "← Back to the calendar",
+    "candidati": "Films in the running",
+    "voti": "Votes: {voti}",
+    "votaQuesto": "I vote for this one",
+    "haiVotato": "This is the film you voted for",
+    "togliVoto": "Remove my vote",
+    "giaInProgramma": "Already scheduled for another evening",
+    "inTesta": "Leading",
+    "votoChiuso": "Voting for this evening is closed.",
+    "daDecidereTesto": "This evening will be decided later.",
+    "accediPerVotare": "Sign in to vote",
+    "propostaInvito": "Can't find the film you'd like?",
+    "proponiLink": "Suggest a film",
+    "meta": "{paese}, {anno}",
+    "proposto": "Suggested by {nome}",
+    "scheda": "Film page",
+    "nessunCandidato": "There are no films to choose from yet."
+  },
+  "esiti": {
+    "votoOk": "Vote saved.",
+    "votoTolto": "Vote removed.",
+    "chiuso": "Voting for this evening is closed.",
+    "serata_non_votabile": "There is no voting for this evening.",
+    "film_non_votabile": "This film is not in the running.",
+    "codiceOk": "Attendance saved. You can now rate the film.",
+    "codice_errato": "The code is wrong. Check the one shown in the room.",
+    "fuori_orario": "The code can only be entered on the evening of the screening, from the start.",
+    "troppi_tentativi": "Too many wrong attempts. Try again in an hour.",
+    "valutazioneOk": "Thank you, your rating is saved.",
+    "non_presente": "To rate the film, first enter the code of the evening.",
+    "voto_non_valido": "Choose a rating from 1 to 10.",
+    "chiusa": "The time to give or change the rating is over.",
+    "senza_film": "There is no film for this evening yet.",
+    "propostaOk": "Thank you! Your suggestion is waiting for approval by Comunità Sassifraga.",
+    "limite": "You have already made all the suggestions you can.",
+    "non_valido": "Check the fields and try again.",
+    "non_autorizzato": "To do this, sign in first.",
+    "errore": "Something went wrong. Please try again shortly.",
+    "fatto": "Done.",
+    "nome_non_valido": "The name cannot contain addresses, links or more than 40 characters."
+  },
+  "presenza": {
+    "titolo": "Were you in the room?",
+    "spiegazione": "On the evening of the screening, enter the code shown in the room.",
+    "etichettaCodice": "Code of the evening",
+    "pulsante": "Confirm I was there",
+    "valutaTitolo": "What rating do you give the film?",
+    "valutaSpiegazione": "From 1 (awful) to 10 (wonderful). You can change it for {giorni} days.",
+    "etichettaVoto": "Your rating, from 1 to 10",
+    "pulsanteVoto": "Save the rating",
+    "tuoVoto": "Your rating: {voto}",
+    "accediPerValutare": "Sign in to say you were there and rate the film."
+  },
+  "proponi": {
+    "titolo": "Suggest a film",
+    "spiegazione": "Write the film you would like to see. Comunità Sassifraga reviews it before it appears.",
+    "rimaste": "You can still make {n} suggestions.",
+    "finite": "You have used all your suggestions.",
+    "accediPrima": "To suggest a film, sign in first.",
+    "campoTitolo": "Title",
+    "campoAnno": "Year",
+    "campoPaese": "Country",
+    "campoMotivazione": "Why do you suggest it?",
+    "campoCategoria": "Theme",
+    "campoLink": "Link to the film page (optional)",
+    "campoMostraNome": "Show my public name next to the suggestion",
+    "invia": "Send the suggestion",
+    "mieProposte": "Your suggestions",
+    "stati": {
+      "in_attesa": "waiting",
+      "approvato": "approved",
+      "rifiutato": "not accepted",
+      "ritirato": "withdrawn"
+    },
+    "errori": {
+      "titolo": "The title must be 1 to 120 characters.",
+      "anno": "The year must be a number between {min} and {max}.",
+      "paese": "Write the country (80 characters at most).",
+      "motivazione": "Say in a few words why (500 characters at most).",
+      "categoria": "Choose a theme.",
+      "link": "The link must start with http:// or https://."
+    }
+  },
+  "classifica": {
+    "titolo": "Film ranking",
+    "introduzione": "The rating of those who saw the film in the room, from 1 to 10.",
+    "media": "Average {media}",
+    "valutazioni": "{n} ratings",
+    "pochiVoti": "Few ratings: it enters the ranking with at least {min} ratings.",
+    "vuota": "No film has been rated yet."
+  },
+  "amministrazione": {
+    "titolo": "Administration",
+    "proposteAttesa": "Suggestions to approve",
+    "nessunaProposta": "No suggestions waiting.",
+    "approva": "Approve",
+    "rifiuta": "Reject",
+    "filmApprovati": "Films in the running",
+    "ritira": "Withdraw",
+    "serate": "Evenings",
+    "votiTotali": "Votes: {n}",
+    "apriAlVoto": "Open for voting",
+    "giaVotabile": "Open for voting",
+    "oraInizio": "Start time (HH:MM, empty = all day)",
+    "luogo": "Place",
+    "salva": "Save",
+    "mostraCodice": "Show the attendance code",
+    "codiceTitolo": "Code to show in the room",
+    "persone": "Registered people",
+    "personaSenzaNome": "Person {id}",
+    "rimuovi": "Remove",
+    "confermaRimozione": "I confirm: remove this person and their votes",
+    "nessunaPersona": "Nobody registered yet."
+  },
+  "impostazioni": {
+    "titolo": "Settings",
+    "nomeTitolo": "Your public name",
+    "nomeSpiegazione": "Optional. It appears next to your suggestions only if you choose to show it when suggesting. Leave empty to remove it.",
+    "etichettaNome": "Public name (40 characters at most)",
+    "salvaNome": "Save the name",
+    "linguaTitolo": "Language",
+    "linguaSpiegazione": "It is also the language of the emails we send you.",
+    "cancellaTitolo": "Delete my account",
+    "cancellaSpiegazione": "We remove your email address, your votes, attendance and ratings. Suggestions already approved stay, without your name. This cannot be undone.",
+    "confermaCancella": "I understand: I want to delete my account",
+    "pulsanteCancella": "Delete my account",
+    "accedi": "Sign in to change the settings.",
+    "amministrazione": "Administration panel"
+  },
+  "senzaCollegamento": {
+    "titolo": "No connection",
+    "testo": "There is no connection. The calendar you had already opened stays here to read; to vote, suggest or rate you need a connection.",
+    "riprova": "Try again"
+  }
+}

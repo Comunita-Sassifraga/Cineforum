@@ -1,0 +1,76 @@
+/**
+ * Ciò che serve per mostrare il calendario e la pagina di una serata: serate,
+ * film approvati e programma. Si legge col client di servizio perché il
+ * programma conta i voti singoli; alle pagine esce solo ciò che è pubblico
+ * (conteggi, mai chi ha votato).
+ */
+
+import { clientDiServizio } from "@/lib/db/servizio";
+import { leggiProgramma } from "@/lib/db/programma";
+import type { Categoria } from "@/lib/film-validazione";
+import type { VoceProgramma } from "@/lib/voto/programma";
+
+export type FilmPubblico = {
+  id: string;
+  titolo: string;
+  anno: number;
+  paese: string;
+  motivazione: string;
+  categoria: Categoria;
+  link: string | null;
+  nomeProponente: string | null;
+};
+
+export type SerataPubblica = {
+  id: string;
+  data: string;
+  oraInizio: string | null;
+  luogo: string | null;
+  votabile: boolean;
+};
+
+export type VistaCalendario = {
+  serate: SerataPubblica[];
+  film: FilmPubblico[];
+  /** Un elemento per serata, in ordine di data. */
+  programma: VoceProgramma[];
+};
+
+export async function leggiVistaCalendario(): Promise<VistaCalendario> {
+  const db = clientDiServizio();
+  const [serate, film, programma] = await Promise.all([
+    db.from("serate_pubbliche").select("id, data, ora_inizio, luogo, votabile").order("data"),
+    db
+      .from("film_pubblici")
+      .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente"),
+    leggiProgramma(),
+  ]);
+  if (serate.error) throw new Error(serate.error.message);
+  if (film.error) throw new Error(film.error.message);
+
+  return {
+    serate: (serate.data as Array<{
+      id: string; data: string; ora_inizio: string | null; luogo: string | null; votabile: boolean;
+    }>).map((s) => ({
+      id: s.id,
+      data: s.data,
+      oraInizio: s.ora_inizio ? s.ora_inizio.slice(0, 5) : null,
+      luogo: s.luogo,
+      votabile: s.votabile,
+    })),
+    film: (film.data as Array<{
+      id: string; titolo: string; anno: number; paese: string; motivazione: string;
+      categoria: Categoria; link: string | null; nome_proponente: string | null;
+    }>).map((f) => ({
+      id: f.id,
+      titolo: f.titolo,
+      anno: f.anno,
+      paese: f.paese,
+      motivazione: f.motivazione,
+      categoria: f.categoria,
+      link: f.link,
+      nomeProponente: f.nome_proponente,
+    })),
+    programma,
+  };
+}

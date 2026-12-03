@@ -1,0 +1,38 @@
+# Pulizia notturna degli accessi mai completati. GitHub legge l'orario in UTC e
+# parte solo dal ramo principale. Il minuto non è zero apposta: l'inizio di ogni
+# ora è quando GitHub rallenta di più. La risposta contiene solo un conteggio.
+
+name: Pulizie notturne
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pulizie
+  cancel-in-progress: false
+
+jobs:
+  pulizie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Chiama la pulizia
+        env:
+          URL_APP: ${{ secrets.URL_APP }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          indirizzo="${URL_APP%/}"
+          case "$indirizzo" in
+            https://*) ;;
+            *) echo "URL_APP deve iniziare con https://" >&2; exit 1 ;;
+          esac
+          curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 30 --max-time 600 \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            "$indirizzo/api/mestieri/pulizie"
+          echo

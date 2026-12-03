@@ -1,0 +1,68 @@
+import { votaAction, togliVotoAction } from "@/app/serata/[id]/actions";
+import { bottonePrimario, bottoneSecondario } from "@/components/controlli";
+import type { FilmPubblico } from "@/lib/db/calendario";
+import { riempi, type Messaggi } from "@/lib/i18n";
+
+export type Candidato = {
+  film: FilmPubblico;
+  voti: number;
+  inTesta: boolean;
+  giaInProgramma: boolean;
+  votatoDaMe: boolean;
+};
+
+/** I film tra cui scegliere, con i conteggi e il pulsante per votare. */
+export function ElencoCandidati({
+  serataId, candidati, t, puoVotare, connesso,
+}: {
+  serataId: string;
+  candidati: Candidato[];
+  t: Messaggi;
+  /** Il voto è aperto per questa serata. */
+  puoVotare: boolean;
+  connesso: boolean;
+}) {
+  if (candidati.length === 0) return <p>{t.serata.nessunCandidato}</p>;
+  return (
+    <ul className="flex flex-col">
+      {candidati.map(({ film, voti, inTesta, giaInProgramma, votatoDaMe }) => (
+        <li key={film.id} className="flex flex-col gap-2 border-b border-linea py-4">
+          <h3 className="text-titolo-sezione font-grassetto">{film.titolo}</h3>
+          <p className="text-nota text-testo-secondario">
+            {riempi(t.serata.meta, { paese: film.paese, anno: film.anno })} · {t.categorie[film.categoria]}
+          </p>
+          <p>{film.motivazione}</p>
+          {film.nomeProponente ? (
+            <p className="text-nota text-testo-secondario">{riempi(t.serata.proposto, { nome: film.nomeProponente })}</p>
+          ) : null}
+          {film.link ? (
+            <p>
+              <a href={film.link} rel="noopener noreferrer">{t.serata.scheda}</a>
+            </p>
+          ) : null}
+          <p className="font-grassetto">
+            {riempi(t.serata.voti, { voti })}
+            {inTesta ? ` · ${t.serata.inTesta}` : ""}
+          </p>
+          {giaInProgramma ? <p className="text-avviso">{t.serata.giaInProgramma}</p> : null}
+          {votatoDaMe ? <p className="font-grassetto text-verde-testo">{t.serata.haiVotato}</p> : null}
+
+          {puoVotare && connesso && !giaInProgramma ? (
+            votatoDaMe ? (
+              <form action={togliVotoAction}>
+                <input type="hidden" name="serataId" value={serataId} />
+                <button type="submit" className={bottoneSecondario}>{t.serata.togliVoto}</button>
+              </form>
+            ) : (
+              <form action={votaAction}>
+                <input type="hidden" name="serataId" value={serataId} />
+                <input type="hidden" name="filmId" value={film.id} />
+                <button type="submit" className={bottonePrimario}>{t.serata.votaQuesto}</button>
+              </form>
+            )
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -1,0 +1,176 @@
+import { describe, expect, test } from "vitest";
+import { admin, come, creaUtente, emailUnica } from "./setup/db";
+
+const COLONNA_CHIAVE: Record<string, string> = {
+  serate: "id",
+  film: "id",
+  voti_serata: "utente_id",
+  codici_presenza: "serata_id",
+  presenze: "utente_id",
+  valutazioni: "utente_id",
+  tentativi_codice: "utente_id",
+};
+const TABELLE = Object.keys(COLONNA_CHIAVE);
+
+async function primaSerataEFilm() {
+  const [serata] = await admin<{ id: string }>("select id from public.serate order by data limit 1");
+  const [film] = await admin<{ id: string }>(
+    "select id from public.film where stato = 'approvato' order by ordine_iniziale limit 1",
+  );
+  return { serata: serata.id, film: film.id };
+}
+
+describe("permessi sulle tabelle", () => {
+  test.each(["anon", "authenticated"] as const)(
+    "%s non legge né scrive nessuna tabella",
+    async (ruolo) => {
+      const id = ruolo === "anon" ? null : await creaUtente(emailUnica("rls"));
+      for (const tabella of TABELLE) {
+        await expect(
+          come(ruolo, id, (q) => q(`select * from public.${tabella}`)),
+          `select ${tabella}`,
+        ).rejects.toThrow(/permission denied/);
+        await expect(
+          come(ruolo, id, (q) => q(`delete from public.${tabella}`)),
+          `delete ${tabella}`,
+        ).rejects.toThrow(/permission denied/);
+        await expect(
+          come(ruolo, id, (q) => q(`update public.${tabella} set ${COLONNA_CHIAVE[tabella]} = ${COLONNA_CHIAVE[tabella]} where false`)),
+          `update ${tabella}`,
+        ).rejects.toThrow(/permission denied/);
+      }
+    },
+  );
+
+  test("tutte le tabelle hanno la RLS attiva", async () => {
+    const righe = await admin<{ relname: string; relrowsecurity: boolean }>(
+      "select relname, relrowsecurity from pg_class where relnamespace = 'public'::regnamespace and relname = any($1)",
+      [TABELLE],
+    );
+    expect(righe).toHaveLength(TABELLE.length);
+    for (const r of righe) expect(r.relrowsecurity, r.relname).toBe(true);
+  });
+});
+
+describe("viste pubbliche", () => {
+  test("film_pubblici non mostra i film in_attesa e non rivela proposto_da", async () => {
+    const proponente = await creaUtente(emailUnica("proponente"));
+    await admin(
+      `insert into public.film (titolo, anno, paese, motivazione, categoria, stato, proposto_da, mostra_nome, ordine_iniziale)
+       values ('Film in attesa di prova', 2020, 'Italia', 'prova', 'mondo', 'in_attesa', $1, true, 900)`,
+      [proponente],
+    );
+    const colonne = await admin<{ column_name: string }>(
+      "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'film_pubblici'",
+    );
+    expect(colonne.map((c) => c.column_name)).not.toContain("proposto_da");
+    expect(colonne.map((c) => c.column_name)).not.toContain("stato");
+
+    const visti = await come("anon", null, (q) =>
+      q<{ titolo: string }>("select titolo from public.film_pubblici"),
+    );
+    expect(visti.map((f) => f.titolo)).not.toContain("Film in attesa di prova");
+    // I dieci film iniziali ci sono tutti; altri file di test possono averne aggiunti.
+    expect(visti.length).toBeGreaterThanOrEqual(10);
+    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Le otto montagne"]));
+  });
+
+  test("il nome del proponente compare solo se ha scelto di mostrarlo", async () => {
+    const id = await creaUtente(emailUnica("nome"));
+    await admin("update public.utenti set nome_pubblico = 'Maria' where id = $1", [id]);
+    for (const [titolo, mostra] of [["Con nome", true], ["Senza nome", false]] as const) {
+      await admin(
+        `insert into public.film (titolo, anno, paese, motivazione, categoria, stato, proposto_da, mostra_nome, ordine_iniziale)
+         values ($1, 2021, 'Spagna', 'prova', 'mondo', 'approvato', $2, $3, 901)`,
+        [titolo, id, mostra],
+      );
+    }
+    const righe = await come("anon", null, (q) =>
+      q<{ titolo: string; nome_proponente: string | null }>(
+        "select titolo, nome_proponente from public.film_pubblici where titolo in ('Con nome','Senza nome') order by titolo",
+      ),
+    );
+    expect(righe).toEqual([
+      { titolo: "Con nome", nome_proponente: "Maria" },
+      { titolo: "Senza nome", nome_proponente: null },
+    ]);
+  });
+
+  test("conteggi_voti_serata non rivela chi ha votato", async () => {
+    const { serata, film } = await primaSerataEFilm();
+    const id = await creaUtente(emailUnica("votante"));
+    await admin("insert into public.voti_serata (utente_id, serata_id, film_id) values ($1,$2,$3)", [id, serata, film]);
+    const colonne = await admin<{ column_name: string }>(
+      "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'conteggi_voti_serata' order by column_name",
+    );
+    expect(colonne.map((c) => c.column_name)).toEqual(["film_id", "serata_id", "voti"]);
+    const righe = await come("anon", null, (q) =>
+      q<{ voti: string }>("select voti from public.conteggi_voti_serata where serata_id = $1 and film_id = $2", [serata, film]),
+    );
+    expect(Number(righe[0].voti)).toBeGreaterThanOrEqual(1);
+  });
+
+  test("classifica_pubblica non rivela le valutazioni singole", async () => {
+    const colonne = await admin<{ column_name: string }>(
+      "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'classifica_pubblica' order by column_name",
+    );
+    expect(colonne.map((c) => c.column_name)).toEqual(["film_id", "media", "valutazioni"]);
+    await expect(
+      come("anon", null, (q) => q("select * from public.valutazioni")),
+    ).rejects.toThrow(/permission denied/);
+    const { serata, film } = await primaSerataEFilm();
+    const a = await creaUtente(emailUnica("v1"));
+    const b = await creaUtente(emailUnica("v2"));
+    for (const [u, voto] of [[a, 6], [b, 9]] as const) {
+      await admin("insert into public.valutazioni (utente_id, serata_id, film_id, voto) values ($1,$2,$3,$4)", [u, serata, film, voto]);
+    }
+    const [riga] = await come("anon", null, (q) =>
+      q<{ media: string; valutazioni: string }>("select media, valutazioni from public.classifica_pubblica where film_id = $1", [film]),
+    );
+    // Gli altri file di prova votano lo stesso film nello stesso database:
+    // il confronto è con ciò che le valutazioni contengono davvero, non con
+    // un numero fisso.
+    const [vero] = await admin<{ media: string; valutazioni: string }>(
+      "select avg(voto) as media, count(*) as valutazioni from public.valutazioni where film_id = $1",
+      [film],
+    );
+    expect(Number(riga.valutazioni)).toBe(Number(vero.valutazioni));
+    expect(Number(riga.valutazioni)).toBeGreaterThanOrEqual(2);
+    expect(Number(riga.media)).toBeCloseTo(Number(vero.media), 5);
+  });
+});
+
+describe("vincoli", () => {
+  test("un'unica riga di voto per (utente, serata)", async () => {
+    const { serata, film } = await primaSerataEFilm();
+    const altro = (await admin<{ id: string }>("select id from public.film where id <> $1 limit 1", [film]))[0].id;
+    const id = await creaUtente(emailUnica("doppio"));
+    await admin("insert into public.voti_serata (utente_id, serata_id, film_id) values ($1,$2,$3)", [id, serata, film]);
+    await expect(
+      admin("insert into public.voti_serata (utente_id, serata_id, film_id) values ($1,$2,$3)", [id, serata, altro]),
+    ).rejects.toThrow(/duplicate key|unique/);
+  });
+
+  test("la valutazione sta tra 1 e 10", async () => {
+    const { serata, film } = await primaSerataEFilm();
+    const id = await creaUtente(emailUnica("voto"));
+    for (const voto of [0, 11]) {
+      await expect(
+        admin("insert into public.valutazioni (utente_id, serata_id, film_id, voto) values ($1,$2,$3,$4)", [id, serata, film, voto]),
+      ).rejects.toThrow(/check/);
+    }
+  });
+
+  test("dati iniziali: 12 serate di mercoledì (8 votabili) e 10 film approvati", async () => {
+    const serate = await admin<{ data: string; votabile: boolean }>(
+      "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate where data < '2028-01-01' order by data",
+    );
+    expect(serate).toHaveLength(12);
+    expect(serate.filter((s) => s.votabile)).toHaveLength(8);
+    expect(serate[0].data).toBe("2027-01-20");
+    expect(serate[11].data).toBe("2027-06-23");
+    const film = await admin<{ categoria: string }>("select categoria from public.film where ordine_iniziale between 1 and 10");
+    expect(film).toHaveLength(10);
+    expect(film.filter((f) => f.categoria === "bambini").length).toBeGreaterThanOrEqual(2);
+  });
+});

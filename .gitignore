@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Environment variables — never commit keys
+.env
+.env.local
+.env*.local
+
+# Supabase CLI local state (contains the linked project ref)
+supabase/.temp/
+supabase/.branches/
+
+# Vercel
+.vercel/
+
+# Cloudflare adapter build output and local Worker state
+.open-next/
+.wrangler/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# TypeScript / Next.js generated
+*.tsbuildinfo
+next-env.d.ts
+
+# Test coverage
+/coverage
+
+# Local editor/agent configuration, not part of the app
+.claude/
