@@ -278,6 +278,21 @@ describe("vincoli", () => {
     }
   });
 
+  test("le descrizioni dei film sono di al più 50 parole; quelle dei film in programma, tra 35 e 50", async () => {
+    const parole = (s: string) => s.trim().split(/\s+/).length;
+    const tutti = await admin<{ titolo: string; motivazione: string }>(
+      "select titolo, motivazione from public.film where motivazione is not null",
+    );
+    expect(tutti.filter((f) => parole(f.motivazione) > 50).map((f) => f.titolo)).toEqual([]);
+    const inProgramma = await admin<{ titolo: string; motivazione: string }>(
+      `select titolo, motivazione from public.film
+       where stato = 'approvato'
+         and (ordine_iniziale between 1 and 15 or id in (select film_assegnato_id from public.serate where film_assegnato_id is not null))`,
+    );
+    expect(inProgramma.length).toBeGreaterThanOrEqual(17);
+    expect(inProgramma.filter((f) => parole(f.motivazione) < 35 || parole(f.motivazione) > 50).map((f) => f.titolo)).toEqual([]);
+  });
+
   test("dati iniziali: 12 serate di mercoledì (7 votabili: il 3 marzo è la serata ospite) e 10 film in gara", async () => {
     const serate = await admin<{ data: string; votabile: boolean }>(
       "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate where data < '2028-01-01' order by data",

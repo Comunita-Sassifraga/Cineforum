@@ -153,4 +153,4 @@ Senza chiave, o se TMDB non trova il film, il sito funziona lo stesso senza loca
 
 ### Proporre un film con il solo titolo
 
-Chi propone scrive il titolo, sceglie il film giusto tra i risultati di TMDB e **anno, paese, trama e locandina arrivano da soli** (la trama in italiano, al massimo 500 caratteri). Senza `TMDB_API_KEY`, o se TMDB non trova il film, si scrivono titolo e anno a mano. Lo stesso film non si può proporre due volte finché è in attesa o approvato.
+Chi propone scrive il titolo, sceglie il film giusto tra i risultati di TMDB e **anno, paese, trama e locandina arrivano da soli** (la trama in italiano, al massimo 50 parole). Senza `TMDB_API_KEY`, o se TMDB non trova il film, si scrivono titolo e anno a mano. Lo stesso film non si può proporre due volte finché è in attesa o approvato.
