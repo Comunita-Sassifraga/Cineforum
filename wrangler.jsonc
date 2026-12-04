@@ -18,6 +18,13 @@
 	"observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": true } },
 	// Indirizzo pubblico, usato nei link delle email e dalla pulizia notturna.
 	"vars": { "URL_APP": "https://cineforum.sassifraga.org" },
+	// Anteprime delle pull request (`wrangler preview`, lanciato da Workers
+	// Builds): dalla versione 4.171 di Wrangler il blocco è obbligatorio. Qui un
+	// indirizzo che non esiste, così un'anteprima non manda mai nessuno sul sito
+	// vero; i segreti non si ereditano, quindi l'anteprima mostra solo se il
+	// programma parte. Per provarla davvero servono i segreti di anteprima e
+	// l'indirizzo dell'anteprima (vedi PUBBLICAZIONE.md).
+	"previews": { "vars": { "URL_APP": "https://anteprima.invalid" } },
 	// Collega il sito al dominio: Cloudflare crea da solo il record DNS e il
 	// certificato (il dominio sassifraga.org deve stare su Cloudflare).
 	"routes": [{ "pattern": "cineforum.sassifraga.org", "custom_domain": true }],
