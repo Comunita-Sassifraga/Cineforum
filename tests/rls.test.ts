@@ -96,7 +96,7 @@ describe("viste pubbliche", () => {
     expect(visti.map((f) => f.titolo)).not.toContain("Film in attesa di prova");
     // I dieci film iniziali ci sono tutti; altri file di test possono averne aggiunti.
     expect(visti.length).toBeGreaterThanOrEqual(10);
-    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Siccità"]));
+    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Nausicaä della Valle del vento", "Siccità"]));
   });
 
   test("il 3 marzo è la serata di Siccità, a cura di Altra quota APS; il 12 maggio c'è Le otto montagne", async () => {
@@ -119,8 +119,10 @@ describe("viste pubbliche", () => {
     const registi = Object.fromEntries(righe.map((r) => [r.titolo, r.regista]));
     expect(registi["Siccità"]).toBe("Paolo Virzì");
     expect(registi["Il vento fa il suo giro"]).toBe("Giorgio Diritti");
-    for (const titolo of ["Io capitano", "Kirikù e la strega Karabà", "Le otto montagne", "Persepolis", "Heidi",
-      "Timbuktu", "Il mio vicino Totoro", "Wadjda", "Cafarnao"]) {
+    for (const titolo of ["Io capitano", "Kirikù e la strega Karabà", "Le otto montagne", "Persepolis",
+      "Il mio vicino Totoro", "Wadjda", "Cafarnao", "Nausicaä della Valle del vento",
+      "Into the Wild - Nelle terre selvagge", "Nuovo cinema Paradiso", "Lazzaro felice", "Flow",
+      "Il sale della terra", "Mediterraneo"]) {
       expect(registi[titolo], titolo).toBeTruthy();
     }
   });
@@ -145,6 +147,32 @@ describe("viste pubbliche", () => {
       { data: "2027-06-09", votabile: false, titolo: "E.T. l'extra-terrestre", regista: "Steven Spielberg" },
       { data: "2027-06-23", votabile: false, titolo: "La vita è bella", regista: "Roberto Benigni" },
     ]);
+  });
+
+  test("in gara Nausicaä e Into the Wild al posto di Heidi e Timbuktu, più cinque film da votare", async () => {
+    const righe = await come("anon", null, (q) =>
+      q<{ titolo: string; regista: string | null }>("select titolo, regista from public.film_pubblici"),
+    );
+    const titoli = righe.map((r) => r.titolo);
+    expect(titoli).toEqual(expect.arrayContaining([
+      "Nausicaä della Valle del vento", "Into the Wild - Nelle terre selvagge", "Nuovo cinema Paradiso",
+      "Lazzaro felice", "Flow", "Il sale della terra", "Mediterraneo",
+      "Il vento fa il suo giro", "Io capitano", "Kirikù e la strega Karabà", "Persepolis",
+      "Il mio vicino Totoro", "Wadjda", "Cafarnao",
+    ]));
+    expect(titoli).not.toContain("Heidi");
+    expect(titoli).not.toContain("Timbuktu");
+    expect(righe.find((r) => r.titolo === "Nausicaä della Valle del vento")?.regista).toBe("Hayao Miyazaki");
+
+    // Tutti i nuovi sono in gara: nessuno è assegnato a una serata fissa.
+    const fissi = await admin<{ titolo: string }>(
+      `select f.titolo from public.film f join public.serate s on s.film_assegnato_id = f.id
+       where s.a_cura_di is not null or not s.votabile`,
+    );
+    for (const titolo of ["Nausicaä della Valle del vento", "Into the Wild - Nelle terre selvagge", "Nuovo cinema Paradiso",
+      "Lazzaro felice", "Flow", "Il sale della terra", "Mediterraneo"]) {
+      expect(fissi.map((f) => f.titolo)).not.toContain(titolo);
+    }
   });
 
   test("la locandina sparisce col film e si salva una sola volta per film", async () => {
