@@ -2,7 +2,8 @@
   "app": {
     "nome": "Sassifraga Film Club",
     "nomeBreve": "Film Club",
-    "descrizione": "Il film club della comunità di Ronco Canavese: scegli i film, vota e dai il tuo voto dopo la proiezione."
+    "descrizione": "Il film club della comunità di Ronco Canavese: scegli i film, vota e dai il tuo voto dopo la proiezione.",
+    "immagineCondivisione": "Logo del Sassifraga Film Club"
   },
   "intestazione": {
     "calendario": "Calendario",
