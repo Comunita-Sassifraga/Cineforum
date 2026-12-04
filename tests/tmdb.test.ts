@@ -121,13 +121,20 @@ describe("dettagli di un film su TMDB", () => {
   const scheda = {
     id: 5, title: "Siccità", release_date: "2022-09-29", overview: "  Roma senza pioggia.  ", poster_path: "/s.jpg",
     production_countries: [{ iso_3166_1: "IT" }, { iso_3166_1: "FR" }],
+    credits: { crew: [
+      { job: "Producer", name: "Qualcuno" },
+      { job: "Director", name: "Paolo Virzì" },
+      { job: "Director", name: "Altra Persona" },
+      { job: "Director", name: "Paolo Virzì" },
+    ] },
   };
 
   test("titolo, anno, paesi in italiano, trama ripulita e locandina", async () => {
     const { fetchFinto, chiamate } = rispondi({ "/3/movie/5": scheda });
     const d = await dettagliFilmTmdb({ id: 5, chiave: "k" }, fetchFinto);
-    expect(d).toEqual({ id: 5, titolo: "Siccità", anno: 2022, paese: "Italia / Francia", trama: "Roma senza pioggia.", percorsoLocandina: "/s.jpg" });
+    expect(d).toEqual({ id: 5, titolo: "Siccità", anno: 2022, paese: "Italia / Francia", trama: "Roma senza pioggia.", percorsoLocandina: "/s.jpg", regista: "Paolo Virzì e Altra Persona" });
     expect(new URL(chiamate[0]).searchParams.get("language")).toBe("it-IT");
+    expect(new URL(chiamate[0]).searchParams.get("append_to_response")).toBe("credits");
   });
 
   test("la trama si accorcia a 500 caratteri su una frase o una parola intera", async () => {
@@ -141,7 +148,7 @@ describe("dettagli di un film su TMDB", () => {
   test("senza trama, paesi o data i campi restano vuoti; senza anno non c'è scheda", async () => {
     const vuota = { id: 6, title: "Muto", release_date: "1999-01-01", overview: "", poster_path: null, production_countries: [] };
     const d = await dettagliFilmTmdb({ id: 6, chiave: "k" }, rispondi({ "/3/movie/6": vuota }).fetchFinto);
-    expect(d).toEqual({ id: 6, titolo: "Muto", anno: 1999, paese: undefined, trama: undefined, percorsoLocandina: undefined });
+    expect(d).toEqual({ id: 6, titolo: "Muto", anno: 1999, paese: undefined, trama: undefined, percorsoLocandina: undefined, regista: undefined });
     const senzaData = await dettagliFilmTmdb({ id: 7, chiave: "k" }, rispondi({ "/3/movie/7": { ...vuota, id: 7, release_date: "" } }).fetchFinto);
     expect(senzaData).toBeNull();
   });

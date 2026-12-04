@@ -115,3 +115,17 @@ describe("serata ospite (a cura di un'altra associazione)", () => {
     expect(p[0].filmId).toBeNull();
   });
 });
+
+describe("film fisso su una serata non votabile", () => {
+  test("il film assegnato a una serata non votabile è riservato a quella serata", () => {
+    const serate = [serata("s1", "2027-01-20"), serata("s2", "2027-05-12", "A", false)];
+    const p = calcolaProgramma(serate, FILM, voti("s1", "A", "A", "A"));
+    expect(p.map((v) => [v.serataId, v.filmId])).toEqual([["s1", "B"], ["s2", "A"]]);
+  });
+
+  test("una serata non votabile col film fisso non ne cambia al variare dei voti altrove", () => {
+    const serate = [serata("s1", "2027-01-20"), serata("s2", "2027-02-03"), serata("s3", "2027-05-12", "B", false)];
+    const p = calcolaProgramma(serate, FILM, []);
+    expect(p.map((v) => v.filmId)).toEqual(["A", "C", "B"]);
+  });
+});

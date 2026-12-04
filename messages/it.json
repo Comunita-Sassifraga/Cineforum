@@ -67,7 +67,8 @@
     "proposto": "Proposto da {nome}",
     "scheda": "Scheda del film",
     "nessunCandidato": "Non ci sono ancora film tra cui scegliere.",
-    "locandinaAlt": "Locandina di {titolo}"
+    "locandinaAlt": "Locandina di {titolo}",
+    "diRegista": "di {regista}"
   },
   "esiti": {
     "votoOk": "Voto registrato.",
