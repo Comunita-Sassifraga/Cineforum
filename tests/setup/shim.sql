@@ -24,10 +24,9 @@ create schema auth;
 grant usage on schema public to anon, authenticated, service_role;
 grant usage on schema auth to anon, authenticated, service_role;
 
--- Come Supabase: service_role riceve tutto di default, anon/authenticated no
+-- Come i progetti Supabase nuovi: nessuno riceve permessi di default sulle
+-- tabelle create da una migrazione; vanno concessi in modo esplicito.
 -- (le migration li revocano comunque esplicitamente).
-alter default privileges for role postgres in schema public grant all on tables to service_role;
-alter default privileges for role postgres in schema public grant all on sequences to service_role;
 alter default privileges for role postgres in schema public grant execute on functions to anon, authenticated, service_role;
 
 create table auth.users (

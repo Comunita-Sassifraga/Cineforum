@@ -1,5 +1,6 @@
 /** Legge serate, film e voti e ne ricava il programma. Server only, client di servizio. */
 
+import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 import {
   calcolaProgramma,
@@ -16,7 +17,7 @@ export async function leggiProgramma(): Promise<VoceProgramma[]> {
     db.from("film").select("id, ordine_iniziale, stato"),
     db.from("voti_serata").select("serata_id, film_id"),
   ]);
-  for (const r of [serate, film, voti]) if (r.error) throw new Error(r.error.message);
+  for (const r of [serate, film, voti]) if (r.error) throw erroreDb(r.error);
 
   return calcolaProgramma(
     (serate.data as Array<{ id: string; data: string; votabile: boolean; film_assegnato_id: string | null }>).map(

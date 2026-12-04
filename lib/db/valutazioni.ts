@@ -4,6 +4,7 @@
  * funzione SQL (che si può chiamare solo col client di servizio).
  */
 
+import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { leggiProgramma } from "@/lib/db/programma";
 import { filmDellaSerata } from "@/lib/voto/programma";
@@ -29,7 +30,7 @@ export async function valutaFilm(
     p_voto: voto,
     p_adesso: adesso.toISOString(),
   });
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
   if (data === "ok") return { ok: true };
   return { ok: false, motivo: data as "non_presente" | "voto_non_valido" | "chiusa" | "senza_film" };
 }
