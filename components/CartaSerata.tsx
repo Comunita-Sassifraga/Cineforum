@@ -40,6 +40,9 @@ export function CartaSerata({
             {riempi(t.serata.meta, { paese: film.paese, anno: film.anno })} · {t.categorie[film.categoria]}
           </span>
         ) : null}
+        {serata.aCuraDi ? (
+          <span className="text-nota text-testo-secondario">{riempi(t.calendario.aCuraDi, { chi: serata.aCuraDi })}</span>
+        ) : null}
         {riga ? <span className="font-grassetto text-verde-testo">{riga}</span> : null}
         <span className="text-verde-testo underline">{t.calendario.apri}</span>
       </Link>

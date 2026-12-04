@@ -44,7 +44,8 @@
     "chiudeTra": "On vote encore pendant {giorni} jours",
     "nessunFilm": "Aucun film",
     "alleOre": "à {ora}",
-    "apri": "Voir les films et voter"
+    "apri": "Voir les films et voter",
+    "aCuraDi": "organisée par {chi}"
   },
   "serata": {
     "titolo": "Soirée du {data}",

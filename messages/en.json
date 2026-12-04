@@ -44,7 +44,8 @@
     "chiudeTra": "Voting is open for {giorni} more days",
     "nessunFilm": "No film",
     "alleOre": "at {ora}",
-    "apri": "See the films and vote"
+    "apri": "See the films and vote",
+    "aCuraDi": "hosted by {chi}"
   },
   "serata": {
     "titolo": "Evening of {data}",

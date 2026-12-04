@@ -28,6 +28,8 @@ export type SerataPubblica = {
   oraInizio: string | null;
   luogo: string | null;
   votabile: boolean;
+  /** Associazione che cura la serata, se non è quella del cineforum. */
+  aCuraDi: string | null;
 };
 
 export type VistaCalendario = {
@@ -40,7 +42,7 @@ export type VistaCalendario = {
 export async function leggiVistaCalendario(): Promise<VistaCalendario> {
   const db = clientDiServizio();
   const [serate, film, programma] = await Promise.all([
-    db.from("serate_pubbliche").select("id, data, ora_inizio, luogo, votabile").order("data"),
+    db.from("serate_pubbliche").select("id, data, ora_inizio, luogo, votabile, a_cura_di").order("data"),
     db
       .from("film_pubblici")
       .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente"),
@@ -52,12 +54,14 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
   return {
     serate: (serate.data as Array<{
       id: string; data: string; ora_inizio: string | null; luogo: string | null; votabile: boolean;
+      a_cura_di: string | null;
     }>).map((s) => ({
       id: s.id,
       data: s.data,
       oraInizio: s.ora_inizio ? s.ora_inizio.slice(0, 5) : null,
       luogo: s.luogo,
       votabile: s.votabile,
+      aCuraDi: s.a_cura_di,
     })),
     film: (film.data as Array<{
       id: string; titolo: string; anno: number; paese: string; motivazione: string;

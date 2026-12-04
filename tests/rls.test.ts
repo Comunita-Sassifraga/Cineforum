@@ -94,7 +94,29 @@ describe("viste pubbliche", () => {
     expect(visti.map((f) => f.titolo)).not.toContain("Film in attesa di prova");
     // I dieci film iniziali ci sono tutti; altri file di test possono averne aggiunti.
     expect(visti.length).toBeGreaterThanOrEqual(10);
-    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Le otto montagne"]));
+    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Siccità"]));
+  });
+
+  test("il 12 maggio è la serata di Siccità, a cura di Altra quota APS; Le otto montagne non è più in programma", async () => {
+    const righe = await come("anon", null, (q) =>
+      q<{ a_cura_di: string | null; titolo: string | null }>(
+        `select s.a_cura_di, f.titolo from public.serate_pubbliche s
+         left join public.film_pubblici f on f.id = s.film_assegnato_id where s.data = '2027-05-12'`,
+      ),
+    );
+    expect(righe).toEqual([{ a_cura_di: "Altra quota APS", titolo: "Siccità" }]);
+
+    const film = await admin<{ anno: number; paese: string; stato: string }>(
+      "select anno, paese, stato from public.film where titolo = 'Siccità'",
+    );
+    expect(film).toEqual([{ anno: 2022, paese: "Italia", stato: "approvato" }]);
+
+    const ottoMontagne = await admin<{ stato: string }>("select stato from public.film where titolo = 'Le otto montagne'");
+    expect(ottoMontagne).toEqual([{ stato: "ritirato" }]);
+    const marzo = await admin<{ film_assegnato_id: string | null }>(
+      "select film_assegnato_id from public.serate where data = '2027-03-03'",
+    );
+    expect(marzo).toEqual([{ film_assegnato_id: null }]);
   });
 
   test("il nome del proponente compare solo se ha scelto di mostrarlo", async () => {

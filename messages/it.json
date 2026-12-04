@@ -44,7 +44,8 @@
     "chiudeTra": "Si vota ancora per {giorni} giorni",
     "nessunFilm": "Nessun film",
     "alleOre": "alle {ora}",
-    "apri": "Vedi i film e vota"
+    "apri": "Vedi i film e vota",
+    "aCuraDi": "a cura di {chi}"
   },
   "serata": {
     "titolo": "Serata di {data}",

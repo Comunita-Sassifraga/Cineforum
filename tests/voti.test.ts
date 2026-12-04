@@ -59,6 +59,13 @@ describe("voto sulle serate", () => {
     expect(await vota(u, "00000000-0000-0000-0000-000000000000", a, PRESTO)).toBe("serata_non_votabile");
   });
 
+  test("il film di una serata ospite è riservato: non si vota nelle altre serate", async () => {
+    const [s] = await serate();
+    const u = await creaUtente(emailUnica("ospite"));
+    const [{ id }] = await admin<{ id: string }>("select id from public.film where titolo = 'Siccità'");
+    expect(await vota(u, s.id, id, PRESTO)).toBe("film_non_votabile");
+  });
+
   test("un film in_attesa, ritirato o inesistente rifiuta con film_non_votabile", async () => {
     const [s] = await serate();
     const u = await creaUtente(emailUnica("filmno"));

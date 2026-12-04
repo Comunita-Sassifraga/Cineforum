@@ -45,8 +45,15 @@ export default async function PaginaSerata({
   const codiceAperto = serataIniziata && adesso <= finestra.a;
   const valutazioneAperta = adesso < fineModificaValutazione(serata.data);
 
+  // Il film di una serata ospite è riservato a quella serata: non è tra i candidati altrove.
+  const riservati = new Set(
+    vista.programma
+      .filter((v) => vista.serate.find((s) => s.id === v.serataId)?.aCuraDi && v.filmId)
+      .map((v) => v.filmId),
+  );
   const candidati: Candidato[] = serata.votabile
     ? vista.film
+        .filter((film) => !riservati.has(film.id))
         .map((film) => ({
           film,
           voti: voce?.conteggi[film.id] ?? 0,
@@ -67,9 +74,10 @@ export default async function PaginaSerata({
       <Esito codice={primo((await searchParams).esito)} t={t} />
 
       {filmDellaSerata ? <p className="text-titolo-sezione font-grassetto">{filmDellaSerata.titolo}</p> : null}
+      {serata.aCuraDi ? <p className="text-testo-secondario">{riempi(t.calendario.aCuraDi, { chi: serata.aCuraDi })}</p> : null}
 
       {!serata.votabile ? (
-        <p>{t.serata.daDecidereTesto}</p>
+        filmDellaSerata ? null : <p>{t.serata.daDecidereTesto}</p>
       ) : (
         <section className="flex flex-col gap-4">
           <h2 className="text-titolo-sezione font-grassetto">{t.serata.candidati}</h2>
