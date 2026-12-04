@@ -132,6 +132,21 @@ describe("viste pubbliche", () => {
     expect(luoghi).toEqual([{ luogo: SEDE_NOME }]);
   });
 
+  test("le ultime tre serate: Il dottor Stranamore, E.T., La vita è bella, già decisi e non in gara", async () => {
+    const righe = await come("anon", null, (q) =>
+      q<{ data: string; votabile: boolean; titolo: string | null; regista: string | null }>(
+        `select to_char(s.data,'YYYY-MM-DD') as data, s.votabile, f.titolo, f.regista
+         from public.serate_pubbliche s left join public.film_pubblici f on f.id = s.film_assegnato_id
+         where s.data in ('2027-05-26', '2027-06-09', '2027-06-23') order by s.data`,
+      ),
+    );
+    expect(righe).toEqual([
+      { data: "2027-05-26", votabile: false, titolo: "Il dottor Stranamore", regista: "Stanley Kubrick" },
+      { data: "2027-06-09", votabile: false, titolo: "E.T. l'extra-terrestre", regista: "Steven Spielberg" },
+      { data: "2027-06-23", votabile: false, titolo: "La vita è bella", regista: "Roberto Benigni" },
+    ]);
+  });
+
   test("la locandina sparisce col film e si salva una sola volta per film", async () => {
     const [{ id }] = await admin<{ id: string }>(
       `insert into public.film (titolo, anno, paese, motivazione, categoria, stato)
