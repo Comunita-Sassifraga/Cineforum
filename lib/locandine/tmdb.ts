@@ -9,7 +9,7 @@ export type FetchLike = (url: string | URL, init?: RequestInit) => Promise<Respo
 export type Locandina = { tipo: string; dati: Uint8Array };
 
 const API = "https://api.themoviedb.org/3/search/movie";
-const IMMAGINI = "https://image.tmdb.org/t/p/w342";
+const IMMAGINI = "https://image.tmdb.org/t/p/w500";
 const LIMITE_BYTE = 1_000_000;
 const TIPI = ["image/jpeg", "image/png", "image/webp"];
 /** Il token «API Read Access» (v4) è lungo e va nell'intestazione; la chiave v3 è di 32 caratteri. */

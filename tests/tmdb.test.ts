@@ -28,7 +28,7 @@ function finto(opzioni: { risultati?: unknown[]; statoRicerca?: number; tipoImma
 }
 
 describe("locandina da TMDB", () => {
-  test("cerca per titolo e anno e scarica la prima locandina in larghezza 342", async () => {
+  test("cerca per titolo e anno e scarica la prima locandina in larghezza 500", async () => {
     const { fetchFinto, chiamate } = finto();
     const r = await scaricaLocandinaDaTmdb({ titolo: "Siccità", anno: 2022, chiave: "k".repeat(32) }, fetchFinto);
     expect(r).toEqual({ tipo: "image/jpeg", dati: PNG });
@@ -36,7 +36,7 @@ describe("locandina da TMDB", () => {
     expect(ricerca.searchParams.get("query")).toBe("Siccità");
     expect(ricerca.searchParams.get("year")).toBe("2022");
     expect(ricerca.searchParams.get("api_key")).toBe("k".repeat(32));
-    expect(chiamate[1].url).toBe("https://image.tmdb.org/t/p/w342/abc.jpg");
+    expect(chiamate[1].url).toBe("https://image.tmdb.org/t/p/w500/abc.jpg");
   });
 
   test("un token lungo (v4) va nell'intestazione, non nell'indirizzo", async () => {

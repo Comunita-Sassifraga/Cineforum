@@ -1,6 +1,6 @@
 {
   "app": {
-    "nome": "Ronco Canavese Film Club",
+    "nome": "Sassifraga Film Club",
     "nomeBreve": "Film Club",
     "descrizione": "The community film club of Ronco Canavese: choose the films, vote and rate after the screening."
   },
@@ -13,7 +13,7 @@
     "impostazioni": "Settings"
   },
   "accesso": {
-    "titolo": "Join the Film Club",
+    "titolo": "Join the Sassifraga Film Club",
     "spiegazione": "Enter your email address: we send you a link to sign in, no password needed.",
     "etichettaEmail": "Your email address",
     "pulsante": "Send me the link",
@@ -37,7 +37,7 @@
     "bambini": "For children"
   },
   "calendario": {
-    "titolo": "Film club calendar",
+    "titolo": "Sassifraga Film Club calendar",
     "introduzione": "Every other Wednesday evening, from January to June. You can change the film of an evening by voting up to 7 days before.",
     "daDecidere": "To be decided: we'll see",
     "votoChiuso": "Voting closed",

@@ -76,7 +76,7 @@ export default async function PaginaSerata({
 
       {filmDellaSerata ? (
         <div className="flex items-start gap-4">
-          <Locandina film={filmDellaSerata} t={t} className="w-32" />
+          <Locandina film={filmDellaSerata} t={t} className="w-44" />
           <p className="text-titolo-sezione font-grassetto">{filmDellaSerata.titolo}</p>
         </div>
       ) : null}
