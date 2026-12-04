@@ -140,6 +140,12 @@ errore 500 (`e is not defined`); con la 16.4.6 (e la 16.3.4) funziona. Le falle 
 Se Dependabot segnala una falla di sicurezza in Next, vale la pena provare la
 nuova versione con questa procedura, non ignorarla.
 
+**Anteprime delle pull request.** Su ogni PR Cloudflare lancia `npx wrangler preview`.
+Da Wrangler 4.171 il comando vuole il blocco `previews` in `wrangler.jsonc`
+(senza, la compilazione riesce ma la pubblicazione dell'anteprima dà errore);
+c'è già, con un indirizzo finto per `URL_APP`. L'anteprima non riceve i segreti
+del sito: dice solo se il programma si avvia.
+
 ## Locandine dei film (facoltativo)
 
 Le locandine vengono da [TMDB](https://www.themoviedb.org), si scaricano **una volta sola** e poi si servono dal nostro dominio (`/locandina/<film>`): i visitatori non parlano mai con TMDB.
