@@ -1,7 +1,6 @@
 -- Serata ospite: il 12 maggio 2027 è a cura di Altra quota APS e proietta
--- «Siccità» (Paolo Virzì, 2022) al posto di «Le otto montagne».
--- «Le otto montagne» resta in archivio come ritirato (reversibile); la serata
--- del 3 marzo, che lo aveva assegnato, torna a quella votabile senza film fisso.
+-- «Le otto montagne». Al suo posto, nella serata del 3 marzo (votabile come le
+-- altre), entra «Siccità» (Paolo Virzì, 2022).
 
 alter table public.serate
   add column a_cura_di text check (char_length(a_cura_di) between 1 and 80);
@@ -12,18 +11,21 @@ with (security_invoker = false) as
 select id, data, ora_inizio, luogo, votabile, film_assegnato_id, a_cura_di
 from public.serate;
 
-insert into public.film (titolo, anno, paese, motivazione, categoria, stato)
+insert into public.film (titolo, anno, paese, motivazione, categoria, stato, ordine_iniziale)
 values ('Siccità', 2022, 'Italia',
   'Roma dopo tre anni senza pioggia: un film corale di Paolo Virzì su una città e una comunità messe alla prova dalla scarsità d''acqua.',
-  'mondo', 'approvato');
+  'mondo', 'approvato', 4);
 
-update public.film set stato = 'ritirato' where titolo = 'Le otto montagne';
+-- «Le otto montagne» passa alla serata ospite: fuori dalla gara delle altre serate.
+update public.film set ordine_iniziale = null where titolo = 'Le otto montagne';
 
-update public.serate set film_assegnato_id = null where data = '2027-03-03';
+update public.serate
+set film_assegnato_id = (select id from public.film where titolo = 'Siccità')
+where data = '2027-03-03';
 
 update public.serate
 set a_cura_di = 'Altra quota APS',
-    film_assegnato_id = (select id from public.film where titolo = 'Siccità')
+    film_assegnato_id = (select id from public.film where titolo = 'Le otto montagne')
 where data = '2027-05-12';
 
 -- Il film di una serata ospite è riservato a quella serata: non si vota altrove.

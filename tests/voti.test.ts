@@ -62,7 +62,7 @@ describe("voto sulle serate", () => {
   test("il film di una serata ospite è riservato: non si vota nelle altre serate", async () => {
     const [s] = await serate();
     const u = await creaUtente(emailUnica("ospite"));
-    const [{ id }] = await admin<{ id: string }>("select id from public.film where titolo = 'Siccità'");
+    const [{ id }] = await admin<{ id: string }>("select id from public.film where titolo = 'Le otto montagne'");
     expect(await vota(u, s.id, id, PRESTO)).toBe("film_non_votabile");
   });
 
