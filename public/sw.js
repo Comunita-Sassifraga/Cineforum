@@ -47,9 +47,10 @@ const PAGINE = [CALENDARIO, SENZA_COLLEGAMENTO];
  * File senza dati personali e con un nome che cambia quando cambia il
  * contenuto, così una copia vecchia non può essere quella sbagliata.
  * `/_next/image` porta il logo dell'intestazione: l'indirizzo contiene il nome
- * con l'impronta del file.
+ * con l'impronta del file. `/logo-sassifraga.png` ha invece un nome fisso: se
+ * si sostituisce il file, si alza VERSIONE perché nessuno tenga la copia vecchia.
  */
-const RISORSE = ["/_next/static/", "/_next/image", "/icona-", "/logo.png"];
+const RISORSE = ["/_next/static/", "/_next/image", "/icona-", "/logo.png", "/logo-sassifraga.png"];
 
 /**
  * Se, e come, questo indirizzo può essere conservato.
