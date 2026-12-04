@@ -1,5 +1,5 @@
 # Next.js e l'adattatore di Cloudflare vanno aggiornati insieme e provati: con
-# Next 16.5.0 il sito pubblicato dava 500 ("e is not defined"), con la 16.3.4 no.
+# Next 16.5.0 il sito pubblicato dava 500 ("e is not defined"); la 16.3.4 e la 16.4.6 no.
 # Quindi niente aggiornamenti automatici di questi tre pacchetti: si fanno a mano,
 # con `npm run cloudflare:build` e una prova (vedi PUBBLICAZIONE.md).
 version: 2

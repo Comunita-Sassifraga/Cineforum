@@ -135,7 +135,7 @@ prima in locale con `npx supabase start` su una macchina con Docker:
 
 Non unire alla cieca le richieste automatiche di Dependabot su `next`,
 `@opennextjs/cloudflare` o `wrangler`. Con Next 16.5.0 il sito pubblicato dava
-errore 500 (`e is not defined`); con la 16.3.4 funziona. Prima di aggiornare:
+errore 500 (`e is not defined`); con la 16.4.6 (e la 16.3.4) funziona. Le falle di sicurezza segnalate fino a Next 16.4.4 sono chiuse dalla 16.4.6. Prima di aggiornare:
 `npm run cloudflare:build`, poi `npx wrangler dev` e una richiesta a `/accedi`.
 Se Dependabot segnala una falla di sicurezza in Next, vale la pena provare la
 nuova versione con questa procedura, non ignorarla.
