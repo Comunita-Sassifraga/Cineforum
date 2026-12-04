@@ -59,6 +59,7 @@ npx wrangler secret put SUPABASE_ANON_KEY
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 npx wrangler secret put CHIAVE_IMPRONTE_ACCESSO   # stringa lunga e casuale
 npx wrangler secret put CRON_SECRET               # stringa lunga e casuale
+npx wrangler secret put RESEND_API_KEY            # la stessa chiave dell'SMTP: avviso prima delle serate (§5c)
 npx wrangler secret put TMDB_API_KEY              # facoltativa: locandine (vedi sotto)
 ```
 
@@ -100,6 +101,30 @@ senza i segreti `URL_APP` e `CRON_SECRET` l'azione fallisce e non protegge; e
 GitHub spegne le azioni pianificate dei repository pubblici senza attività da
 60 giorni (controlla le regole attuali): se capita, basta riattivarla da
 Actions.
+
+## 5c. Avviso per email prima di ogni serata
+
+Il giorno in cui chiude il voto (7 giorni prima della serata) l'azione
+`.github/workflows/avvisi.yml` chiama `/api/mestieri/avvisi`, che dalle 9:00 di
+Roma scrive a tutte le persone con l'interruttore acceso (Impostazioni → «Avviso
+prima della serata», acceso di partenza): il film scelto, data, **21:00**, luogo
+con mappa e il collegamento per spegnere gli avvisi. Una sola email per persona
+e per serata (registro `avvisi_serata_inviati`); se un invio fallisce, quella
+persona viene rimessa in coda e riprova alla chiamata successiva (due al giorno,
+l'ora legale cambia l'orario UTC). Servono:
+
+- `npx wrangler secret put RESEND_API_KEY` (la stessa chiave dell'SMTP) e un
+  nuovo deploy;
+- `URL_APP` e `CRON_SECRET` in GitHub, come per le pulizie;
+- la migrazione `20261212090000_avvisi_serata.sql` (`db push --remote`): mette
+  21:00 su tutte le serate. Attenzione: la finestra del codice di presenza parte
+  all'ora d'inizio, quindi da ora si apre alle 21:00 e non più a mezzanotte.
+
+Resend gratuito: 100 email al giorno e 3000 al mese. Con più di 100 iscritte
+l'avviso non arriva a tutte nello stesso giorno: serve il piano a pagamento o
+meno persone. Prova a mano: `curl -H "Authorization: Bearer $CRON_SECRET" \
+https://cineforum.sassifraga.org/api/mestieri/avvisi` (risponde con i conteggi;
+spedisce davvero solo se oggi è il giorno giusto).
 
 ## 5b. Copie di sicurezza
 

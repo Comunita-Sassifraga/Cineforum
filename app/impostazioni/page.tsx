@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { cancellaAccountAction, salvaNomeAction } from "@/app/impostazioni/actions";
+import { cancellaAccountAction, salvaAvvisiAction, salvaNomeAction } from "@/app/impostazioni/actions";
 import { Esito } from "@/components/Esito";
 import { SelettoreLingua } from "@/components/SelettoreLingua";
 import { bottoneDistruttivo, bottoneSecondario, campo, notaControllo } from "@/components/controlli";
 import { NOME_PUBBLICO_MAX } from "@/lib/nome-pubblico";
 import { sonoAmministratore } from "@/lib/auth/ruoli";
-import { nomePubblicoAttuale } from "@/lib/db/diritti";
+import { avvisiEmailAttivi, nomePubblicoAttuale } from "@/lib/db/diritti";
 import { clientServer } from "@/lib/db/server";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { redirect } from "next/navigation";
@@ -16,7 +16,11 @@ export default async function Impostazioni({ searchParams }: { searchParams: Par
   const { lingua, t, utente } = await contestoPagina();
   if (!utente) redirect("/accedi?dopo=%2Fimpostazioni");
   const client = await clientServer();
-  const [nome, amministratore] = await Promise.all([nomePubblicoAttuale(client, utente.id), sonoAmministratore(client)]);
+  const [nome, amministratore, avvisi] = await Promise.all([
+    nomePubblicoAttuale(client, utente.id),
+    sonoAmministratore(client),
+    avvisiEmailAttivi(client, utente.id),
+  ]);
   const i = t.impostazioni;
 
   return (
@@ -37,6 +41,18 @@ export default async function Impostazioni({ searchParams }: { searchParams: Par
         <h2 className="text-titolo-sezione font-grassetto">{i.linguaTitolo}</h2>
         <p className="text-nota text-testo-secondario">{i.linguaSpiegazione}</p>
         <SelettoreLingua lingua={lingua} />
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-titolo-sezione font-grassetto">{i.avvisiTitolo}</h2>
+        <form action={salvaAvvisiAction} className="flex flex-col gap-2">
+          <p className="text-nota text-testo-secondario">{i.avvisiSpiegazione}</p>
+          <label className="flex min-h-tocco items-center gap-2">
+            <input type="checkbox" name="avvisi" defaultChecked={avvisi} />
+            {i.avvisiEtichetta}
+          </label>
+          <button type="submit" className={bottoneSecondario}>{i.salvaAvvisi}</button>
+        </form>
       </section>
 
       <section className="flex flex-col gap-2">

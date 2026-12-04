@@ -47,3 +47,15 @@ export const URL_SITO = "https://www.sassifraga.org";
 
 /** Informativa privacy dell'associazione (va aggiornata perché copra anche il Cineforum). */
 export const URL_INFORMATIVA_PRIVACY = "https://www.sassifraga.org/trasparenza/privacy";
+
+/** Ora d'inizio di ogni serata, se non se ne scrive un'altra. Il database usa lo stesso valore (21:00). */
+export const ORA_INIZIO_SERATA = "21:00";
+
+/** L'avviso per email parte quanti giorni prima della serata: il giorno in cui chiude il voto. */
+export const GIORNI_AVVISO_SERATA = 7;
+
+/** Ora di Roma (0-23) a cui parte l'avviso, quel giorno. */
+export const ORA_INVIO_AVVISO = 9;
+
+/** Pausa tra un'email e l'altra: Resend accetta 2 richieste al secondo. */
+export const PAUSA_TRA_EMAIL_MS = 600;

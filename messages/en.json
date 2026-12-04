@@ -185,11 +185,27 @@
     "confermaCancella": "I understand: I want to delete my account",
     "pulsanteCancella": "Delete my account",
     "accedi": "Sign in to change the settings.",
-    "amministrazione": "Administration panel"
+    "amministrazione": "Administration panel",
+    "avvisiTitolo": "Notice before each evening",
+    "avvisiSpiegazione": "One week before each evening we email you the chosen film, the time and the place. One message per evening.",
+    "avvisiEtichetta": "I want to receive the email notice",
+    "salvaAvvisi": "Save"
   },
   "senzaCollegamento": {
     "titolo": "No connection",
     "testo": "There is no connection. The calendar you had already opened stays here to read; to vote, suggest or rate you need a connection.",
     "riprova": "Try again"
+  },
+  "avviso": {
+    "oggetto": "In 7 days at the Film Club: {titolo}, at {ora}",
+    "intro": "In one week, on {data} at {ora}, the Sassifraga Film Club is showing:",
+    "regia": "Directed by: {regista}",
+    "dove": "Where: {luogo}",
+    "mappa": "Map: {url}",
+    "aCuraDi": "Evening hosted by {chi}",
+    "deciso": "Voting is closed: this is the film. More about the evening:",
+    "disiscrizione": "Don't want these notices any more? You can turn them off in Settings:",
+    "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
+    "saluto": "Hello,"
   }
 }

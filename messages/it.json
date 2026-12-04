@@ -185,11 +185,27 @@
     "confermaCancella": "Ho capito: voglio cancellare il mio account",
     "pulsanteCancella": "Cancella il mio account",
     "accedi": "Accedi per cambiare le impostazioni.",
-    "amministrazione": "Pannello di amministrazione"
+    "amministrazione": "Pannello di amministrazione",
+    "avvisiTitolo": "Avviso prima della serata",
+    "avvisiSpiegazione": "Una settimana prima di ogni serata ti scriviamo il film scelto, l'orario e il luogo. Un solo messaggio a serata.",
+    "avvisiEtichetta": "Voglio ricevere l'avviso per email",
+    "salvaAvvisi": "Salva"
   },
   "senzaCollegamento": {
     "titolo": "Senza collegamento",
     "testo": "Non c'è connessione. Il calendario che avevi già aperto resta qui da leggere; per votare, proporre o dare un voto serve la connessione.",
     "riprova": "Riprova"
+  },
+  "avviso": {
+    "oggetto": "Tra 7 giorni al Film Club: {titolo}, alle {ora}",
+    "intro": "Tra una settimana, {data} alle {ora}, al Sassifraga Film Club si guarda:",
+    "regia": "Regia: {regista}",
+    "dove": "Dove: {luogo}",
+    "mappa": "Mappa: {url}",
+    "aCuraDi": "Serata a cura di {chi}",
+    "deciso": "Il voto è chiuso: il film è questo. Altre informazioni sulla serata:",
+    "disiscrizione": "Non vuoi più ricevere questi avvisi? Puoi spegnerli nelle Impostazioni:",
+    "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
+    "saluto": "Ciao,"
   }
 }

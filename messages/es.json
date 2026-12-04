@@ -185,11 +185,27 @@
     "confermaCancella": "Lo entiendo: quiero borrar mi cuenta",
     "pulsanteCancella": "Borrar mi cuenta",
     "accedi": "Accede para cambiar los ajustes.",
-    "amministrazione": "Panel de administración"
+    "amministrazione": "Panel de administración",
+    "avvisiTitolo": "Aviso antes de cada velada",
+    "avvisiSpiegazione": "Una semana antes de cada velada te escribimos la película elegida, el horario y el lugar. Un solo mensaje por velada.",
+    "avvisiEtichetta": "Quiero recibir el aviso por email",
+    "salvaAvvisi": "Guardar"
   },
   "senzaCollegamento": {
     "titolo": "Sin conexión",
     "testo": "No hay conexión. El calendario que ya habías abierto sigue aquí para leerlo; para votar, proponer o puntuar hace falta conexión.",
     "riprova": "Reintentar"
+  },
+  "avviso": {
+    "oggetto": "Dentro de 7 días en el Film Club: {titolo}, a las {ora}",
+    "intro": "Dentro de una semana, el {data} a las {ora}, el Sassifraga Film Club proyecta:",
+    "regia": "Dirección: {regista}",
+    "dove": "Dónde: {luogo}",
+    "mappa": "Mapa: {url}",
+    "aCuraDi": "Velada a cargo de {chi}",
+    "deciso": "La votación está cerrada: esta es la película. Más información sobre la velada:",
+    "disiscrizione": "¿No quieres recibir más estos avisos? Puedes desactivarlos en Ajustes:",
+    "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
+    "saluto": "Hola,"
   }
 }

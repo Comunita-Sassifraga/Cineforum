@@ -86,3 +86,40 @@ describe("pulizia notturna", () => {
     expect(chiamate.map((c) => c.nome)).toEqual(["pulisci_accessi_incompleti"]);
   });
 });
+
+describe("avvisi delle serate", () => {
+  const dipendenzeFinte = { chiamate: 0 };
+  beforeEach(() => {
+    dipendenzeFinte.chiamate = 0;
+    vi.stubEnv("CRON_SECRET", "segreto-di-prova");
+    vi.resetModules();
+    vi.doMock("@/lib/avvisi", () => ({
+      inviaAvvisi: async () => {
+        dipendenzeFinte.chiamate += 1;
+        return { serate: 1, inviati: 4, falliti: 1 };
+      },
+    }));
+    vi.doMock("@/lib/db/avvisi", () => ({ dipendenzeReali: () => ({}) }));
+  });
+  afterEach(() => {
+    vi.doUnmock("@/lib/avvisi");
+    vi.doUnmock("@/lib/db/avvisi");
+    vi.unstubAllEnvs();
+  });
+
+  const chiama = async (intestazione?: string) => {
+    const { GET } = await import("@/app/api/mestieri/avvisi/route");
+    return GET(new Request("http://127.0.0.1:3000/api/mestieri/avvisi", { headers: intestazione ? { authorization: intestazione } : {} }));
+  };
+
+  test("senza il segreto risponde 401 e non scrive a nessuno", async () => {
+    expect((await chiama()).status).toBe(401);
+    expect(dipendenzeFinte.chiamate).toBe(0);
+  });
+
+  test("con il segreto risponde solo con i conteggi", async () => {
+    const risposta = await chiama("Bearer segreto-di-prova");
+    expect(risposta.status).toBe(200);
+    expect(await risposta.json()).toEqual({ ok: true, serate: 1, inviati: 4, falliti: 1 });
+  });
+});

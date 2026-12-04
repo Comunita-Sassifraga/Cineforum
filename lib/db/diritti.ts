@@ -40,6 +40,19 @@ export async function nomePubblicoAttuale(client: Client, utenteId: string): Pro
   return (data as { nome_pubblico: string | null } | null)?.nome_pubblico ?? null;
 }
 
+/** Interruttore dell'avviso per email prima di ogni serata. Col client della persona (RLS). */
+export async function impostaAvvisiEmail(client: Client, utenteId: string, attivo: boolean): Promise<{ ok: boolean }> {
+  const { error } = await client.from("utenti").update({ avvisi_email: attivo }).eq("id", utenteId);
+  return { ok: !error };
+}
+
+/** L'interruttore attuale; acceso se non c'è la riga (come di partenza). */
+export async function avvisiEmailAttivi(client: Client, utenteId: string): Promise<boolean> {
+  const { data, error } = await client.from("utenti").select("avvisi_email").eq("id", utenteId).maybeSingle();
+  if (error) throw erroreDb(error);
+  return (data as { avvisi_email: boolean } | null)?.avvisi_email ?? true;
+}
+
 /**
  * Tutto ciò che il sito conserva sulla persona (profilo, voti, presenze,
  * valutazioni, proposte), in un solo documento. Col client della persona: la

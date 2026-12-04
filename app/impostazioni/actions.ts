@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { esci } from "@/lib/auth/accesso";
 import { utenteAttuale } from "@/lib/auth/sessione";
-import { cancellaMioAccount, impostaNomePubblico } from "@/lib/db/diritti";
+import { cancellaMioAccount, impostaAvvisiEmail, impostaNomePubblico } from "@/lib/db/diritti";
 import { clientServer } from "@/lib/db/server";
 
 /** L'identità viene sempre dalla sessione, mai da un campo del modulo. */
@@ -24,6 +24,18 @@ export async function salvaNomeAction(formData: FormData): Promise<void> {
     esito = "errore";
   }
   revalidatePath("/", "layout");
+  redirect(`/impostazioni?esito=${esito}`);
+}
+
+export async function salvaAvvisiAction(formData: FormData): Promise<void> {
+  const utente = await persona();
+  let esito = "fatto";
+  try {
+    const r = await impostaAvvisiEmail(await clientServer(), utente.id, formData.get("avvisi") === "on");
+    if (!r.ok) esito = "errore";
+  } catch {
+    esito = "errore";
+  }
   redirect(`/impostazioni?esito=${esito}`);
 }
 
