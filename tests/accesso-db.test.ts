@@ -20,6 +20,7 @@ describe("profilo e accesso", () => {
       "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'utenti' order by column_name",
     );
     expect(colonne.map((c) => c.column_name)).toEqual([
+      "avvisi_email",
       "creato_il",
       "email",
       "id",

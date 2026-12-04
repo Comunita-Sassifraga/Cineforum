@@ -9,7 +9,7 @@ import {
   GIORNI_CHIUSURA_VOTO,
   GIORNI_MODIFICA_VALUTAZIONE,
 } from "@/config/cineforum";
-import { FUSO_ORARIO } from "@/config/limits";
+import { FUSO_ORARIO, GIORNI_AVVISO_SERATA, ORA_INIZIO_SERATA, ORA_INVIO_AVVISO } from "@/config/limits";
 import { aggiungiGiorni, giorniTra, oggiRoma, type DataISO } from "@/lib/dates";
 
 const parti = new Intl.DateTimeFormat("en-US", {
@@ -87,4 +87,16 @@ export function statoVoto(
     aperto: true,
     giorniAllaChiusura: giorniTra(oggiRoma(adesso), aggiungiGiorni(dataSerata, -GIORNI_CHIUSURA_VOTO)),
   };
+}
+
+/**
+ * L'avviso di una serata va spedito dalle 9:00 di Roma del giorno in cui chiude
+ * il voto fino all'ora d'inizio: se un giorno il programmatore salta, quello
+ * dopo recupera, ma a serata iniziata l'avviso non ha più senso.
+ */
+export function avvisoDaInviare(dataSerata: DataISO, oraInizio: string | null, adesso: Date): boolean {
+  const ora = String(ORA_INVIO_AVVISO).padStart(2, "0") + ":00";
+  const da = istanteRoma(aggiungiGiorni(dataSerata, -GIORNI_AVVISO_SERATA), ora);
+  const fine = istanteRoma(dataSerata, oraInizio ?? ORA_INIZIO_SERATA);
+  return adesso.getTime() >= da.getTime() && adesso.getTime() < fine.getTime();
 }

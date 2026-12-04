@@ -1,0 +1,43 @@
+# Avviso per email 7 giorni prima di ogni serata. Il voto chiude a mezzanotte di
+# Roma; l'avviso parte dalle 9:00 di Roma di quel giorno. GitHub legge l'orario in
+# UTC, che cambia con l'ora legale: si programmano le 7:23 e le 8:23 UTC. Con l'ora
+# legale la prima chiamata cade alle 9:23 di Roma, con l'ora solare la seconda; l'altra
+# arriva prima delle 9:00 (e non fa nulla) o dopo (e non trova nessuno da avvisare,
+# perché ognuno riceve l'avviso una volta sola).
+# La risposta contiene solo conteggi.
+
+name: Avvisi delle serate
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+    - cron: "23 8 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: avvisi
+  cancel-in-progress: false
+
+jobs:
+  avvisi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Chiama l'invio degli avvisi
+        env:
+          URL_APP: ${{ secrets.URL_APP }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          indirizzo="${URL_APP%/}"
+          case "$indirizzo" in
+            https://*) ;;
+            *) echo "URL_APP deve iniziare con https://" >&2; exit 1 ;;
+          esac
+          curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 30 --max-time 900 \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            "$indirizzo/api/mestieri/avvisi"
+          echo
