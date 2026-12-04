@@ -90,7 +90,8 @@
     "non_autorizzato": "Para hacerlo, accede primero.",
     "errore": "Algo no ha funcionado. Inténtalo de nuevo en un momento.",
     "fatto": "Hecho.",
-    "nome_non_valido": "El nombre no puede contener direcciones, enlaces ni más de 40 caracteres."
+    "nome_non_valido": "El nombre no puede contener direcciones, enlaces ni más de 40 caracteres.",
+    "gia_proposto": "Esta película ya ha sido propuesta."
   },
   "presenza": {
     "titolo": "¿Estabas en la sala?",
@@ -106,16 +107,12 @@
   },
   "proponi": {
     "titolo": "Proponer una película",
-    "spiegazione": "Escribe la película que te gustaría ver. Comunità Sassifraga la revisa antes de que aparezca.",
+    "spiegazione": "Escribe el título de la película que te gustaría ver: nosotros nos ocupamos del resto. Comunità Sassifraga la revisa antes de que aparezca.",
     "rimaste": "Aún puedes hacer {n} propuestas.",
     "finite": "Has usado todas tus propuestas.",
     "accediPrima": "Para proponer una película, accede primero.",
     "campoTitolo": "Título",
     "campoAnno": "Año",
-    "campoPaese": "País",
-    "campoMotivazione": "¿Por qué la propones?",
-    "campoCategoria": "Tema",
-    "campoLink": "Enlace a la ficha (opcional)",
     "campoMostraNome": "Mostrar mi nombre público junto a la propuesta",
     "invia": "Enviar la propuesta",
     "mieProposte": "Tus propuestas",
@@ -127,12 +124,13 @@
     },
     "errori": {
       "titolo": "El título debe tener de 1 a 120 caracteres.",
-      "anno": "El año debe ser un número entre {min} y {max}.",
-      "paese": "Escribe el país (80 caracteres como máximo).",
-      "motivazione": "Explica en pocas palabras por qué (500 caracteres como máximo).",
-      "categoria": "Elige un tema.",
-      "link": "El enlace debe empezar por http:// o https://."
-    }
+      "anno": "El año debe ser un número entre {min} y {max}."
+    },
+    "cerca": "Buscar la película",
+    "campoAnnoFacoltativo": "Año (opcional, ayuda a encontrarla)",
+    "qualeFilm": "¿Qué película es?",
+    "nessunoDiQuesti": "Ninguna de estas",
+    "nonTrovato": "No se encuentra: escribe el título y el año y Comunità Sassifraga lo revisará."
   },
   "classifica": {
     "titolo": "Clasificación de las películas",

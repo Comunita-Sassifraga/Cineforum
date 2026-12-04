@@ -2,7 +2,8 @@ import { cercaLocandinaAction, decidiAction } from "@/app/amministrazione/action
 import { bottoneDistruttivo, bottonePrimario, bottoneSecondario } from "@/components/controlli";
 import type { PropostaInAttesa } from "@/lib/db/amministrazione";
 import type { FilmPubblico } from "@/lib/db/calendario";
-import { riempi, type Messaggi } from "@/lib/i18n";
+import { metaFilm } from "@/lib/film-meta";
+import type { Messaggi } from "@/lib/i18n";
 
 function Decisione({ filmId, decisione, etichetta, primario }: { filmId: string; decisione: string; etichetta: string; primario?: boolean }) {
   return (
@@ -27,9 +28,9 @@ export function AdminProposte({ attesa, approvati, t }: { attesa: PropostaInAtte
             <li key={p.id} className="flex flex-col gap-2 border-b border-linea py-4">
               <h3 className="font-grassetto">{p.titolo}</h3>
               <p className="text-nota text-testo-secondario">
-                {riempi(t.serata.meta, { paese: p.paese, anno: p.anno })} · {t.categorie[p.categoria as keyof typeof t.categorie]}
+                {metaFilm(t, p)}
               </p>
-              <p>{p.motivazione}</p>
+              {p.motivazione ? <p>{p.motivazione}</p> : null}
               {p.link ? <p><a href={p.link} rel="noopener noreferrer">{t.serata.scheda}</a></p> : null}
               <div className="flex flex-wrap gap-2">
                 <Decisione filmId={p.id} decisione="approva" etichetta={a.approva} primario />

@@ -1,24 +1,28 @@
 /**
  * Controllo di una proposta di film. Lo rispecchia `proponi_film` in
- * supabase/migrations/20261210120000_proposte.sql: tests/proposte.test.ts li
- * prova sugli stessi bordi.
+ * supabase/migrations/20261211120000_proposte_da_tmdb.sql: tests/proposte.test.ts
+ * li prova sugli stessi bordi.
+ *
+ * Servono solo titolo e anno. Paese e trama (e l'id TMDB che li garantisce)
+ * arrivano da TMDB quando c'è, altrimenti mancano.
  */
 
+/** Categorie dei film iniziali. Le proposte nuove non ne hanno. */
 export const CATEGORIE = ["montagna", "mondo", "bambini"] as const;
 export type Categoria = (typeof CATEGORIE)[number];
 
 export type PropostaIn = {
   titolo: string;
   anno: number;
-  paese: string;
-  motivazione: string;
-  categoria: Categoria;
-  link?: string;
+  paese?: string;
+  trama?: string;
+  tmdbId?: number;
   mostraNome: boolean;
 };
 
 export const ANNO_MIN = 1895;
 export const ANNO_MAX = 2027;
+export const TRAMA_MAX = 500;
 
 export type EsitoValidazione =
   | { ok: true; valore: PropostaIn }
@@ -27,20 +31,19 @@ export type EsitoValidazione =
 export function validaProposta(input: PropostaIn): EsitoValidazione {
   const errori: Record<string, string> = {};
   const titolo = input.titolo.trim();
-  const paese = input.paese.trim();
-  const motivazione = input.motivazione.trim();
-  const link = input.link?.trim() || undefined;
+  const paese = input.paese?.trim() || undefined;
+  const trama = input.trama?.trim() || undefined;
 
   if (titolo.length < 1 || titolo.length > 120) errori.titolo = "titolo";
   if (!Number.isInteger(input.anno) || input.anno < ANNO_MIN || input.anno > ANNO_MAX) errori.anno = "anno";
-  if (paese.length < 1 || paese.length > 80) errori.paese = "paese";
-  if (motivazione.length < 1 || motivazione.length > 500) errori.motivazione = "motivazione";
-  if (!CATEGORIE.includes(input.categoria)) errori.categoria = "categoria";
-  if (link !== undefined && (!/^https?:\/\//i.test(link) || link.length > 300)) errori.link = "link";
+  if (paese !== undefined && paese.length > 80) errori.paese = "paese";
+  if (trama !== undefined && trama.length > TRAMA_MAX) errori.trama = "trama";
+  if (input.tmdbId !== undefined && (!Number.isInteger(input.tmdbId) || input.tmdbId < 1)) errori.tmdbId = "tmdbId";
 
   if (Object.keys(errori).length > 0) return { ok: false, errori };
-  const valore: PropostaIn = { ...input, titolo, paese, motivazione };
-  if (link !== undefined) valore.link = link;
-  else delete valore.link;
+  const valore: PropostaIn = { titolo, anno: input.anno, mostraNome: input.mostraNome };
+  if (paese !== undefined) valore.paese = paese;
+  if (trama !== undefined) valore.trama = trama;
+  if (input.tmdbId !== undefined) valore.tmdbId = input.tmdbId;
   return { ok: true, valore };
 }

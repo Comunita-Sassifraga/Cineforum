@@ -2,6 +2,7 @@ import { votaAction, togliVotoAction } from "@/app/serata/[id]/actions";
 import { bottonePrimario, bottoneSecondario } from "@/components/controlli";
 import type { FilmPubblico } from "@/lib/db/calendario";
 import { Locandina } from "@/components/Locandina";
+import { metaFilm } from "@/lib/film-meta";
 import { riempi, type Messaggi } from "@/lib/i18n";
 
 export type Candidato = {
@@ -32,9 +33,9 @@ export function ElencoCandidati({
           <div className="flex flex-col gap-2">
           <h3 className="text-titolo-sezione font-grassetto">{film.titolo}</h3>
           <p className="text-nota text-testo-secondario">
-            {riempi(t.serata.meta, { paese: film.paese, anno: film.anno })} · {t.categorie[film.categoria]}
+            {metaFilm(t, film)}
           </p>
-          <p>{film.motivazione}</p>
+          {film.motivazione ? <p>{film.motivazione}</p> : null}
           {film.nomeProponente ? (
             <p className="text-nota text-testo-secondario">{riempi(t.serata.proposto, { nome: film.nomeProponente })}</p>
           ) : null}

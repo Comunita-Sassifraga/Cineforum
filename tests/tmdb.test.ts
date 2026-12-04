@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { scaricaLocandinaDaTmdb, type FetchLike } from "@/lib/locandine/tmdb";
+import {
+  cercaFilmTmdb, dettagliFilmTmdb, scaricaLocandinaDaTmdb, scaricaLocandinaPerId, type FetchLike,
+} from "@/lib/locandine/tmdb";
 
 const PNG = new Uint8Array([137, 80, 78, 71, 1, 2, 3]);
 
@@ -68,5 +70,97 @@ describe("locandina da TMDB", () => {
       throw new Error("rete caduta");
     };
     expect(await scaricaLocandinaDaTmdb({ titolo: "X", anno: 1, chiave: "k" }, rotto)).toBeNull();
+  });
+});
+
+/** Un TMDB finto che risponde in base all'indirizzo. */
+const rispondi = (tabella: Record<string, unknown>): { fetchFinto: FetchLike; chiamate: string[] } => {
+  const chiamate: string[] = [];
+  return {
+    chiamate,
+    fetchFinto: async (url) => {
+      const u = new URL(String(url));
+      chiamate.push(String(url));
+      const corpo = tabella[u.pathname];
+      if (corpo === undefined) return new Response("{}", { status: 404 });
+      if (corpo instanceof Uint8Array) return new Response(corpo as BodyInit, { headers: { "content-type": "image/jpeg" } });
+      return new Response(JSON.stringify(corpo));
+    },
+  };
+};
+
+describe("ricerca di film su TMDB", () => {
+  test("restituisce al più 6 risultati con id, titolo, titolo originale e anno", async () => {
+    const results = Array.from({ length: 9 }, (_, i) => ({
+      id: 100 + i, title: `Film ${i}`, original_title: `Orig ${i}`, release_date: `${2000 + i}-05-01`, poster_path: "/p.jpg",
+    }));
+    results[1].release_date = "";
+    const { fetchFinto, chiamate } = rispondi({ "/3/search/movie": { results } });
+    const r = await cercaFilmTmdb({ query: "film", chiave: "k" }, fetchFinto);
+    expect(r).toHaveLength(6);
+    expect(r[0]).toEqual({ id: 100, titolo: "Film 0", titoloOriginale: "Orig 0", anno: 2000 });
+    expect(r[1].anno).toBeNull();
+    const url = new URL(chiamate[0]);
+    expect(url.searchParams.get("query")).toBe("film");
+    expect(url.searchParams.get("year")).toBeNull();
+    expect(url.searchParams.get("language")).toBe("it-IT");
+  });
+
+  test("con l'anno lo passa a TMDB; senza chiave, con testo vuoto o con errori restituisce []", async () => {
+    const { fetchFinto, chiamate } = rispondi({ "/3/search/movie": { results: [] } });
+    await cercaFilmTmdb({ query: "x", anno: 1998, chiave: "k" }, fetchFinto);
+    expect(new URL(chiamate[0]).searchParams.get("year")).toBe("1998");
+    expect(await cercaFilmTmdb({ query: "x", chiave: undefined }, fetchFinto)).toEqual([]);
+    expect(await cercaFilmTmdb({ query: "   ", chiave: "k" }, fetchFinto)).toEqual([]);
+    expect(await cercaFilmTmdb({ query: "x", chiave: "k" }, rispondi({}).fetchFinto)).toEqual([]);
+    expect(await cercaFilmTmdb({ query: "x", chiave: "k" }, async () => { throw new Error("rete"); })).toEqual([]);
+  });
+});
+
+describe("dettagli di un film su TMDB", () => {
+  const scheda = {
+    id: 5, title: "Siccità", release_date: "2022-09-29", overview: "  Roma senza pioggia.  ", poster_path: "/s.jpg",
+    production_countries: [{ iso_3166_1: "IT" }, { iso_3166_1: "FR" }],
+  };
+
+  test("titolo, anno, paesi in italiano, trama ripulita e locandina", async () => {
+    const { fetchFinto, chiamate } = rispondi({ "/3/movie/5": scheda });
+    const d = await dettagliFilmTmdb({ id: 5, chiave: "k" }, fetchFinto);
+    expect(d).toEqual({ id: 5, titolo: "Siccità", anno: 2022, paese: "Italia / Francia", trama: "Roma senza pioggia.", percorsoLocandina: "/s.jpg" });
+    expect(new URL(chiamate[0]).searchParams.get("language")).toBe("it-IT");
+  });
+
+  test("la trama si accorcia a 500 caratteri su una frase o una parola intera", async () => {
+    const lunga = "Una frase abbastanza lunga. ".repeat(40);
+    const { fetchFinto } = rispondi({ "/3/movie/5": { ...scheda, overview: lunga } });
+    const d = await dettagliFilmTmdb({ id: 5, chiave: "k" }, fetchFinto);
+    expect(d!.trama!.length).toBeLessThanOrEqual(500);
+    expect(d!.trama!.endsWith(".") || d!.trama!.endsWith("…")).toBe(true);
+  });
+
+  test("senza trama, paesi o data i campi restano vuoti; senza anno non c'è scheda", async () => {
+    const vuota = { id: 6, title: "Muto", release_date: "1999-01-01", overview: "", poster_path: null, production_countries: [] };
+    const d = await dettagliFilmTmdb({ id: 6, chiave: "k" }, rispondi({ "/3/movie/6": vuota }).fetchFinto);
+    expect(d).toEqual({ id: 6, titolo: "Muto", anno: 1999, paese: undefined, trama: undefined, percorsoLocandina: undefined });
+    const senzaData = await dettagliFilmTmdb({ id: 7, chiave: "k" }, rispondi({ "/3/movie/7": { ...vuota, id: 7, release_date: "" } }).fetchFinto);
+    expect(senzaData).toBeNull();
+  });
+
+  test("senza chiave, id sbagliato o errore: null", async () => {
+    expect(await dettagliFilmTmdb({ id: 5, chiave: undefined }, rispondi({}).fetchFinto)).toBeNull();
+    expect(await dettagliFilmTmdb({ id: 5, chiave: "k" }, rispondi({}).fetchFinto)).toBeNull();
+    expect(await dettagliFilmTmdb({ id: -1, chiave: "k" }, rispondi({}).fetchFinto)).toBeNull();
+  });
+});
+
+describe("locandina di un film di cui si conosce l'id", () => {
+  test("legge la scheda e scarica la locandina in larghezza 500", async () => {
+    const { fetchFinto, chiamate } = rispondi({
+      "/3/movie/5": { id: 5, title: "S", release_date: "2022-01-01", poster_path: "/s.jpg", production_countries: [] },
+      "/t/p/w500/s.jpg": PNG,
+    });
+    const r = await scaricaLocandinaPerId({ id: 5, chiave: "k" }, fetchFinto);
+    expect(r).toEqual({ tipo: "image/jpeg", dati: PNG });
+    expect(chiamate[1]).toBe("https://image.tmdb.org/t/p/w500/s.jpg");
   });
 });

@@ -90,7 +90,8 @@
     "non_autorizzato": "Per farlo devi prima accedere.",
     "errore": "Qualcosa non ha funzionato. Riprova tra poco.",
     "fatto": "Fatto.",
-    "nome_non_valido": "Il nome non può avere indirizzi, link o più di 40 caratteri."
+    "nome_non_valido": "Il nome non può avere indirizzi, link o più di 40 caratteri.",
+    "gia_proposto": "Questo film è già stato proposto."
   },
   "presenza": {
     "titolo": "Eri in sala?",
@@ -106,16 +107,12 @@
   },
   "proponi": {
     "titolo": "Proponi un film",
-    "spiegazione": "Scrivi il film che vorresti vedere. Prima di comparire lo guarda Comunità Sassifraga.",
+    "spiegazione": "Scrivi il titolo del film che vorresti vedere: pensiamo noi al resto. Prima di comparire lo guarda Comunità Sassifraga.",
     "rimaste": "Puoi ancora fare {n} proposte.",
     "finite": "Hai usato tutte le tue proposte.",
     "accediPrima": "Per proporre un film devi prima accedere.",
     "campoTitolo": "Titolo",
     "campoAnno": "Anno",
-    "campoPaese": "Paese",
-    "campoMotivazione": "Perché lo proponi?",
-    "campoCategoria": "Tema",
-    "campoLink": "Link alla scheda (facoltativo)",
     "campoMostraNome": "Mostra il mio nome pubblico accanto alla proposta",
     "invia": "Invia la proposta",
     "mieProposte": "Le tue proposte",
@@ -127,12 +124,13 @@
     },
     "errori": {
       "titolo": "Il titolo deve avere da 1 a 120 caratteri.",
-      "anno": "L'anno deve essere un numero tra {min} e {max}.",
-      "paese": "Scrivi il paese (al massimo 80 caratteri).",
-      "motivazione": "Spiega in poche parole perché (al massimo 500 caratteri).",
-      "categoria": "Scegli un tema.",
-      "link": "Il link deve cominciare con http:// o https://."
-    }
+      "anno": "L'anno deve essere un numero tra {min} e {max}."
+    },
+    "cerca": "Cerca il film",
+    "campoAnnoFacoltativo": "Anno (facoltativo, aiuta a trovarlo)",
+    "qualeFilm": "Quale film intendi?",
+    "nessunoDiQuesti": "Non è nessuno di questi",
+    "nonTrovato": "Non l'ho trovato: scrivi titolo e anno e lo vedrà Comunità Sassifraga."
   },
   "classifica": {
     "titolo": "Classifica dei film",
