@@ -59,3 +59,11 @@ export const ORA_INVIO_AVVISO = 9;
 
 /** Pausa tra un'email e l'altra: Resend accetta 2 richieste al secondo. */
 export const PAUSA_TRA_EMAIL_MS = 600;
+
+/**
+ * Email di avviso e di promemoria spedibili in un giorno (giorno UTC). Resend
+ * gratuito ne concede 100 al giorno, e il tetto comprende anche le email di
+ * accesso (link magico): qui se ne lasciano 20 libere per loro. Chi resta fuori
+ * riceve l'email il giorno dopo.
+ */
+export const EMAIL_AVVISI_MAX_AL_GIORNO = 80;

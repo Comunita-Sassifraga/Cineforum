@@ -187,7 +187,7 @@
     "accedi": "Connectez-vous pour changer les paramètres.",
     "amministrazione": "Panneau d'administration",
     "avvisiTitolo": "Avis avant chaque soirée",
-    "avvisiSpiegazione": "Une semaine avant chaque soirée, nous vous écrivons le film choisi, l'horaire et le lieu. Un seul message par soirée.",
+    "avvisiSpiegazione": "Une semaine avant chaque soirée, nous vous écrivons le film choisi, l'horaire et le lieu ; le dernier jour de vote, si vous n'avez pas encore voté, nous vous rappelons que le vote ferme cette nuit. Deux messages au plus par soirée.",
     "avvisiEtichetta": "Je veux recevoir l'avis par email",
     "salvaAvvisi": "Enregistrer"
   },
@@ -207,5 +207,11 @@
     "disiscrizione": "Vous ne voulez plus recevoir ces avis ? Vous pouvez les désactiver dans les Paramètres :",
     "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
     "saluto": "Bonjour,"
+  },
+  "promemoria": {
+    "oggetto": "Le vote ferme cette nuit pour la soirée du {data}",
+    "intro": "Le vote ferme cette nuit à minuit pour la soirée du {data}, à {ora}. Vous n'avez pas encore voté.",
+    "inTesta": "Pour l'instant, en tête : {titolo} ({anno}).",
+    "vota": "Vous pouvez voter, ou changer votre vote, ici :"
   }
 }

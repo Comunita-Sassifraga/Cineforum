@@ -187,7 +187,7 @@
     "accedi": "Accede para cambiar los ajustes.",
     "amministrazione": "Panel de administración",
     "avvisiTitolo": "Aviso antes de cada velada",
-    "avvisiSpiegazione": "Una semana antes de cada velada te escribimos la película elegida, el horario y el lugar. Un solo mensaje por velada.",
+    "avvisiSpiegazione": "Una semana antes de cada velada te escribimos la película elegida, el horario y el lugar; el último día de votación, si aún no has votado, te recordamos que la votación cierra esta noche. Como máximo dos mensajes por velada.",
     "avvisiEtichetta": "Quiero recibir el aviso por email",
     "salvaAvvisi": "Guardar"
   },
@@ -207,5 +207,11 @@
     "disiscrizione": "¿No quieres recibir más estos avisos? Puedes desactivarlos en Ajustes:",
     "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
     "saluto": "Hola,"
+  },
+  "promemoria": {
+    "oggetto": "Esta noche cierra la votación de la velada del {data}",
+    "intro": "Esta noche a medianoche cierra la votación de la velada del {data}, a las {ora}. Todavía no has votado.",
+    "inTesta": "Por ahora va en cabeza: {titolo} ({anno}).",
+    "vota": "Puedes votar, o cambiar tu voto, aquí:"
   }
 }

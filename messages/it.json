@@ -187,7 +187,7 @@
     "accedi": "Accedi per cambiare le impostazioni.",
     "amministrazione": "Pannello di amministrazione",
     "avvisiTitolo": "Avviso prima della serata",
-    "avvisiSpiegazione": "Una settimana prima di ogni serata ti scriviamo il film scelto, l'orario e il luogo. Un solo messaggio a serata.",
+    "avvisiSpiegazione": "Una settimana prima di ogni serata ti scriviamo il film scelto, l'orario e il luogo; l'ultimo giorno di voto, se non hai ancora votato, ti ricordiamo che il voto chiude stanotte. Al massimo due messaggi a serata.",
     "avvisiEtichetta": "Voglio ricevere l'avviso per email",
     "salvaAvvisi": "Salva"
   },
@@ -207,5 +207,11 @@
     "disiscrizione": "Non vuoi più ricevere questi avvisi? Puoi spegnerli nelle Impostazioni:",
     "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
     "saluto": "Ciao,"
+  },
+  "promemoria": {
+    "oggetto": "Stanotte chiude il voto per la serata del {data}",
+    "intro": "Stanotte a mezzanotte chiude il voto per la serata di {data}, alle {ora}. Non hai ancora votato.",
+    "inTesta": "Per ora è in testa: {titolo} ({anno}).",
+    "vota": "Puoi votare, o cambiare il tuo voto, qui:"
   }
 }

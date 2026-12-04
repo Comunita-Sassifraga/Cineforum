@@ -120,9 +120,17 @@ l'ora legale cambia l'orario UTC). Servono:
   21:00 su tutte le serate. Attenzione: la finestra del codice di presenza parte
   all'ora d'inizio, quindi da ora si apre alle 21:00 e non più a mezzanotte.
 
-Resend gratuito: 100 email al giorno e 3000 al mese. Con più di 100 iscritte
-l'avviso non arriva a tutte nello stesso giorno: serve il piano a pagamento o
-meno persone. Prova a mano: `curl -H "Authorization: Bearer $CRON_SECRET" \
+Il giorno prima della chiusura del voto, dalle 9:00 di Roma, chi non ha ancora
+votato quella serata riceve anche un promemoria («stanotte chiude il voto»);
+lo stesso interruttore governa entrambi, al massimo due messaggi a serata.
+Gli avvisi vengono prima dei promemoria.
+
+Tetto giornaliero: Resend gratuito concede 100 email al giorno (giorno UTC) e
+3000 al mese, comprese le email di accesso. L'app ne prenota al massimo
+`EMAIL_AVVISI_MAX_AL_GIORNO` (80, in `config/limits.ts`, lasciando 20 agli
+accessi); chi resta fuori riceve l'email il giorno dopo, in ordine di
+iscrizione, e finché la serata non è iniziata. Con un piano a pagamento alza il
+valore. Il limite mensile (3000) non è controllato dall'app. Prova a mano: `curl -H "Authorization: Bearer $CRON_SECRET" \
 https://cineforum.sassifraga.org/api/mestieri/avvisi` (risponde con i conteggi;
 spedisce davvero solo se oggi è il giorno giusto).
 

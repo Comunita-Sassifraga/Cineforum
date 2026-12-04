@@ -187,7 +187,7 @@
     "accedi": "Sign in to change the settings.",
     "amministrazione": "Administration panel",
     "avvisiTitolo": "Notice before each evening",
-    "avvisiSpiegazione": "One week before each evening we email you the chosen film, the time and the place. One message per evening.",
+    "avvisiSpiegazione": "One week before each evening we email you the chosen film, the time and the place; on the last day of voting, if you haven't voted yet, we remind you that voting closes tonight. At most two messages per evening.",
     "avvisiEtichetta": "I want to receive the email notice",
     "salvaAvvisi": "Save"
   },
@@ -207,5 +207,11 @@
     "disiscrizione": "Don't want these notices any more? You can turn them off in Settings:",
     "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
     "saluto": "Hello,"
+  },
+  "promemoria": {
+    "oggetto": "Voting closes tonight for the evening of {data}",
+    "intro": "Voting closes tonight at midnight for the evening of {data}, at {ora}. You haven't voted yet.",
+    "inTesta": "For now the leader is: {titolo} ({anno}).",
+    "vota": "You can vote, or change your vote, here:"
   }
 }

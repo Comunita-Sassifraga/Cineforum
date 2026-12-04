@@ -43,3 +43,26 @@ export function testoAvvisoSerata(lingua: Lingua, serata: SerataAvviso & { film:
   ];
   return { oggetto: riempi(a.oggetto, { titolo: film.titolo, ora }), testo: righe.join("\n") };
 }
+
+/** «Stanotte chiude il voto»: per chi non ha ancora votato la serata. `film` è quello in testa, se c'è. */
+export function testoPromemoriaVoto(lingua: Lingua, serata: SerataAvviso): { oggetto: string; testo: string } {
+  const t = messaggi(lingua);
+  const p = t.promemoria;
+  const data = formattaData(serata.data, lingua);
+  const ora = serata.oraInizio ? serata.oraInizio.slice(0, 5) : ORA_INIZIO_SERATA;
+  const righe = [
+    t.avviso.saluto,
+    "",
+    riempi(p.intro, { data, ora }),
+    ...(serata.film ? [riempi(p.inTesta, { titolo: serata.film.titolo, anno: serata.film.anno })] : []),
+    "",
+    p.vota,
+    `${URL_APP}/serata/${serata.id}`,
+    "",
+    t.avviso.disiscrizione,
+    `${URL_APP}/impostazioni`,
+    "",
+    t.avviso.firma,
+  ];
+  return { oggetto: riempi(p.oggetto, { data }), testo: righe.join("\n") };
+}

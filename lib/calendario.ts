@@ -100,3 +100,14 @@ export function avvisoDaInviare(dataSerata: DataISO, oraInizio: string | null, a
   const fine = istanteRoma(dataSerata, oraInizio ?? ORA_INIZIO_SERATA);
   return adesso.getTime() >= da.getTime() && adesso.getTime() < fine.getTime();
 }
+
+/**
+ * Promemoria «il voto chiude stanotte»: dalle 9:00 di Roma dell'ultimo giorno in
+ * cui si può votare fino alla chiusura (mezzanotte). Se il programmatore salta
+ * quella mattina, parte più tardi lo stesso giorno, non dopo.
+ */
+export function promemoriaVotoDaInviare(dataSerata: DataISO, adesso: Date): boolean {
+  const ora = String(ORA_INVIO_AVVISO).padStart(2, "0") + ":00";
+  const da = istanteRoma(aggiungiGiorni(dataSerata, -(GIORNI_CHIUSURA_VOTO + 1)), ora);
+  return adesso.getTime() >= da.getTime() && adesso.getTime() < chiusuraVoto(dataSerata).getTime();
+}

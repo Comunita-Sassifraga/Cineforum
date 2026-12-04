@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { ORA_INIZIO_SERATA } from "@/config/limits";
+import { EMAIL_AVVISI_MAX_AL_GIORNO, ORA_INIZIO_SERATA } from "@/config/limits";
 import { aggiungiGiorni } from "@/lib/dates";
 import { admin, come, creaUtente, emailUnica } from "./setup/db";
 
@@ -134,5 +134,113 @@ describe("prenota_destinatari_avviso", () => {
     const u = await creaUtente(emailUnica("chiusa"));
     await expect(come("authenticated", u, (q) => q("select * from public.avvisi_serata_inviati"))).rejects.toThrow(
       /permission denied/);
+  });
+});
+
+const oggi = async () => {
+  const [r] = await admin<{ n: string }>(
+    `select (select count(*) from public.avvisi_serata_inviati where prenotato_il >= date_trunc('day', now() at time zone 'utc') at time zone 'utc')
+          + (select count(*) from public.promemoria_voto_inviati where prenotato_il >= date_trunc('day', now() at time zone 'utc') at time zone 'utc') as n`);
+  return Number(r.n);
+};
+const prenotaConTetto = (serata: string, tetto: number) =>
+  come("service_role", null, (q) =>
+    q<{ utente_id: string }>("select * from public.prenota_destinatari_avviso($1, $2)", [serata, tetto]));
+const promemoria = (serata: string, tetto: number | null = null) =>
+  come("service_role", null, (q) =>
+    q<{ utente_id: string; email: string; lingua: string }>("select * from public.prenota_destinatari_promemoria($1, $2)", [serata, tetto]));
+
+describe("tetto giornaliero delle email", () => {
+  test("il tetto di partenza lascia posto alle email di accesso", () => {
+    expect(EMAIL_AVVISI_MAX_AL_GIORNO).toBeLessThan(100);
+    expect(EMAIL_AVVISI_MAX_AL_GIORNO).toBeGreaterThan(0);
+  });
+
+  test("prenota solo fino al tetto; il resto va al giorno dopo, senza doppioni", async () => {
+    for (const nome of ["t1", "t2", "t3"]) await creaUtente(emailUnica(nome));
+    const serata = await nuovaSerata();
+
+    const primo = await prenotaConTetto(serata, (await oggi()) + 2);
+    expect(primo).toHaveLength(2);
+    expect(await prenotaConTetto(serata, await oggi())).toEqual([]); // tetto raggiunto: nessuno oggi
+
+    // Il giorno dopo: le prenotazioni di ieri non contano più per il tetto.
+    await admin("update public.avvisi_serata_inviati set prenotato_il = now() - interval '2 days' where serata_id = $1", [serata]);
+    const secondo = await prenotaConTetto(serata, (await oggi()) + 2);
+    expect(secondo).toHaveLength(2);
+    const primi = new Set(primo.map((d) => d.utente_id));
+    expect(secondo.some((d) => primi.has(d.utente_id))).toBe(false);
+  });
+
+  test("chi non ha ricevuto l'email rimette in gioco il suo posto nel tetto", async () => {
+    const serata = await nuovaSerata();
+    await creaUtente(emailUnica("posto"));
+    const tetto = (await oggi()) + 1;
+    const [uno] = await prenotaConTetto(serata, tetto);
+    expect(await prenotaConTetto(serata, tetto)).toEqual([]);
+    await annulla(serata, [uno.utente_id]);
+    expect(await prenotaConTetto(serata, tetto)).toHaveLength(1);
+  });
+
+  test("il tetto è unico per avvisi e promemoria", async () => {
+    const serata = await nuovaSerata();
+    const altra = await nuovaSerata();
+    await creaUtente(emailUnica("misto"));
+    const tetto = (await oggi()) + 1;
+    expect(await prenotaConTetto(serata, tetto)).toHaveLength(1);
+    expect(await promemoria(altra, tetto)).toEqual([]);
+  });
+});
+
+describe("prenota_destinatari_promemoria", () => {
+  async function votaPer(serata: string, utente: string) {
+    const [f] = await admin<{ id: string }>(
+      `insert into public.film (titolo, anno, paese, motivazione, categoria, stato)
+       values ('Film per il promemoria', 2001, 'Italia', 'x', 'mondo', 'approvato') returning id`);
+    await admin("insert into public.voti_serata (serata_id, utente_id, film_id) values ($1, $2, $3)", [serata, utente, f.id]);
+  }
+
+  test("scrive a chi non ha votato la serata, non a chi ha votato né a chi ha spento l'interruttore", async () => {
+    const serata = await nuovaSerata();
+    const senzaVoto = await creaUtente(emailUnica("senza-voto"));
+    const votante = await creaUtente(emailUnica("votante"));
+    const spento = await creaUtente(emailUnica("spento"));
+    await admin("update public.utenti set avvisi_email = false where id = $1", [spento]);
+    await votaPer(serata, votante);
+
+    const ids = (await promemoria(serata)).map((d) => d.utente_id);
+
+    expect(ids).toContain(senzaVoto);
+    expect(ids).not.toContain(votante);
+    expect(ids).not.toContain(spento);
+  });
+
+  test("una seconda chiamata per la stessa serata non dà nessuno; un'altra serata sì", async () => {
+    const prima = await nuovaSerata();
+    const seconda = await nuovaSerata();
+    const u = await creaUtente(emailUnica("promemoria-una-volta"));
+    expect((await promemoria(prima)).some((d) => d.utente_id === u)).toBe(true);
+    expect(await promemoria(prima)).toEqual([]);
+    expect((await promemoria(seconda)).some((d) => d.utente_id === u)).toBe(true);
+  });
+
+  test("annullare rimette in coda solo chi non ha ricevuto l'email", async () => {
+    const serata = await nuovaSerata();
+    const fallito = await creaUtente(emailUnica("promemoria-fallito"));
+    await promemoria(serata);
+    await come("service_role", null, (q) => q("select public.annulla_prenotazione_promemoria($1, $2::uuid[])", [serata, [fallito]]));
+    const dopo = await promemoria(serata);
+    expect(dopo.map((d) => d.utente_id)).toEqual([fallito]);
+  });
+
+  test("solo il backend; tabella chiusa; cancellare l'account cancella le tracce", async () => {
+    const serata = await nuovaSerata();
+    const u = await creaUtente(emailUnica("promemoria-porta"));
+    await expect(come("authenticated", u, (q) => q("select * from public.prenota_destinatari_promemoria($1, null)", [serata])))
+      .rejects.toThrow(/permission denied/);
+    await expect(come("authenticated", u, (q) => q("select * from public.promemoria_voto_inviati"))).rejects.toThrow(/permission denied/);
+    await promemoria(serata);
+    await come("service_role", null, (q) => q("select public.cancella_mio_account($1)", [u]));
+    expect(await admin("select 1 from public.promemoria_voto_inviati where utente_id = $1", [u])).toHaveLength(0);
   });
 });
