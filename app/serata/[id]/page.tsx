@@ -17,9 +17,31 @@ import { LuogoConMappa } from "@/components/LuogoConMappa";
 import { SEDE_NOME } from "@/config/cineforum";
 import { metaFilm } from "@/lib/film-meta";
 import { Locandina } from "@/components/Locandina";
-import { vintoPrima } from "@/lib/voto/programma";
+import { filmDellaSerata, vintoPrima } from "@/lib/voto/programma";
+import { descrizioneSerata, metadatiCondivisione } from "@/lib/anteprima";
+import { linguaCorrente } from "@/lib/lingua-corrente";
+import { messaggi } from "@/lib/i18n";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
+
+/** Titolo e immagine di anteprima: il film della serata e la sua locandina, se c'è. */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const lingua = await linguaCorrente();
+  const t = messaggi(lingua);
+  if (!eUuid(id)) return metadatiCondivisione({ lingua, titolo: t.app.nome, descrizione: t.app.descrizione });
+  const vista = await leggiVistaCalendario();
+  const serata = vista.serate.find((s) => s.id === id);
+  if (!serata) return metadatiCondivisione({ lingua, titolo: t.app.nome, descrizione: t.app.descrizione });
+  const film = vista.film.find((f) => f.id === filmDellaSerata(vista.programma, id)) ?? null;
+  return metadatiCondivisione({
+    lingua,
+    titolo: film ? `${film.titolo} · ${t.app.nome}` : t.app.nome,
+    descrizione: descrizioneSerata(t, lingua, serata, film),
+    immagine: film?.haLocandina ? `/locandina/${film.id}` : undefined,
+  });
+}
 
 export default async function PaginaSerata({
   params, searchParams,
