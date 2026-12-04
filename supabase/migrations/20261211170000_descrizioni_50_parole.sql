@@ -1,3 +1,9 @@
+-- Le ultime tre serate tornano votabili: Il dottor Stranamore, E.T. e La vita è
+-- bella restano il film di partenza (vince chi ha più voti, senza voti restano
+-- loro) e rientrano tra i film in gara. Con la serata votabile il film non è più
+-- riservato (vedi la funzione di voto di 20261211130000).
+update public.serate set votabile = true where data in ('2027-05-26', '2027-06-09', '2027-06-23');
+
 -- Descrizioni dei film: al più 50 parole.
 -- Quelle in programma erano molto brevi (11-24 parole), quelle prese da TMDB
 -- lunghe fino a 500 caratteri: ora sono tutte tra le 40 e le 50 parole circa.

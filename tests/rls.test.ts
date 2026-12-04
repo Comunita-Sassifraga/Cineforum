@@ -134,7 +134,7 @@ describe("viste pubbliche", () => {
     expect(luoghi).toEqual([{ luogo: SEDE_NOME }]);
   });
 
-  test("le ultime tre serate: Il dottor Stranamore, E.T., La vita è bella, già decisi e non in gara", async () => {
+  test("le ultime tre serate sono votabili: Il dottor Stranamore, E.T., La vita è bella restano il film di partenza", async () => {
     const righe = await come("anon", null, (q) =>
       q<{ data: string; votabile: boolean; titolo: string | null; regista: string | null }>(
         `select to_char(s.data,'YYYY-MM-DD') as data, s.votabile, f.titolo, f.regista
@@ -143,9 +143,9 @@ describe("viste pubbliche", () => {
       ),
     );
     expect(righe).toEqual([
-      { data: "2027-05-26", votabile: false, titolo: "Il dottor Stranamore", regista: "Stanley Kubrick" },
-      { data: "2027-06-09", votabile: false, titolo: "E.T. l'extra-terrestre", regista: "Steven Spielberg" },
-      { data: "2027-06-23", votabile: false, titolo: "La vita è bella", regista: "Roberto Benigni" },
+      { data: "2027-05-26", votabile: true, titolo: "Il dottor Stranamore", regista: "Stanley Kubrick" },
+      { data: "2027-06-09", votabile: true, titolo: "E.T. l'extra-terrestre", regista: "Steven Spielberg" },
+      { data: "2027-06-23", votabile: true, titolo: "La vita è bella", regista: "Roberto Benigni" },
     ]);
   });
 
@@ -293,12 +293,12 @@ describe("vincoli", () => {
     expect(inProgramma.filter((f) => parole(f.motivazione) < 35 || parole(f.motivazione) > 50).map((f) => f.titolo)).toEqual([]);
   });
 
-  test("dati iniziali: 12 serate di mercoledì (7 votabili: il 3 marzo è la serata ospite) e 10 film in gara", async () => {
+  test("dati iniziali: 12 serate di mercoledì (10 votabili: il 3 marzo è la serata ospite, il 12 maggio è già deciso) e 10 film in gara", async () => {
     const serate = await admin<{ data: string; votabile: boolean }>(
       "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate where data < '2028-01-01' order by data",
     );
     expect(serate).toHaveLength(12);
-    expect(serate.filter((s) => s.votabile)).toHaveLength(7);
+    expect(serate.filter((s) => s.votabile)).toHaveLength(10);
     expect(serate[0].data).toBe("2027-01-20");
     expect(serate[11].data).toBe("2027-06-23");
     const film = await admin<{ categoria: string }>("select categoria from public.film where ordine_iniziale between 1 and 10");
