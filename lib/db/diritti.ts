@@ -4,6 +4,7 @@
  * sessione e passa l'id di quella persona.
  */
 
+import { erroreDb } from "@/lib/db/errore";
 import type { Client } from "@/lib/db/client";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { validaNomePubblico } from "@/lib/nome-pubblico";
@@ -11,7 +12,7 @@ import { validaNomePubblico } from "@/lib/nome-pubblico";
 /** Cancella la persona, il suo profilo, i voti, le presenze e le valutazioni. */
 export async function cancellaMioAccount(utenteId: string): Promise<void> {
   const { error } = await clientDiServizio().rpc("cancella_mio_account", { p_utente: utenteId });
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
 }
 
 /**
@@ -35,6 +36,6 @@ export async function impostaNomePubblico(
 /** Il nome pubblico attuale, o null. */
 export async function nomePubblicoAttuale(client: Client, utenteId: string): Promise<string | null> {
   const { data, error } = await client.from("utenti").select("nome_pubblico").eq("id", utenteId).maybeSingle();
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
   return (data as { nome_pubblico: string | null } | null)?.nome_pubblico ?? null;
 }

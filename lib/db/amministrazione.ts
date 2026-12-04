@@ -4,11 +4,12 @@
  * persona. L'amministratore non vede mai gli indirizzi email.
  */
 
+import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 
 async function chiama(nome: string, argomenti: Record<string, unknown>): Promise<unknown> {
   const { data, error } = await clientDiServizio().rpc(nome, argomenti);
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
   return data;
 }
 

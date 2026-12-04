@@ -5,6 +5,7 @@
  * (conteggi, mai chi ha votato).
  */
 
+import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { leggiProgramma } from "@/lib/db/programma";
 import type { Categoria } from "@/lib/film-validazione";
@@ -45,8 +46,8 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
       .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente"),
     leggiProgramma(),
   ]);
-  if (serate.error) throw new Error(serate.error.message);
-  if (film.error) throw new Error(film.error.message);
+  if (serate.error) throw erroreDb(serate.error);
+  if (film.error) throw erroreDb(film.error);
 
   return {
     serate: (serate.data as Array<{

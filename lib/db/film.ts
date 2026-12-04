@@ -4,6 +4,7 @@
  * sessione (auth.uid()). Il client passato è quello della persona.
  */
 
+import { erroreDb } from "@/lib/db/errore";
 import type { Client } from "@/lib/db/client";
 import { validaProposta, type PropostaIn } from "@/lib/film-validazione";
 
@@ -37,5 +38,5 @@ export type Decisione = "approva" | "rifiuta" | "ritira";
 /** Solo amministratori: per chiunque altro la funzione SQL rifiuta e qui si lancia. */
 export async function decidiFilm(client: Client, filmId: string, decisione: Decisione): Promise<void> {
   const { error } = await client.rpc("decidi_film", { p_film: filmId, p_decisione: decisione });
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
 }

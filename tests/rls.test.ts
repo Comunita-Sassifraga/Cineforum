@@ -42,6 +42,28 @@ describe("permessi sulle tabelle", () => {
     },
   );
 
+  // Su Supabase i progetti nuovi non danno più da soli alla chiave segreta
+  // (ruolo service_role) i permessi sulle tabelle create da una migrazione:
+  // senza una concessione esplicita ogni lettura del calendario fallisce con
+  // "permission denied". Il controllo guarda i permessi veri, non il bypass RLS.
+  test("service_role ha permessi espliciti su tutte le tabelle e viste pubbliche", async () => {
+    const oggetti = [...TABELLE, "serate_pubbliche", "film_pubblici", "conteggi_voti_serata", "classifica_pubblica"];
+    for (const o of oggetti) {
+      const [r] = await admin<{ ok: boolean }>(
+        "select has_table_privilege('service_role', $1, 'select') as ok",
+        [`public.${o}`],
+      );
+      expect(r.ok, `select su ${o}`).toBe(true);
+    }
+    for (const o of TABELLE) {
+      const [r] = await admin<{ ok: boolean }>(
+        "select has_table_privilege('service_role', $1, 'insert') and has_table_privilege('service_role', $1, 'update') and has_table_privilege('service_role', $1, 'delete') as ok",
+        [`public.${o}`],
+      );
+      expect(r.ok, `insert/update/delete su ${o}`).toBe(true);
+    }
+  });
+
   test("tutte le tabelle hanno la RLS attiva", async () => {
     const righe = await admin<{ relname: string; relrowsecurity: boolean }>(
       "select relname, relrowsecurity from pg_class where relnamespace = 'public'::regnamespace and relname = any($1)",

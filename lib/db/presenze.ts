@@ -5,6 +5,7 @@
  * mai un valore preso dalla richiesta.
  */
 
+import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 
 export type EsitoCodice =
@@ -17,7 +18,7 @@ export async function generaCodicePresenza(amministratoreId: string, serataId: s
     p_amministratore: amministratoreId,
     p_serata: serataId,
   });
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
   return data as string;
 }
 
@@ -33,7 +34,7 @@ export async function inserisciCodice(
     p_codice: codice,
     p_adesso: adesso.toISOString(),
   });
-  if (error) throw new Error(error.message);
+  if (error) throw erroreDb(error);
   if (data === "ok") return { ok: true };
   return { ok: false, motivo: data as "codice_errato" | "fuori_orario" | "troppi_tentativi" };
 }
