@@ -6,6 +6,7 @@ import { sonoAmministratore } from "@/lib/auth/ruoli";
 import { utenteAttuale } from "@/lib/auth/sessione";
 import { apriSerataAlVoto, impostaSerata, rimuoviUtente } from "@/lib/db/amministrazione";
 import { decidiFilm, type Decisione } from "@/lib/db/film";
+import { scaricaLocandinaFilm } from "@/lib/db/locandine";
 import { generaCodicePresenza } from "@/lib/db/presenze";
 import { clientServer } from "@/lib/db/server";
 import { eUuid } from "@/lib/rete";
@@ -41,7 +42,20 @@ export async function decidiAction(formData: FormData): Promise<void> {
   const filmId = identificativo(formData, "filmId");
   const decisione = String(formData.get("decisione"));
   if (!["approva", "rifiuta", "ritira"].includes(decisione)) notFound();
-  await esegui(() => decidiFilm(client, filmId, decisione as Decisione));
+  await esegui(async () => {
+    await decidiFilm(client, filmId, decisione as Decisione);
+    // Locandina al meglio possibile: se TMDB non risponde, la decisione vale lo stesso.
+    if (decisione === "approva") await scaricaLocandinaFilm(filmId);
+  });
+}
+
+/** Cerca (o rinnova) la locandina di un film già approvato. Senza esito utile torna «errore». */
+export async function cercaLocandinaAction(formData: FormData): Promise<void> {
+  await amministratore();
+  const filmId = identificativo(formData, "filmId");
+  await esegui(async () => {
+    if (!(await scaricaLocandinaFilm(filmId))) throw new Error("locandina non trovata");
+  });
 }
 
 export async function apriAlVotoAction(formData: FormData): Promise<void> {

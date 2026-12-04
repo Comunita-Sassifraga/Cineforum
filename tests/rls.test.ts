@@ -9,6 +9,7 @@ const COLONNA_CHIAVE: Record<string, string> = {
   presenze: "utente_id",
   valutazioni: "utente_id",
   tentativi_codice: "utente_id",
+  locandine: "film_id",
 };
 const TABELLE = Object.keys(COLONNA_CHIAVE);
 
@@ -117,6 +118,23 @@ describe("viste pubbliche", () => {
       "select film_assegnato_id from public.serate where data = '2027-03-03'",
     );
     expect(marzo).toEqual([{ film_assegnato_id: null }]);
+  });
+
+  test("la locandina sparisce col film e si salva una sola volta per film", async () => {
+    const [{ id }] = await admin<{ id: string }>(
+      `insert into public.film (titolo, anno, paese, motivazione, categoria, stato)
+       values ('Film con locandina', 2000, 'Italia', 'prova', 'mondo', 'approvato') returning id`,
+    );
+    await admin("insert into public.locandine (film_id, tipo, dati) values ($1, 'image/jpeg', 'AAEC')", [id]);
+    await expect(
+      admin("insert into public.locandine (film_id, tipo, dati) values ($1, 'image/jpeg', 'AAEC')", [id]),
+    ).rejects.toThrow();
+    await expect(
+      admin("insert into public.locandine (film_id, tipo, dati) values ($1, 'text/html', 'AAEC')", [id]),
+    ).rejects.toThrow();
+    await admin("delete from public.film where id = $1", [id]);
+    const rimaste = await admin("select 1 from public.locandine where film_id = $1", [id]);
+    expect(rimaste).toHaveLength(0);
   });
 
   test("il nome del proponente compare solo se ha scelto di mostrarlo", async () => {

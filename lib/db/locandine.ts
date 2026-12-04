@@ -1,0 +1,52 @@
+/**
+ * Locandine conservate sul nostro database (tabella chiusa `locandine`, solo
+ * client di servizio). Si scaricano da TMDB una volta sola e si servono da
+ * /locandina/<film>. Server only.
+ */
+
+import { erroreDb } from "@/lib/db/errore";
+import { clientDiServizio } from "@/lib/db/servizio";
+import { daBase64, inBase64 } from "@/lib/locandine/base64";
+import { scaricaLocandinaDaTmdb, type Locandina } from "@/lib/locandine/tmdb";
+
+/** Id dei film che hanno già una locandina. */
+export async function filmConLocandina(): Promise<Set<string>> {
+  const { data, error } = await clientDiServizio().from("locandine").select("film_id");
+  if (error) throw erroreDb(error);
+  return new Set((data as Array<{ film_id: string }>).map((r) => r.film_id));
+}
+
+/** La locandina di un film approvato, o null. Un film non approvato non ha locandina pubblica. */
+export async function leggiLocandina(filmId: string): Promise<Locandina | null> {
+  const db = clientDiServizio();
+  const pubblico = await db.from("film_pubblici").select("id").eq("id", filmId).maybeSingle();
+  if (pubblico.error) throw erroreDb(pubblico.error);
+  if (!pubblico.data) return null;
+  const { data, error } = await db.from("locandine").select("tipo, dati").eq("film_id", filmId).maybeSingle();
+  if (error) throw erroreDb(error);
+  if (!data) return null;
+  const riga = data as { tipo: string; dati: string };
+  return { tipo: riga.tipo, dati: daBase64(riga.dati) };
+}
+
+/**
+ * Cerca su TMDB la locandina del film e la conserva (sostituisce la vecchia).
+ * Al meglio possibile: senza chiave `TMDB_API_KEY`, senza risultato o con TMDB
+ * in errore restituisce false e non solleva nulla.
+ */
+export async function scaricaLocandinaFilm(filmId: string): Promise<boolean> {
+  try {
+    const db = clientDiServizio();
+    const film = await db.from("film").select("titolo, anno").eq("id", filmId).maybeSingle();
+    if (film.error || !film.data) return false;
+    const { titolo, anno } = film.data as { titolo: string; anno: number };
+    const locandina = await scaricaLocandinaDaTmdb({ titolo, anno, chiave: process.env.TMDB_API_KEY });
+    if (!locandina) return false;
+    const { error } = await db
+      .from("locandine")
+      .upsert({ film_id: filmId, tipo: locandina.tipo, dati: inBase64(locandina.dati), scaricata_il: new Date().toISOString() });
+    return !error;
+  } catch {
+    return false;
+  }
+}

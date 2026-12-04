@@ -28,7 +28,8 @@
   },
   "pieDiPagina": {
     "organizzatori": "Un servicio de Comunità Sassifraga APS",
-    "privacy": "Política de privacidad"
+    "privacy": "Política de privacidad",
+    "tmdb": "Carteles y datos de las películas: TMDB. Este sitio usa las API de TMDB pero no está respaldado ni certificado por TMDB."
   },
   "categorie": {
     "montagna": "Montaña",
@@ -65,7 +66,8 @@
     "meta": "{paese}, {anno}",
     "proposto": "Propuesta de {nome}",
     "scheda": "Ficha de la película",
-    "nessunCandidato": "Todavía no hay películas entre las que elegir."
+    "nessunCandidato": "Todavía no hay películas entre las que elegir.",
+    "locandinaAlt": "Cartel de {titolo}"
   },
   "esiti": {
     "votoOk": "Voto registrado.",
@@ -161,7 +163,9 @@
     "personaSenzaNome": "Persona {id}",
     "rimuovi": "Quitar",
     "confermaRimozione": "Confirmo: quito a esta persona y sus votos",
-    "nessunaPersona": "Todavía no hay nadie registrado."
+    "nessunaPersona": "Todavía no hay nadie registrado.",
+    "cercaLocandina": "Buscar cartel",
+    "aggiornaLocandina": "Actualizar cartel"
   },
   "impostazioni": {
     "titolo": "Ajustes",

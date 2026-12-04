@@ -39,6 +39,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <p className="text-nota text-testo-secondario">
             {t.pieDiPagina.organizzatori} · <a href={URL_INFORMATIVA_PRIVACY}>{t.pieDiPagina.privacy}</a>
           </p>
+          <p className="text-nota text-testo-secondario">
+            <a href="https://www.themoviedb.org" rel="noopener noreferrer">{t.pieDiPagina.tmdb}</a>
+          </p>
         </footer>
       </body>
     </html>

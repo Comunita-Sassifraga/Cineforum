@@ -1,5 +1,5 @@
-import { decidiAction } from "@/app/amministrazione/actions";
-import { bottoneDistruttivo, bottonePrimario } from "@/components/controlli";
+import { cercaLocandinaAction, decidiAction } from "@/app/amministrazione/actions";
+import { bottoneDistruttivo, bottonePrimario, bottoneSecondario } from "@/components/controlli";
 import type { PropostaInAttesa } from "@/lib/db/amministrazione";
 import type { FilmPubblico } from "@/lib/db/calendario";
 import { riempi, type Messaggi } from "@/lib/i18n";
@@ -46,7 +46,15 @@ export function AdminProposte({ attesa, approvati, t }: { attesa: PropostaInAtte
           {approvati.map((f) => (
             <li key={f.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-linea py-2">
               <span>{f.titolo}</span>
-              <Decisione filmId={f.id} decisione="ritira" etichetta={a.ritira} />
+              <div className="flex flex-wrap gap-2">
+                <form action={cercaLocandinaAction}>
+                  <input type="hidden" name="filmId" value={f.id} />
+                  <button type="submit" className={bottoneSecondario}>
+                    {f.haLocandina ? a.aggiornaLocandina : a.cercaLocandina}
+                  </button>
+                </form>
+                <Decisione filmId={f.id} decisione="ritira" etichetta={a.ritira} />
+              </div>
             </li>
           ))}
         </ul>

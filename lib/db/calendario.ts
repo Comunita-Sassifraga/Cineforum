@@ -7,6 +7,7 @@
 
 import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
+import { filmConLocandina } from "@/lib/db/locandine";
 import { leggiProgramma } from "@/lib/db/programma";
 import type { Categoria } from "@/lib/film-validazione";
 import type { VoceProgramma } from "@/lib/voto/programma";
@@ -20,6 +21,8 @@ export type FilmPubblico = {
   categoria: Categoria;
   link: string | null;
   nomeProponente: string | null;
+  /** C'è una locandina conservata: sta su /locandina/<id>. */
+  haLocandina: boolean;
 };
 
 export type SerataPubblica = {
@@ -41,12 +44,13 @@ export type VistaCalendario = {
 
 export async function leggiVistaCalendario(): Promise<VistaCalendario> {
   const db = clientDiServizio();
-  const [serate, film, programma] = await Promise.all([
+  const [serate, film, programma, conLocandina] = await Promise.all([
     db.from("serate_pubbliche").select("id, data, ora_inizio, luogo, votabile, a_cura_di").order("data"),
     db
       .from("film_pubblici")
       .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente"),
     leggiProgramma(),
+    filmConLocandina(),
   ]);
   if (serate.error) throw erroreDb(serate.error);
   if (film.error) throw erroreDb(film.error);
@@ -75,6 +79,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
       categoria: f.categoria,
       link: f.link,
       nomeProponente: f.nome_proponente,
+      haLocandina: conLocandina.has(f.id),
     })),
     programma,
   };

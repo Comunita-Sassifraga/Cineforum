@@ -59,6 +59,7 @@ npx wrangler secret put SUPABASE_ANON_KEY
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
 npx wrangler secret put CHIAVE_IMPRONTE_ACCESSO   # stringa lunga e casuale
 npx wrangler secret put CRON_SECRET               # stringa lunga e casuale
+npx wrangler secret put TMDB_API_KEY              # facoltativa: locandine (vedi sotto)
 ```
 
 `URL_APP` (`https://cineforum.sassifraga.org`) è una variabile, non un segreto.
@@ -138,3 +139,14 @@ errore 500 (`e is not defined`); con la 16.3.4 funziona. Prima di aggiornare:
 `npm run cloudflare:build`, poi `npx wrangler dev` e una richiesta a `/accedi`.
 Se Dependabot segnala una falla di sicurezza in Next, vale la pena provare la
 nuova versione con questa procedura, non ignorarla.
+
+## Locandine dei film (facoltativo)
+
+Le locandine vengono da [TMDB](https://www.themoviedb.org), si scaricano **una volta sola** e poi si servono dal nostro dominio (`/locandina/<film>`): i visitatori non parlano mai con TMDB.
+
+1. Crea un account gratuito su themoviedb.org → Impostazioni → API → richiedi una chiave per uso non commerciale (associazione, sito senza scopo di lucro).
+2. Copia la **API Key** (32 caratteri) oppure il **token «API Read Access»** (lungo): vanno bene entrambi.
+3. Mettila come segreto `TMDB_API_KEY` su Cloudflare (Workers → cineforum → Settings → Variables and Secrets) e, per provare in locale, in `.env.local`.
+4. In **Amministrazione → Film approvati** c'è il pulsante «Cerca locandina» (o «Aggiorna locandina»). Quando approvi una proposta nuova, la locandina si cerca da sola.
+
+Senza chiave, o se TMDB non trova il film, il sito funziona lo stesso senza locandina. La citazione di TMDB sta nel piè di pagina: va tenuta (è la condizione d'uso di TMDB).

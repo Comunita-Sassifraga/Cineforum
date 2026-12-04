@@ -13,6 +13,7 @@ import { formattaData } from "@/lib/dates";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { riempi } from "@/lib/i18n";
 import { eUuid } from "@/lib/rete";
+import { Locandina } from "@/components/Locandina";
 import { vintoPrima } from "@/lib/voto/programma";
 
 export const dynamic = "force-dynamic";
@@ -73,7 +74,12 @@ export default async function PaginaSerata({
       <h1 className="text-titolo-pagina font-grassetto">{riempi(t.serata.titolo, { data: formattaData(serata.data, lingua) })}</h1>
       <Esito codice={primo((await searchParams).esito)} t={t} />
 
-      {filmDellaSerata ? <p className="text-titolo-sezione font-grassetto">{filmDellaSerata.titolo}</p> : null}
+      {filmDellaSerata ? (
+        <div className="flex items-start gap-4">
+          <Locandina film={filmDellaSerata} t={t} className="w-32" />
+          <p className="text-titolo-sezione font-grassetto">{filmDellaSerata.titolo}</p>
+        </div>
+      ) : null}
       {serata.aCuraDi ? <p className="text-testo-secondario">{riempi(t.calendario.aCuraDi, { chi: serata.aCuraDi })}</p> : null}
 
       {!serata.votabile ? (
