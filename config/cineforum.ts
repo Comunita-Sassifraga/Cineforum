@@ -45,3 +45,5 @@ export const VOTO_MAX = 10;
 /** Dove si tengono le serate, se non è scritto altro: nome del luogo e paese. */
 export const SEDE_NOME = "Teatro comunale di Ronco Canavese";
 export const SEDE_PAESE = "Ronco Canavese";
+/** Posizione esatta della sede (latitudine,longitudine) per il pin su Google Maps. */
+export const SEDE_COORDINATE = "45.498981973419504,7.546036827413942";

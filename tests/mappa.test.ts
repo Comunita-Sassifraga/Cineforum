@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { SEDE_COORDINATE, SEDE_NOME } from "@/config/cineforum";
 import { urlMappa } from "@/lib/mappa";
 
 describe("collegamento a Google Maps", () => {
@@ -18,5 +19,12 @@ describe("collegamento a Google Maps", () => {
     const grezzo = urlMappa("Sala & «Bar» #1?x=y");
     expect(grezzo).not.toMatch(/[ «»#]/);
     expect(new URL(grezzo).searchParams.get("query")).toBe("Sala & «Bar» #1?x=y, Ronco Canavese");
+  });
+
+  test("la sede ufficiale apre il pin sulle sue coordinate esatte", () => {
+    expect(SEDE_COORDINATE).toBe("45.498981973419504,7.546036827413942");
+    const url = new URL(urlMappa(SEDE_NOME));
+    expect(url.searchParams.get("query")).toBe(SEDE_COORDINATE);
+    expect(urlMappa(`  ${SEDE_NOME} `)).toBe(urlMappa(SEDE_NOME));
   });
 });
