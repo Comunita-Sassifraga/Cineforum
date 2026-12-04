@@ -197,6 +197,8 @@ describe("la copia locale conserva il solo calendario", () => {
     expect(daConservare(`${ORIGINE}/_next/static/css/abc.css`, false)).toBe("risorsa");
     expect(daConservare(`${ORIGINE}/_next/static/media/inclusive.woff2`, false)).toBe("risorsa");
     expect(daConservare(`${ORIGINE}/icona-512.png`, false)).toBe("risorsa");
+    // Il logo dell'intestazione (collegamento a sassifraga.org) deve esserci anche senza rete.
+    expect(daConservare(`${ORIGINE}/logo-sassifraga.png`, false)).toBe("risorsa");
     expect(
       daConservare(`${ORIGINE}/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.png&w=128&q=75`, false),
     ).toBe("risorsa");
