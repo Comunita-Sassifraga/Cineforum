@@ -1,3 +1,4 @@
+import { SEDE_NOME } from "@/config/cineforum";
 import { describe, expect, test } from "vitest";
 import { admin, come, creaUtente, emailUnica } from "./setup/db";
 
@@ -122,6 +123,13 @@ describe("viste pubbliche", () => {
       "Timbuktu", "Il mio vicino Totoro", "Wadjda", "Cafarnao"]) {
       expect(registi[titolo], titolo).toBeTruthy();
     }
+  });
+
+  test("tutte le serate si tengono al Teatro comunale di Ronco Canavese", async () => {
+    const luoghi = await come("anon", null, (q) =>
+      q<{ luogo: string | null }>("select distinct luogo from public.serate_pubbliche where data < '2028-01-01'"),
+    );
+    expect(luoghi).toEqual([{ luogo: SEDE_NOME }]);
   });
 
   test("la locandina sparisce col film e si salva una sola volta per film", async () => {

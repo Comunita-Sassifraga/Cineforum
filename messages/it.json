@@ -46,7 +46,9 @@
     "nessunFilm": "Nessun film",
     "alleOre": "alle {ora}",
     "apri": "Vedi i film e vota",
-    "aCuraDi": "a cura di {chi}"
+    "aCuraDi": "a cura di {chi}",
+    "dove": "Dove",
+    "apriMappa": "Apri su Google Maps"
   },
   "serata": {
     "titolo": "Serata di {data}",

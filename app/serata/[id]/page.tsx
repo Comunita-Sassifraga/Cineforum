@@ -13,6 +13,8 @@ import { formattaData } from "@/lib/dates";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { riempi } from "@/lib/i18n";
 import { eUuid } from "@/lib/rete";
+import { LuogoConMappa } from "@/components/LuogoConMappa";
+import { SEDE_NOME } from "@/config/cineforum";
 import { metaFilm } from "@/lib/film-meta";
 import { Locandina } from "@/components/Locandina";
 import { vintoPrima } from "@/lib/voto/programma";
@@ -71,6 +73,7 @@ export default async function PaginaSerata({
       <Link href="/">{t.serata.indietro}</Link>
       <h1 className="text-titolo-pagina font-grassetto">{riempi(t.serata.titolo, { data: formattaData(serata.data, lingua) })}</h1>
       <Esito codice={primo((await searchParams).esito)} t={t} />
+      <LuogoConMappa luogo={serata.luogo ?? SEDE_NOME} t={t} />
 
       {filmDellaSerata ? (
         <div className="flex items-start gap-4">

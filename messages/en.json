@@ -46,7 +46,9 @@
     "nessunFilm": "No film",
     "alleOre": "at {ora}",
     "apri": "See the films and vote",
-    "aCuraDi": "hosted by {chi}"
+    "aCuraDi": "hosted by {chi}",
+    "dove": "Where",
+    "apriMappa": "Open in Google Maps"
   },
   "serata": {
     "titolo": "Evening of {data}",

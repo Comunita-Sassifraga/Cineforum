@@ -46,7 +46,9 @@
     "nessunFilm": "Ninguna película",
     "alleOre": "a las {ora}",
     "apri": "Ver las películas y votar",
-    "aCuraDi": "a cargo de {chi}"
+    "aCuraDi": "a cargo de {chi}",
+    "dove": "Dónde",
+    "apriMappa": "Abrir en Google Maps"
   },
   "serata": {
     "titolo": "Sesión del {data}",
