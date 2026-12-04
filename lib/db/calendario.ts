@@ -19,6 +19,7 @@ export type FilmPubblico = {
   paese: string | null;
   motivazione: string | null;
   categoria: Categoria | null;
+  regista: string | null;
   link: string | null;
   nomeProponente: string | null;
   /** C'è una locandina conservata: sta su /locandina/<id>. */
@@ -48,7 +49,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
     db.from("serate_pubbliche").select("id, data, ora_inizio, luogo, votabile, a_cura_di").order("data"),
     db
       .from("film_pubblici")
-      .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente"),
+      .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente, regista"),
     leggiProgramma(),
     filmConLocandina(),
   ]);
@@ -70,6 +71,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
     film: (film.data as Array<{
       id: string; titolo: string; anno: number; paese: string | null; motivazione: string | null;
       categoria: Categoria | null; link: string | null; nome_proponente: string | null;
+      regista: string | null;
     }>).map((f) => ({
       id: f.id,
       titolo: f.titolo,
@@ -77,6 +79,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
       paese: f.paese,
       motivazione: f.motivazione,
       categoria: f.categoria,
+      regista: f.regista,
       link: f.link,
       nomeProponente: f.nome_proponente,
       haLocandina: conLocandina.has(f.id),

@@ -13,6 +13,7 @@ import { formattaData } from "@/lib/dates";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { riempi } from "@/lib/i18n";
 import { eUuid } from "@/lib/rete";
+import { metaFilm } from "@/lib/film-meta";
 import { Locandina } from "@/components/Locandina";
 import { vintoPrima } from "@/lib/voto/programma";
 
@@ -46,12 +47,9 @@ export default async function PaginaSerata({
   const codiceAperto = serataIniziata && adesso <= finestra.a;
   const valutazioneAperta = adesso < fineModificaValutazione(serata.data);
 
-  // Il film di una serata ospite è riservato a quella serata: non è tra i candidati altrove.
-  const riservati = new Set(
-    vista.programma
-      .filter((v) => vista.serate.find((s) => s.id === v.serataId)?.aCuraDi && v.filmId)
-      .map((v) => v.filmId),
-  );
+  // Il film di una serata ospite o non votabile (già deciso) è riservato a quella serata: non è tra i candidati altrove.
+  const serateFisse = new Set(vista.serate.filter((s) => s.aCuraDi || !s.votabile).map((s) => s.id));
+  const riservati = new Set(vista.programma.filter((v) => serateFisse.has(v.serataId) && v.filmId).map((v) => v.filmId));
   const candidati: Candidato[] = serata.votabile
     ? vista.film
         .filter((film) => !riservati.has(film.id))
@@ -77,7 +75,14 @@ export default async function PaginaSerata({
       {filmDellaSerata ? (
         <div className="flex items-start gap-4">
           <Locandina film={filmDellaSerata} t={t} className="w-44" />
-          <p className="text-titolo-sezione font-grassetto">{filmDellaSerata.titolo}</p>
+          <div className="flex flex-col gap-2">
+            <p className="text-titolo-sezione font-grassetto">{filmDellaSerata.titolo}</p>
+            {filmDellaSerata.regista ? (
+              <p className="text-testo-secondario">{riempi(t.serata.diRegista, { regista: filmDellaSerata.regista })}</p>
+            ) : null}
+            <p className="text-nota text-testo-secondario">{metaFilm(t, filmDellaSerata)}</p>
+            {filmDellaSerata.motivazione ? <p>{filmDellaSerata.motivazione}</p> : null}
+          </div>
         </div>
       ) : null}
       {serata.aCuraDi ? <p className="text-testo-secondario">{riempi(t.calendario.aCuraDi, { chi: serata.aCuraDi })}</p> : null}

@@ -18,6 +18,7 @@ export type SchedaTmdb = {
   paese: string | undefined;
   trama: string | undefined;
   percorsoLocandina: string | undefined;
+  regista: string | undefined;
 };
 
 const API = "https://api.themoviedb.org/3";
@@ -116,19 +117,28 @@ function paesi(codici: Array<{ iso_3166_1?: string }> | undefined): string | und
   return lista.length > 0 ? lista.join(" / ") : undefined;
 }
 
+/** I registi (senza doppioni), «A e B» o «A, B e C». */
+function registi(troupe: Array<{ job?: string; name?: string }> | undefined): string | undefined {
+  const nomi = [...new Set((troupe ?? []).filter((m) => m.job === "Director" && m.name).map((m) => m.name as string))];
+  if (nomi.length === 0) return undefined;
+  const testo = nomi.length === 1 ? nomi[0] : `${nomi.slice(0, -1).join(", ")} e ${nomi[nomi.length - 1]}`;
+  return testo.length <= 120 ? testo : undefined;
+}
+
 /** La scheda di un film: titolo, anno, paesi, trama e locandina. Null senza anno (non basterebbe a proporlo). */
 export async function dettagliFilmTmdb(
   { id, chiave }: { id: number; chiave: string | undefined },
   fetchFn: FetchLike = fetch,
 ): Promise<SchedaTmdb | null> {
   if (!Number.isInteger(id) || id < 1) return null;
-  const f = (await chiama(`/movie/${id}`, { language: "it-IT" }, chiave, fetchFn)) as {
+  const f = (await chiama(`/movie/${id}`, { language: "it-IT", append_to_response: "credits" }, chiave, fetchFn)) as {
     id?: number;
     title?: string;
     release_date?: string;
     overview?: string;
     poster_path?: string | null;
     production_countries?: Array<{ iso_3166_1?: string }>;
+    credits?: { crew?: Array<{ job?: string; name?: string }> };
   } | null;
   const anno = annoDa(f?.release_date);
   if (!f || typeof f.title !== "string" || f.title === "" || anno === null) return null;
@@ -139,6 +149,7 @@ export async function dettagliFilmTmdb(
     anno,
     paese: paesi(f.production_countries),
     trama: trama ? accorcia(trama) : undefined,
+    regista: registi(f.credits?.crew),
     percorsoLocandina: typeof f.poster_path === "string" && f.poster_path.startsWith("/") ? f.poster_path : undefined,
   };
 }

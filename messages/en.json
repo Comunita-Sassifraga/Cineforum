@@ -67,7 +67,8 @@
     "proposto": "Suggested by {nome}",
     "scheda": "Film page",
     "nessunCandidato": "There are no films to choose from yet.",
-    "locandinaAlt": "Poster of {titolo}"
+    "locandinaAlt": "Poster of {titolo}",
+    "diRegista": "directed by {regista}"
   },
   "esiti": {
     "votoOk": "Vote saved.",

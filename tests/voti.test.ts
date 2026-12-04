@@ -59,11 +59,20 @@ describe("voto sulle serate", () => {
     expect(await vota(u, "00000000-0000-0000-0000-000000000000", a, PRESTO)).toBe("serata_non_votabile");
   });
 
-  test("il film di una serata ospite è riservato: non si vota nelle altre serate", async () => {
+  test("il film fisso di una serata (ospite o già deciso) non si vota nelle altre serate", async () => {
     const [s] = await serate();
     const u = await creaUtente(emailUnica("ospite"));
-    const [{ id }] = await admin<{ id: string }>("select id from public.film where titolo = 'Le otto montagne'");
-    expect(await vota(u, s.id, id, PRESTO)).toBe("film_non_votabile");
+    for (const titolo of ["Siccità", "Le otto montagne"]) {
+      const [{ id }] = await admin<{ id: string }>("select id from public.film where titolo = $1", [titolo]);
+      expect(await vota(u, s.id, id, PRESTO), titolo).toBe("film_non_votabile");
+    }
+  });
+
+  test("la serata ospite del 3 marzo non è votabile", async () => {
+    const u = await creaUtente(emailUnica("tremarzo"));
+    const [{ id: serataId }] = await admin<{ id: string }>("select id from public.serate where data = '2027-03-03'");
+    const [{ id }] = await admin<{ id: string }>("select id from public.film where titolo = 'Persepolis'");
+    expect(await vota(u, serataId, id, PRESTO)).toBe("serata_non_votabile");
   });
 
   test("un film in_attesa, ritirato o inesistente rifiuta con film_non_votabile", async () => {

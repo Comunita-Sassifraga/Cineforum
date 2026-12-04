@@ -32,6 +32,7 @@ export function ElencoCandidati({
           <Locandina film={film} t={t} />
           <div className="flex flex-col gap-2">
           <h3 className="text-titolo-sezione font-grassetto">{film.titolo}</h3>
+          {film.regista ? <p className="text-testo-secondario">{riempi(t.serata.diRegista, { regista: film.regista })}</p> : null}
           <p className="text-nota text-testo-secondario">
             {metaFilm(t, film)}
           </p>

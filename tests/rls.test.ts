@@ -98,22 +98,30 @@ describe("viste pubbliche", () => {
     expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Siccità"]));
   });
 
-  test("il 12 maggio è la serata di Le otto montagne, a cura di Altra quota APS; il 3 marzo c'è Siccità", async () => {
+  test("il 3 marzo è la serata di Siccità, a cura di Altra quota APS; il 12 maggio c'è Le otto montagne", async () => {
     const serata = (data: string) =>
       come("anon", null, (q) =>
-        q<{ a_cura_di: string | null; titolo: string | null }>(
-          `select s.a_cura_di, f.titolo from public.serate_pubbliche s
+        q<{ a_cura_di: string | null; votabile: boolean; titolo: string | null }>(
+          `select s.a_cura_di, s.votabile, f.titolo from public.serate_pubbliche s
            left join public.film_pubblici f on f.id = s.film_assegnato_id where s.data = $1`,
           [data],
         ),
       );
-    expect(await serata("2027-05-12")).toEqual([{ a_cura_di: "Altra quota APS", titolo: "Le otto montagne" }]);
-    expect(await serata("2027-03-03")).toEqual([{ a_cura_di: null, titolo: "Siccità" }]);
+    expect(await serata("2027-03-03")).toEqual([{ a_cura_di: "Altra quota APS", votabile: false, titolo: "Siccità" }]);
+    expect(await serata("2027-05-12")).toEqual([{ a_cura_di: null, votabile: false, titolo: "Le otto montagne" }]);
+  });
 
-    const film = await admin<{ anno: number; paese: string; stato: string }>(
-      "select anno, paese, stato from public.film where titolo = 'Siccità'",
+  test("i film iniziali e Siccità hanno il regista", async () => {
+    const righe = await come("anon", null, (q) =>
+      q<{ titolo: string; regista: string | null }>("select titolo, regista from public.film_pubblici"),
     );
-    expect(film).toEqual([{ anno: 2022, paese: "Italia", stato: "approvato" }]);
+    const registi = Object.fromEntries(righe.map((r) => [r.titolo, r.regista]));
+    expect(registi["Siccità"]).toBe("Paolo Virzì");
+    expect(registi["Il vento fa il suo giro"]).toBe("Giorgio Diritti");
+    for (const titolo of ["Io capitano", "Kirikù e la strega Karabà", "Le otto montagne", "Persepolis", "Heidi",
+      "Timbuktu", "Il mio vicino Totoro", "Wadjda", "Cafarnao"]) {
+      expect(registi[titolo], titolo).toBeTruthy();
+    }
   });
 
   test("la locandina sparisce col film e si salva una sola volta per film", async () => {
@@ -219,12 +227,12 @@ describe("vincoli", () => {
     }
   });
 
-  test("dati iniziali: 12 serate di mercoledì (8 votabili) e 10 film approvati", async () => {
+  test("dati iniziali: 12 serate di mercoledì (7 votabili: il 3 marzo è la serata ospite) e 10 film in gara", async () => {
     const serate = await admin<{ data: string; votabile: boolean }>(
       "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate where data < '2028-01-01' order by data",
     );
     expect(serate).toHaveLength(12);
-    expect(serate.filter((s) => s.votabile)).toHaveLength(8);
+    expect(serate.filter((s) => s.votabile)).toHaveLength(7);
     expect(serate[0].data).toBe("2027-01-20");
     expect(serate[11].data).toBe("2027-06-23");
     const film = await admin<{ categoria: string }>("select categoria from public.film where ordine_iniziale between 1 and 10");
