@@ -25,6 +25,14 @@ export const MAX_TENTATIVI_CODICE_ORA = 5;
  */
 export const ORE_RICHIESTE_INCOMPLETE = 24;
 
+/**
+ * Mesi senza accessi dopo i quali un account viene cancellato dalla pulizia
+ * notturna (con gli stessi effetti di "Cancella il mio account"). Gli
+ * amministratori non si cancellano. Meno di 6 mesi il database lo rifiuta.
+ * Va tenuto uguale a quanto dice l'informativa privacy.
+ */
+export const MESI_INATTIVITA_ACCOUNT = 24;
+
 /** Fuso in cui "oggi" si calcola sempre. */
 export const FUSO_ORARIO = "Europe/Rome";
 

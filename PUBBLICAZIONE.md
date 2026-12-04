@@ -83,7 +83,46 @@ Nel repository, Settings → Secrets and variables → Actions:
 - `CRON_SECRET` = lo stesso valore del punto 4
 
 L'azione `Pulizie notturne` parte da sola dal ramo principale (02:41 UTC);
-puoi provarla con «Run workflow».
+puoi provarla con «Run workflow». Ogni notte toglie:
+
+- gli accessi mai completati (richieste di link mai aperte da più di 24 ore);
+- gli account senza accessi da `MESI_INATTIVITA_ACCOUNT` mesi (24, in
+  `config/limits.ts`), con gli stessi effetti di «Cancella il mio account».
+  Gli amministratori non si cancellano. L'ultimo accesso si aggiorna a ogni
+  visita di chi è collegato (al più una volta al giorno), non solo quando si
+  apre il link. Se cambi il periodo, cambia anche l'informativa privacy.
+
+**Effetto collaterale utile.** La pulizia scrive nel database ogni notte, e
+Supabase mette in pausa i progetti del piano gratuito con poca attività in una
+settimana (<https://supabase.com/docs/guides/platform/free-project-pausing>):
+finché l'azione gira, il progetto non dovrebbe fermarsi. Due cose da sapere:
+senza i segreti `URL_APP` e `CRON_SECRET` l'azione fallisce e non protegge; e
+GitHub spegne le azioni pianificate dei repository pubblici senza attività da
+60 giorni (controlla le regole attuali): se capita, basta riattivarla da
+Actions.
+
+## 5b. Copie di sicurezza
+
+Il piano gratuito di Supabase non è pensato per tenere copie scaricabili: la
+documentazione consiglia di esportare i dati con il comando `db dump` e di
+tenere copie fuori da Supabase
+(<https://supabase.com/docs/guides/database/backups>). Da fare almeno una
+volta al mese, e prima di ogni migrazione importante, dal tuo computer:
+
+```bash
+npx --yes supabase@latest login
+npx --yes supabase@latest link --project-ref olrscqrgmkufahfksmdp
+npx --yes supabase@latest db dump --linked --data-only -f dati-AAAA-MM-GG.sql
+```
+
+(`db dump` di solito usa Docker.) Il file contiene indirizzi email e voti:
+tienilo nel Drive dell'organizzazione con accesso limitato, **mai nel
+repository** (è pubblico) e cancella le copie vecchie (tienine al massimo 3
+mesi, e dillo nell'informativa). Una copia automatica con GitHub Actions è
+possibile, ma solo se salva in un posto privato: in un repository pubblico
+anche un file cifrato sarebbe scaricabile da chiunque abbia un account GitHub.
+Una copia che non hai mai provato a ripristinare è una scommessa: ogni tanto
+prova a caricarla in un progetto Supabase di prova.
 
 ## 6. Primo amministratore
 
