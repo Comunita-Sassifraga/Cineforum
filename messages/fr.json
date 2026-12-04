@@ -46,7 +46,9 @@
     "nessunFilm": "Aucun film",
     "alleOre": "à {ora}",
     "apri": "Voir les films et voter",
-    "aCuraDi": "organisée par {chi}"
+    "aCuraDi": "organisée par {chi}",
+    "dove": "Lieu",
+    "apriMappa": "Ouvrir dans Google Maps"
   },
   "serata": {
     "titolo": "Soirée du {data}",

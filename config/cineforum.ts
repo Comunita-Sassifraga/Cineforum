@@ -41,3 +41,7 @@ export const GIORNI_MODIFICA_VALUTAZIONE = 7;
 /** Estremi della valutazione di un film. */
 export const VOTO_MIN = 1;
 export const VOTO_MAX = 10;
+
+/** Dove si tengono le serate, se non è scritto altro: nome del luogo e paese. */
+export const SEDE_NOME = "Teatro comunale di Ronco Canavese";
+export const SEDE_PAESE = "Ronco Canavese";
