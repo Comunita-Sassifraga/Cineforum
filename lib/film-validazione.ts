@@ -22,7 +22,13 @@ export type PropostaIn = {
 
 export const ANNO_MIN = 1895;
 export const ANNO_MAX = 2027;
-export const TRAMA_MAX = 500;
+/** La descrizione di un film è di al più 50 parole (stesso limite nel database). */
+export const TRAMA_MAX_PAROLE = 50;
+
+export function contaParole(testo: string): number {
+  const t = testo.trim();
+  return t === "" ? 0 : t.split(/\s+/).length;
+}
 
 export type EsitoValidazione =
   | { ok: true; valore: PropostaIn }
@@ -37,7 +43,7 @@ export function validaProposta(input: PropostaIn): EsitoValidazione {
   if (titolo.length < 1 || titolo.length > 120) errori.titolo = "titolo";
   if (!Number.isInteger(input.anno) || input.anno < ANNO_MIN || input.anno > ANNO_MAX) errori.anno = "anno";
   if (paese !== undefined && paese.length > 80) errori.paese = "paese";
-  if (trama !== undefined && trama.length > TRAMA_MAX) errori.trama = "trama";
+  if (trama !== undefined && contaParole(trama) > TRAMA_MAX_PAROLE) errori.trama = "trama";
   if (input.tmdbId !== undefined && (!Number.isInteger(input.tmdbId) || input.tmdbId < 1)) errori.tmdbId = "tmdbId";
 
   if (Object.keys(errori).length > 0) return { ok: false, errori };

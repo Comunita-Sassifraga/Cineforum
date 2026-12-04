@@ -3,6 +3,9 @@ import { MAX_PROPOSTE_PER_PERSONA } from "@/config/cineforum";
 import { validaProposta, type PropostaIn } from "@/lib/film-validazione";
 import { admin, come, creaUtente, emailUnica } from "./setup/db";
 
+/** Un testo di n parole. */
+const parole = (n: number) => Array.from({ length: n }, () => "parola").join(" ");
+
 const VALIDA: PropostaIn = {
   titolo: "Film di prova",
   anno: 2010,
@@ -32,7 +35,7 @@ describe("validaProposta", () => {
     ["anno", { anno: 2028 }],
     ["anno", { anno: 2010.5 }],
     ["paese", { paese: "x".repeat(81) }],
-    ["trama", { trama: "x".repeat(501) }],
+    ["trama", { trama: parole(51) }],
     ["tmdbId", { tmdbId: 0 }],
     ["tmdbId", { tmdbId: 1.5 }],
   ])("campo non valido → errore con il suo nome (%s)", (campo, modifica) => {
@@ -41,13 +44,13 @@ describe("validaProposta", () => {
     if (!r.ok) expect(Object.keys(r.errori)).toEqual([campo]);
   });
 
-  test("i bordi validi passano: titolo 120, anno 1895 e 2027, paese 80, trama 500", () => {
+  test("i bordi validi passano: titolo 120, anno 1895 e 2027, paese 80, trama 50 parole", () => {
     for (const modifica of [
       { titolo: "x".repeat(120) },
       { anno: 1895 },
       { anno: 2027 },
       { paese: "x".repeat(80) },
-      { trama: "x".repeat(500) },
+      { trama: parole(50) },
     ]) {
       expect(validaProposta({ ...VALIDA, ...modifica }).ok).toBe(true);
     }
@@ -101,7 +104,8 @@ describe("proposte e limite", () => {
     const id = await creaUtente(emailUnica("nonvalida"));
     await expect(proponi(id, "", {})).rejects.toThrow(/non_valido/);
     await expect(proponi(id, "Anno strano", { anno: 1800 })).rejects.toThrow(/non_valido/);
-    await expect(proponi(id, "Trama lunga", { trama: "x".repeat(501) })).rejects.toThrow(/non_valido/);
+    await expect(proponi(id, "Trama lunga", { trama: parole(51) })).rejects.toThrow(/non_valido/);
+    await expect(proponi(id, "Trama al limite", { trama: parole(50) })).resolves.toBeTruthy();
   });
 
   test("senza accesso non si propone nulla", async () => {

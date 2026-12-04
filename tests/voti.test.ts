@@ -59,6 +59,19 @@ describe("voto sulle serate", () => {
     expect(await vota(u, "00000000-0000-0000-0000-000000000000", a, PRESTO)).toBe("serata_non_votabile");
   });
 
+  test("le ultime tre serate si votano, e i loro film di partenza non sono riservati", async () => {
+    const ultime = await admin<{ id: string }>(
+      "select id from public.serate where data in ('2027-05-26','2027-06-09','2027-06-23') and votabile",
+    );
+    expect(ultime).toHaveLength(3);
+    const [a] = await filmApprovati();
+    const [{ id: stranamore }] = await admin<{ id: string }>("select id from public.film where titolo = 'Il dottor Stranamore'");
+    const u = await creaUtente(emailUnica("ultime"));
+    for (const s of ultime) expect(await vota(u, s.id, a, PRESTO)).toBe("ok");
+    const [primo] = await serate();
+    expect(await vota(u, primo.id, stranamore, PRESTO)).toBe("ok");
+  });
+
   test("il film fisso di una serata (ospite o già deciso) non si vota nelle altre serate", async () => {
     const [s] = await serate();
     const u = await creaUtente(emailUnica("ospite"));

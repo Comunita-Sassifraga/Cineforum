@@ -137,12 +137,29 @@ describe("dettagli di un film su TMDB", () => {
     expect(new URL(chiamate[0]).searchParams.get("append_to_response")).toBe("credits");
   });
 
-  test("la trama si accorcia a 500 caratteri su una frase o una parola intera", async () => {
-    const lunga = "Una frase abbastanza lunga. ".repeat(40);
+  const contaParole = (s: string) => s.trim().split(/\s+/).length;
+
+  test("la trama si accorcia a 50 parole, su una frase se c'è", async () => {
+    const lunga = "Una frase abbastanza lunga e spezzata in molte parole. ".repeat(20);
     const { fetchFinto } = rispondi({ "/3/movie/5": { ...scheda, overview: lunga } });
     const d = await dettagliFilmTmdb({ id: 5, chiave: "k" }, fetchFinto);
-    expect(d!.trama!.length).toBeLessThanOrEqual(500);
-    expect(d!.trama!.endsWith(".") || d!.trama!.endsWith("…")).toBe(true);
+    expect(contaParole(d!.trama!)).toBeLessThanOrEqual(50);
+    expect(d!.trama!.endsWith(".")).toBe(true);
+  });
+
+  test("senza frasi a cui appoggiarsi la trama si taglia a 50 parole intere con i puntini", async () => {
+    const lunga = Array.from({ length: 120 }, (_, i) => `parola${i}`).join(" ");
+    const { fetchFinto } = rispondi({ "/3/movie/5": { ...scheda, overview: lunga } });
+    const d = await dettagliFilmTmdb({ id: 5, chiave: "k" }, fetchFinto);
+    expect(contaParole(d!.trama!)).toBe(50);
+    expect(d!.trama!.endsWith("parola49…")).toBe(true);
+  });
+
+  test("una trama già entro le 50 parole resta com'è", async () => {
+    const giusta = Array.from({ length: 50 }, (_, i) => `p${i}`).join(" ");
+    const { fetchFinto } = rispondi({ "/3/movie/5": { ...scheda, overview: giusta } });
+    const d = await dettagliFilmTmdb({ id: 5, chiave: "k" }, fetchFinto);
+    expect(d!.trama).toBe(giusta);
   });
 
   test("senza trama, paesi o data i campi restano vuoti; senza anno non c'è scheda", async () => {

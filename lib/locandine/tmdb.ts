@@ -6,7 +6,7 @@
  * anche senza TMDB (si scrive a mano e non ci sono locandine).
  */
 
-import { TRAMA_MAX } from "@/lib/film-validazione";
+import { contaParole, TRAMA_MAX_PAROLE } from "@/lib/film-validazione";
 
 export type FetchLike = (url: string | URL, init?: RequestInit) => Promise<Response>;
 export type Locandina = { tipo: string; dati: Uint8Array };
@@ -92,14 +92,15 @@ export async function cercaFilmTmdb(
     }));
 }
 
-/** Accorcia la trama a TRAMA_MAX caratteri, preferibilmente su una frase, altrimenti su una parola. */
+/** Accorcia la trama a TRAMA_MAX_PAROLE parole, preferibilmente su una frase, altrimenti su una parola. */
 function accorcia(testo: string): string {
-  if (testo.length <= TRAMA_MAX) return testo;
-  const taglio = testo.slice(0, TRAMA_MAX - 1);
+  if (contaParole(testo) <= TRAMA_MAX_PAROLE) return testo;
+  const parole = testo.trim().split(/\s+/).slice(0, TRAMA_MAX_PAROLE);
+  const taglio = parole.join(" ");
   const frase = Math.max(taglio.lastIndexOf(". "), taglio.lastIndexOf("! "), taglio.lastIndexOf("? "));
-  if (frase > TRAMA_MAX / 2) return taglio.slice(0, frase + 1);
-  const parola = taglio.lastIndexOf(" ");
-  return `${taglio.slice(0, parola > 0 ? parola : taglio.length).replace(/[\s.,;:]+$/, "")}…`;
+  const finale = /[.!?]$/.test(taglio) ? taglio.length - 1 : frase;
+  if (finale > taglio.length / 2) return taglio.slice(0, finale + 1);
+  return `${taglio.replace(/[\s.,;:]+$/, "")}…`;
 }
 
 function paesi(codici: Array<{ iso_3166_1?: string }> | undefined): string | undefined {
