@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { calcolaProgramma, vintoPrima, type FilmIn, type SerataIn, type VotoIn } from "@/lib/voto/programma";
 
-const serata = (id: string, data: string, filmAssegnatoId: string | null = null, votabile = true): SerataIn => ({
-  id, data, votabile, filmAssegnatoId,
+const serata = (id: string, data: string, filmAssegnatoId: string | null = null, votabile = true, ospite = false): SerataIn => ({
+  id, data, votabile, filmAssegnatoId, ospite,
 });
 const film = (id: string, ordineIniziale: number, stato: FilmIn["stato"] = "approvato"): FilmIn => ({
   id, ordineIniziale, stato,
@@ -88,5 +88,30 @@ describe("film già in programma", () => {
 
   test("una serata sconosciuta non dà nulla per vinto", () => {
     expect(vintoPrima(programma, "nessuna", "A")).toBe(false);
+  });
+});
+
+describe("serata ospite (a cura di un'altra associazione)", () => {
+  test("ha sempre il suo film, anche se non è votabile e altri film hanno voti", () => {
+    const p = calcolaProgramma([serata("s1", "2027-05-12", "C", false, true)], FILM, voti("s1", "A", "A"));
+    expect(p[0].filmId).toBe("C");
+    expect(p[0].conteggi).toEqual({});
+  });
+
+  test("il suo film è riservato: non vince nessun'altra serata, nemmeno con tutti i voti", () => {
+    const serate = [serata("s1", "2027-01-20", "A"), serata("s2", "2027-05-12", "C", false, true)];
+    const p = calcolaProgramma(serate, FILM, voti("s1", "C", "C", "C", "B"));
+    expect(p.map((v) => [v.serataId, v.filmId])).toEqual([["s1", "B"], ["s2", "C"]]);
+  });
+
+  test("senza voti una serata votabile non prende il film riservato", () => {
+    const serate = [serata("s1", "2027-01-20"), serata("s2", "2027-02-03"), serata("s3", "2027-05-12", "A", false, true)];
+    const p = calcolaProgramma(serate, FILM, []);
+    expect(p.map((v) => v.filmId)).toEqual(["B", "C", "A"]);
+  });
+
+  test("una serata ospite senza film assegnato resta vuota e non consuma nulla", () => {
+    const p = calcolaProgramma([serata("s1", "2027-05-12", null, false, true)], FILM, []);
+    expect(p[0].filmId).toBeNull();
   });
 });

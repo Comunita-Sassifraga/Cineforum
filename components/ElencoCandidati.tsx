@@ -1,6 +1,7 @@
 import { votaAction, togliVotoAction } from "@/app/serata/[id]/actions";
 import { bottonePrimario, bottoneSecondario } from "@/components/controlli";
 import type { FilmPubblico } from "@/lib/db/calendario";
+import { Locandina } from "@/components/Locandina";
 import { riempi, type Messaggi } from "@/lib/i18n";
 
 export type Candidato = {
@@ -26,7 +27,9 @@ export function ElencoCandidati({
   return (
     <ul className="flex flex-col">
       {candidati.map(({ film, voti, inTesta, giaInProgramma, votatoDaMe }) => (
-        <li key={film.id} className="flex flex-col gap-2 border-b border-linea py-4">
+        <li key={film.id} className="flex items-start gap-4 border-b border-linea py-4">
+          <Locandina film={film} t={t} />
+          <div className="flex flex-col gap-2">
           <h3 className="text-titolo-sezione font-grassetto">{film.titolo}</h3>
           <p className="text-nota text-testo-secondario">
             {riempi(t.serata.meta, { paese: film.paese, anno: film.anno })} · {t.categorie[film.categoria]}
@@ -61,6 +64,7 @@ export function ElencoCandidati({
               </form>
             )
           ) : null}
+          </div>
         </li>
       ))}
     </ul>

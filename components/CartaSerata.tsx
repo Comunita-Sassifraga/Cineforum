@@ -2,6 +2,7 @@ import Link from "next/link";
 import { statoVoto } from "@/lib/calendario";
 import type { FilmPubblico, SerataPubblica } from "@/lib/db/calendario";
 import { formattaData } from "@/lib/dates";
+import { Locandina } from "@/components/Locandina";
 import { riempi, type Lingua, type Messaggi } from "@/lib/i18n";
 
 /** Una riga del calendario: la data, il film in testa e a che punto è il voto. */
@@ -28,7 +29,9 @@ export function CartaSerata({
 
   return (
     <li className="border-b border-linea py-4">
-      <Link href={`/serata/${serata.id}`} className="flex flex-col gap-1 text-testo no-underline">
+      <Link href={`/serata/${serata.id}`} className="flex items-start gap-4 text-testo no-underline">
+        <Locandina film={film} t={t} />
+        <span className="flex flex-col gap-1">
         <span className="text-nota text-testo-secondario">
           {formattaData(serata.data, lingua)}
           {serata.oraInizio ? ` · ${riempi(t.calendario.alleOre, { ora: serata.oraInizio })}` : ""}
@@ -40,8 +43,12 @@ export function CartaSerata({
             {riempi(t.serata.meta, { paese: film.paese, anno: film.anno })} · {t.categorie[film.categoria]}
           </span>
         ) : null}
+        {serata.aCuraDi ? (
+          <span className="text-nota text-testo-secondario">{riempi(t.calendario.aCuraDi, { chi: serata.aCuraDi })}</span>
+        ) : null}
         {riga ? <span className="font-grassetto text-verde-testo">{riga}</span> : null}
         <span className="text-verde-testo underline">{t.calendario.apri}</span>
+        </span>
       </Link>
     </li>
   );

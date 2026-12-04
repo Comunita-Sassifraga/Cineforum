@@ -5,7 +5,8 @@
 
 export type StatoFilm = "in_attesa" | "approvato" | "rifiutato" | "ritirato";
 
-export type SerataIn = { id: string; data: string; votabile: boolean; filmAssegnatoId: string | null };
+/** `ospite`: serata a cura di un'altra associazione, con il film fisso e riservato. */
+export type SerataIn = { id: string; data: string; votabile: boolean; filmAssegnatoId: string | null; ospite?: boolean };
 export type FilmIn = { id: string; ordineIniziale: number; stato: StatoFilm };
 export type VotoIn = { serataId: string; filmId: string };
 export type VoceProgramma = { serataId: string; filmId: string | null; conteggi: Record<string, number> };
@@ -15,24 +16,27 @@ export type VoceProgramma = { serataId: string; filmId: string | null; conteggi:
  * approvati non ancora vinti, quello con più voti; a parità quello con
  * `ordineIniziale` più basso. Senza voti resta il film assegnato, se è ancora
  * disponibile, altrimenti passa il primo disponibile. Una serata non votabile
- * senza assegnazione resta vuota. I voti su una serata non votabile non contano.
+ * senza assegnazione resta vuota. Una serata ospite ha sempre il suo film fisso, riservato. I voti su una serata non votabile non contano.
  */
 export function calcolaProgramma(serate: SerataIn[], film: FilmIn[], voti: VotoIn[]): VoceProgramma[] {
   const perOrdine = film
     .filter((f) => f.stato === "approvato")
     .sort((a, b) => a.ordineIniziale - b.ordineIniziale);
   const vinti = new Set<string>();
+  // Il film di una serata ospite è riservato a quella serata: non concorre altrove.
+  const riservati = new Set(serate.filter((s) => s.ospite && s.filmAssegnatoId).map((s) => s.filmAssegnatoId as string));
 
   return [...serate]
     .sort((a, b) => a.data.localeCompare(b.data))
     .map((s): VoceProgramma => {
+      if (s.ospite) return { serataId: s.id, filmId: s.filmAssegnatoId, conteggi: {} };
       const conteggi: Record<string, number> = {};
       if (s.votabile) {
         for (const v of voti) {
           if (v.serataId === s.id) conteggi[v.filmId] = (conteggi[v.filmId] ?? 0) + 1;
         }
       }
-      const disponibili = perOrdine.filter((f) => !vinti.has(f.id));
+      const disponibili = perOrdine.filter((f) => !vinti.has(f.id) && !riservati.has(f.id));
 
       let vincitore: FilmIn | undefined;
       let massimo = 0;

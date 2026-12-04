@@ -28,7 +28,8 @@
   },
   "pieDiPagina": {
     "organizzatori": "A service of Comunità Sassifraga APS",
-    "privacy": "Privacy notice"
+    "privacy": "Privacy notice",
+    "tmdb": "Film posters and data: TMDB. This site uses the TMDB API but is not endorsed or certified by TMDB."
   },
   "categorie": {
     "montagna": "Mountains",
@@ -44,7 +45,8 @@
     "chiudeTra": "Voting is open for {giorni} more days",
     "nessunFilm": "No film",
     "alleOre": "at {ora}",
-    "apri": "See the films and vote"
+    "apri": "See the films and vote",
+    "aCuraDi": "hosted by {chi}"
   },
   "serata": {
     "titolo": "Evening of {data}",
@@ -64,7 +66,8 @@
     "meta": "{paese}, {anno}",
     "proposto": "Suggested by {nome}",
     "scheda": "Film page",
-    "nessunCandidato": "There are no films to choose from yet."
+    "nessunCandidato": "There are no films to choose from yet.",
+    "locandinaAlt": "Poster of {titolo}"
   },
   "esiti": {
     "votoOk": "Vote saved.",
@@ -160,7 +163,9 @@
     "personaSenzaNome": "Person {id}",
     "rimuovi": "Remove",
     "confermaRimozione": "I confirm: remove this person and their votes",
-    "nessunaPersona": "Nobody registered yet."
+    "nessunaPersona": "Nobody registered yet.",
+    "cercaLocandina": "Find poster",
+    "aggiornaLocandina": "Refresh poster"
   },
   "impostazioni": {
     "titolo": "Settings",

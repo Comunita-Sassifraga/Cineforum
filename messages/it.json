@@ -28,7 +28,8 @@
   },
   "pieDiPagina": {
     "organizzatori": "Un servizio di Comunità Sassifraga APS",
-    "privacy": "Informativa privacy"
+    "privacy": "Informativa privacy",
+    "tmdb": "Locandine e dati dei film: TMDB. Questo sito usa le API di TMDB ma non è approvato né certificato da TMDB."
   },
   "categorie": {
     "montagna": "Montagna",
@@ -44,7 +45,8 @@
     "chiudeTra": "Si vota ancora per {giorni} giorni",
     "nessunFilm": "Nessun film",
     "alleOre": "alle {ora}",
-    "apri": "Vedi i film e vota"
+    "apri": "Vedi i film e vota",
+    "aCuraDi": "a cura di {chi}"
   },
   "serata": {
     "titolo": "Serata di {data}",
@@ -64,7 +66,8 @@
     "meta": "{paese}, {anno}",
     "proposto": "Proposto da {nome}",
     "scheda": "Scheda del film",
-    "nessunCandidato": "Non ci sono ancora film tra cui scegliere."
+    "nessunCandidato": "Non ci sono ancora film tra cui scegliere.",
+    "locandinaAlt": "Locandina di {titolo}"
   },
   "esiti": {
     "votoOk": "Voto registrato.",
@@ -160,7 +163,9 @@
     "personaSenzaNome": "Persona {id}",
     "rimuovi": "Rimuovi",
     "confermaRimozione": "Confermo: tolgo questa persona e i suoi voti",
-    "nessunaPersona": "Nessuna persona iscritta."
+    "nessunaPersona": "Nessuna persona iscritta.",
+    "cercaLocandina": "Cerca locandina",
+    "aggiornaLocandina": "Aggiorna locandina"
   },
   "impostazioni": {
     "titolo": "Impostazioni",

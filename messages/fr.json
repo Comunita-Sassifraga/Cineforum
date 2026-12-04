@@ -28,7 +28,8 @@
   },
   "pieDiPagina": {
     "organizzatori": "Un service de Comunità Sassifraga APS",
-    "privacy": "Politique de confidentialité"
+    "privacy": "Politique de confidentialité",
+    "tmdb": "Affiches et données des films : TMDB. Ce site utilise les API de TMDB mais n'est ni approuvé ni certifié par TMDB."
   },
   "categorie": {
     "montagna": "Montagne",
@@ -44,7 +45,8 @@
     "chiudeTra": "On vote encore pendant {giorni} jours",
     "nessunFilm": "Aucun film",
     "alleOre": "à {ora}",
-    "apri": "Voir les films et voter"
+    "apri": "Voir les films et voter",
+    "aCuraDi": "organisée par {chi}"
   },
   "serata": {
     "titolo": "Soirée du {data}",
@@ -64,7 +66,8 @@
     "meta": "{paese}, {anno}",
     "proposto": "Proposé par {nome}",
     "scheda": "Fiche du film",
-    "nessunCandidato": "Il n'y a pas encore de film à choisir."
+    "nessunCandidato": "Il n'y a pas encore de film à choisir.",
+    "locandinaAlt": "Affiche de {titolo}"
   },
   "esiti": {
     "votoOk": "Vote enregistré.",
@@ -160,7 +163,9 @@
     "personaSenzaNome": "Personne {id}",
     "rimuovi": "Supprimer",
     "confermaRimozione": "Je confirme : je supprime cette personne et ses votes",
-    "nessunaPersona": "Aucune personne inscrite."
+    "nessunaPersona": "Aucune personne inscrite.",
+    "cercaLocandina": "Chercher l'affiche",
+    "aggiornaLocandina": "Mettre à jour l'affiche"
   },
   "impostazioni": {
     "titolo": "Paramètres",

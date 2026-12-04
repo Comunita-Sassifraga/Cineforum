@@ -9,6 +9,7 @@ const COLONNA_CHIAVE: Record<string, string> = {
   presenze: "utente_id",
   valutazioni: "utente_id",
   tentativi_codice: "utente_id",
+  locandine: "film_id",
 };
 const TABELLE = Object.keys(COLONNA_CHIAVE);
 
@@ -94,7 +95,42 @@ describe("viste pubbliche", () => {
     expect(visti.map((f) => f.titolo)).not.toContain("Film in attesa di prova");
     // I dieci film iniziali ci sono tutti; altri file di test possono averne aggiunti.
     expect(visti.length).toBeGreaterThanOrEqual(10);
-    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Le otto montagne"]));
+    expect(visti.map((f) => f.titolo)).toEqual(expect.arrayContaining(["Persepolis", "Timbuktu", "Siccità"]));
+  });
+
+  test("il 12 maggio è la serata di Le otto montagne, a cura di Altra quota APS; il 3 marzo c'è Siccità", async () => {
+    const serata = (data: string) =>
+      come("anon", null, (q) =>
+        q<{ a_cura_di: string | null; titolo: string | null }>(
+          `select s.a_cura_di, f.titolo from public.serate_pubbliche s
+           left join public.film_pubblici f on f.id = s.film_assegnato_id where s.data = $1`,
+          [data],
+        ),
+      );
+    expect(await serata("2027-05-12")).toEqual([{ a_cura_di: "Altra quota APS", titolo: "Le otto montagne" }]);
+    expect(await serata("2027-03-03")).toEqual([{ a_cura_di: null, titolo: "Siccità" }]);
+
+    const film = await admin<{ anno: number; paese: string; stato: string }>(
+      "select anno, paese, stato from public.film where titolo = 'Siccità'",
+    );
+    expect(film).toEqual([{ anno: 2022, paese: "Italia", stato: "approvato" }]);
+  });
+
+  test("la locandina sparisce col film e si salva una sola volta per film", async () => {
+    const [{ id }] = await admin<{ id: string }>(
+      `insert into public.film (titolo, anno, paese, motivazione, categoria, stato)
+       values ('Film con locandina', 2000, 'Italia', 'prova', 'mondo', 'approvato') returning id`,
+    );
+    await admin("insert into public.locandine (film_id, tipo, dati) values ($1, 'image/jpeg', 'AAEC')", [id]);
+    await expect(
+      admin("insert into public.locandine (film_id, tipo, dati) values ($1, 'image/jpeg', 'AAEC')", [id]),
+    ).rejects.toThrow();
+    await expect(
+      admin("insert into public.locandine (film_id, tipo, dati) values ($1, 'text/html', 'AAEC')", [id]),
+    ).rejects.toThrow();
+    await admin("delete from public.film where id = $1", [id]);
+    const rimaste = await admin("select 1 from public.locandine where film_id = $1", [id]);
+    expect(rimaste).toHaveLength(0);
   });
 
   test("il nome del proponente compare solo se ha scelto di mostrarlo", async () => {
