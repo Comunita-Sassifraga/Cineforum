@@ -7,15 +7,22 @@ const VALIDA: PropostaIn = {
   titolo: "Film di prova",
   anno: 2010,
   paese: "Italia",
-  motivazione: "Perché sì.",
-  categoria: "mondo",
+  trama: "Una trama in breve.",
+  tmdbId: 1234,
   mostraNome: false,
 };
 
 describe("validaProposta", () => {
   test("una proposta valida passa, con i testi ripuliti dagli spazi", () => {
-    const r = validaProposta({ ...VALIDA, titolo: "  Film  ", link: "https://esempio.org/film" });
-    expect(r).toEqual({ ok: true, valore: { ...VALIDA, titolo: "Film", link: "https://esempio.org/film" } });
+    const r = validaProposta({ ...VALIDA, titolo: "  Film  ", paese: " Italia ", trama: "  Trama  " });
+    expect(r).toEqual({ ok: true, valore: { ...VALIDA, titolo: "Film", paese: "Italia", trama: "Trama" } });
+  });
+
+  test("bastano titolo e anno: paese, trama e tmdbId sono facoltativi", () => {
+    const r = validaProposta({ titolo: "Solo titolo", anno: 2001, mostraNome: false });
+    expect(r).toEqual({ ok: true, valore: { titolo: "Solo titolo", anno: 2001, mostraNome: false } });
+    const vuoti = validaProposta({ titolo: "Vuoti", anno: 2001, paese: "  ", trama: "", mostraNome: true });
+    expect(vuoti).toEqual({ ok: true, valore: { titolo: "Vuoti", anno: 2001, mostraNome: true } });
   });
 
   test.each([
@@ -24,42 +31,41 @@ describe("validaProposta", () => {
     ["anno", { anno: 1894 }],
     ["anno", { anno: 2028 }],
     ["anno", { anno: 2010.5 }],
-    ["paese", { paese: "   " }],
-    ["motivazione", { motivazione: "" }],
-    ["motivazione", { motivazione: "x".repeat(501) }],
-    ["categoria", { categoria: "commedia" as never }],
-    ["link", { link: "javascript:alert(1)" }],
-    ["link", { link: "ftp://esempio.org" }],
+    ["paese", { paese: "x".repeat(81) }],
+    ["trama", { trama: "x".repeat(501) }],
+    ["tmdbId", { tmdbId: 0 }],
+    ["tmdbId", { tmdbId: 1.5 }],
   ])("campo non valido → errore con il suo nome (%s)", (campo, modifica) => {
     const r = validaProposta({ ...VALIDA, ...modifica });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(Object.keys(r.errori)).toEqual([campo]);
   });
 
-  test("i bordi validi passano: titolo 120, anno 1895 e 2027, motivazione 500, link http", () => {
+  test("i bordi validi passano: titolo 120, anno 1895 e 2027, paese 80, trama 500", () => {
     for (const modifica of [
       { titolo: "x".repeat(120) },
       { anno: 1895 },
       { anno: 2027 },
-      { motivazione: "x".repeat(500) },
-      { link: "http://esempio.org" },
+      { paese: "x".repeat(80) },
+      { trama: "x".repeat(500) },
     ]) {
       expect(validaProposta({ ...VALIDA, ...modifica }).ok).toBe(true);
     }
   });
 
   test("più campi sbagliati producono più errori", () => {
-    const r = validaProposta({ ...VALIDA, titolo: "", paese: "" });
+    const r = validaProposta({ ...VALIDA, titolo: "", anno: 1 });
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(Object.keys(r.errori).sort()).toEqual(["paese", "titolo"]);
+    if (!r.ok) expect(Object.keys(r.errori).sort()).toEqual(["anno", "titolo"]);
   });
 });
 
+let prossimoTmdb = 900_000;
 async function proponi(utente: string, titolo: string, extra: Partial<PropostaIn> = {}) {
-  const p = { ...VALIDA, titolo, ...extra };
+  const p = { ...VALIDA, tmdbId: ++prossimoTmdb, titolo, ...extra };
   return come("authenticated", utente, (q) =>
-    q<{ id: string }>("select public.proponi_film($1,$2,$3,$4,$5,$6,$7) as id", [
-      p.titolo, p.anno, p.paese, p.motivazione, p.categoria, p.link ?? null, p.mostraNome,
+    q<{ id: string }>("select public.proponi_film($1,$2,$3,$4,$5,$6) as id", [
+      p.titolo, p.anno, p.paese ?? null, p.trama ?? null, p.tmdbId ?? null, p.mostraNome,
     ]),
   );
 }
@@ -95,12 +101,12 @@ describe("proposte e limite", () => {
     const id = await creaUtente(emailUnica("nonvalida"));
     await expect(proponi(id, "", {})).rejects.toThrow(/non_valido/);
     await expect(proponi(id, "Anno strano", { anno: 1800 })).rejects.toThrow(/non_valido/);
-    await expect(proponi(id, "Link strano", { link: "javascript:alert(1)" })).rejects.toThrow(/non_valido/);
+    await expect(proponi(id, "Trama lunga", { trama: "x".repeat(501) })).rejects.toThrow(/non_valido/);
   });
 
   test("senza accesso non si propone nulla", async () => {
     await expect(
-      come("anon", null, (q) => q("select public.proponi_film('x',2000,'x','x','mondo',null,false)")),
+      come("anon", null, (q) => q("select public.proponi_film('x',2000,null,null,null,false)")),
     ).rejects.toThrow(/permission denied/);
   });
 
@@ -115,6 +121,45 @@ describe("proposte e limite", () => {
     expect(r.proposto_da).toBe(id);
     expect(r.ordine_iniziale).toBe(max + 1);
     expect(await inPubblici(titolo)).toBe(false);
+  });
+});
+
+describe("proposte da TMDB", () => {
+  test("bastano titolo e anno: nascono senza paese, trama e categoria, con l'id di TMDB", async () => {
+    const id = await creaUtente(emailUnica("minima"));
+    const titolo = `Minima ${id}`;
+    await come("authenticated", id, (q) => q("select public.proponi_film($1, 2001, null, null, 777001, false)", [titolo]));
+    const [r] = await admin<{ paese: string | null; motivazione: string | null; categoria: string | null; tmdb_id: number }>(
+      "select paese, motivazione, categoria, tmdb_id from public.film where titolo = $1", [titolo]);
+    expect(r).toEqual({ paese: null, motivazione: null, categoria: null, tmdb_id: 777001 });
+  });
+
+  test("lo stesso film di TMDB non si propone due volte finché è in attesa o approvato", async () => {
+    const a = await creaUtente(emailUnica("doppio-a"));
+    const b = await creaUtente(emailUnica("doppio-b"));
+    await proponi(a, `Doppio ${a}`, { tmdbId: 777002 });
+    await expect(proponi(b, `Doppio altro titolo ${b}`, { tmdbId: 777002 })).rejects.toThrow(/gia_proposto/);
+  });
+
+  test("senza id di TMDB lo stesso titolo e anno è un doppione, ignorando maiuscole e spazi", async () => {
+    const a = await creaUtente(emailUnica("tit-a"));
+    const b = await creaUtente(emailUnica("tit-b"));
+    await proponi(a, `Titolo Uguale ${a}`, { tmdbId: undefined, anno: 1999 });
+    await expect(
+      proponi(b, `  titolo uguale ${a} `, { tmdbId: undefined, anno: 1999 }),
+    ).rejects.toThrow(/gia_proposto/);
+  });
+
+  test("un film rifiutato si può riproporre", async () => {
+    const a = await creaUtente(emailUnica("rif-a"));
+    const b = await creaUtente(emailUnica("rif-b"));
+    const amm = await creaUtente(emailUnica("amm"));
+    await admin("insert into public.amministratori (utente_id) values ($1)", [amm]);
+    const titolo = `Rifiutabile ${a}`;
+    await proponi(a, titolo, { tmdbId: 777003 });
+    const { id: filmId } = await conStato(titolo);
+    await come("authenticated", amm, (q) => q("select public.decidi_film($1, 'rifiuta')", [filmId]));
+    await expect(proponi(b, titolo, { tmdbId: 777003 })).resolves.toBeDefined();
   });
 });
 

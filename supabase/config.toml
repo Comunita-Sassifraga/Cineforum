@@ -242,11 +242,11 @@ otp_expiry = 900
 # first-time address, `magic_link` to a known one; same wording, different
 # link type. `supabase config push` sends these to the linked project.
 [auth.email.template.confirmation]
-subject = "Cineforum Ronco Canavese: accesso · connexion · sign in · acceso"
+subject = "Sassifraga Film Club: accesso · connexion · sign in · acceso"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.magic_link]
-subject = "Cineforum Ronco Canavese: accesso · connexion · sign in · acceso"
+subject = "Sassifraga Film Club: accesso · connexion · sign in · acceso"
 content_path = "./supabase/templates/magic_link.html"
 
 # Use a production-ready SMTP server
@@ -469,4 +469,4 @@ port = 465
 user = "resend"
 pass = "env(RESEND_API_KEY)"
 admin_email = "noreply@cineforum.sassifraga.org"
-sender_name = "Cineforum Ronco Canavese"
+sender_name = "Sassifraga Film Club"

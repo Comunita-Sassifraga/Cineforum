@@ -36,7 +36,7 @@ export async function rimuoviUtente(amministratoreId: string, utenteId: string):
 }
 
 export type PropostaInAttesa = {
-  id: string; titolo: string; anno: number; paese: string; motivazione: string; categoria: string; link: string | null;
+  id: string; titolo: string; anno: number; paese: string | null; motivazione: string | null; categoria: string | null; link: string | null;
 };
 
 export async function proposteInAttesa(amministratoreId: string): Promise<PropostaInAttesa[]> {

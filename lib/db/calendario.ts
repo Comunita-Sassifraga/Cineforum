@@ -16,9 +16,9 @@ export type FilmPubblico = {
   id: string;
   titolo: string;
   anno: number;
-  paese: string;
-  motivazione: string;
-  categoria: Categoria;
+  paese: string | null;
+  motivazione: string | null;
+  categoria: Categoria | null;
   link: string | null;
   nomeProponente: string | null;
   /** C'è una locandina conservata: sta su /locandina/<id>. */
@@ -68,8 +68,8 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
       aCuraDi: s.a_cura_di,
     })),
     film: (film.data as Array<{
-      id: string; titolo: string; anno: number; paese: string; motivazione: string;
-      categoria: Categoria; link: string | null; nome_proponente: string | null;
+      id: string; titolo: string; anno: number; paese: string | null; motivazione: string | null;
+      categoria: Categoria | null; link: string | null; nome_proponente: string | null;
     }>).map((f) => ({
       id: f.id,
       titolo: f.titolo,

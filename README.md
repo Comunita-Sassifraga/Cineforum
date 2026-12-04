@@ -1,6 +1,6 @@
-# Cineforum Ronco Canavese
+# Sassifraga Film Club
 
-Piattaforma web del cineforum di Ronco Canavese, di Comunità Sassifraga APS: la
+Piattaforma web del Sassifraga Film Club (Ronco Canavese), di Comunità Sassifraga APS: la
 comunità propone e vota i film delle serate (ogni 2 mercoledì dal 20 gennaio al
 23 giugno 2027) e, dopo ogni proiezione, chi era in sala dà un voto da 1 a 10.
 

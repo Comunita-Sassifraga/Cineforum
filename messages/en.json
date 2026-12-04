@@ -1,6 +1,6 @@
 {
   "app": {
-    "nome": "Ronco Canavese Film Club",
+    "nome": "Sassifraga Film Club",
     "nomeBreve": "Film Club",
     "descrizione": "The community film club of Ronco Canavese: choose the films, vote and rate after the screening."
   },
@@ -13,7 +13,7 @@
     "impostazioni": "Settings"
   },
   "accesso": {
-    "titolo": "Join the Film Club",
+    "titolo": "Join the Sassifraga Film Club",
     "spiegazione": "Enter your email address: we send you a link to sign in, no password needed.",
     "etichettaEmail": "Your email address",
     "pulsante": "Send me the link",
@@ -37,7 +37,7 @@
     "bambini": "For children"
   },
   "calendario": {
-    "titolo": "Film club calendar",
+    "titolo": "Sassifraga Film Club calendar",
     "introduzione": "Every other Wednesday evening, from January to June. You can change the film of an evening by voting up to 7 days before.",
     "daDecidere": "To be decided: we'll see",
     "votoChiuso": "Voting closed",
@@ -90,7 +90,8 @@
     "non_autorizzato": "To do this, sign in first.",
     "errore": "Something went wrong. Please try again shortly.",
     "fatto": "Done.",
-    "nome_non_valido": "The name cannot contain addresses, links or more than 40 characters."
+    "nome_non_valido": "The name cannot contain addresses, links or more than 40 characters.",
+    "gia_proposto": "This film has already been suggested."
   },
   "presenza": {
     "titolo": "Were you in the room?",
@@ -106,16 +107,12 @@
   },
   "proponi": {
     "titolo": "Suggest a film",
-    "spiegazione": "Write the film you would like to see. Comunità Sassifraga reviews it before it appears.",
+    "spiegazione": "Type the title of the film you would like to see: we take care of the rest. Comunità Sassifraga reviews it before it appears.",
     "rimaste": "You can still make {n} suggestions.",
     "finite": "You have used all your suggestions.",
     "accediPrima": "To suggest a film, sign in first.",
     "campoTitolo": "Title",
     "campoAnno": "Year",
-    "campoPaese": "Country",
-    "campoMotivazione": "Why do you suggest it?",
-    "campoCategoria": "Theme",
-    "campoLink": "Link to the film page (optional)",
     "campoMostraNome": "Show my public name next to the suggestion",
     "invia": "Send the suggestion",
     "mieProposte": "Your suggestions",
@@ -127,12 +124,13 @@
     },
     "errori": {
       "titolo": "The title must be 1 to 120 characters.",
-      "anno": "The year must be a number between {min} and {max}.",
-      "paese": "Write the country (80 characters at most).",
-      "motivazione": "Say in a few words why (500 characters at most).",
-      "categoria": "Choose a theme.",
-      "link": "The link must start with http:// or https://."
-    }
+      "anno": "The year must be a number between {min} and {max}."
+    },
+    "cerca": "Find the film",
+    "campoAnnoFacoltativo": "Year (optional, helps find it)",
+    "qualeFilm": "Which film do you mean?",
+    "nessunoDiQuesti": "None of these",
+    "nonTrovato": "Not found: write the title and year and Comunità Sassifraga will review it."
   },
   "classifica": {
     "titolo": "Film ranking",

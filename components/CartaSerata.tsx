@@ -3,6 +3,7 @@ import { statoVoto } from "@/lib/calendario";
 import type { FilmPubblico, SerataPubblica } from "@/lib/db/calendario";
 import { formattaData } from "@/lib/dates";
 import { Locandina } from "@/components/Locandina";
+import { metaFilm } from "@/lib/film-meta";
 import { riempi, type Lingua, type Messaggi } from "@/lib/i18n";
 
 /** Una riga del calendario: la data, il film in testa e a che punto è il voto. */
@@ -40,7 +41,7 @@ export function CartaSerata({
         <span className="text-titolo-sezione font-grassetto">{film ? film.titolo : t.calendario.nessunFilm}</span>
         {film ? (
           <span className="text-nota text-testo-secondario">
-            {riempi(t.serata.meta, { paese: film.paese, anno: film.anno })} · {t.categorie[film.categoria]}
+            {metaFilm(t, film)}
           </span>
         ) : null}
         {serata.aCuraDi ? (

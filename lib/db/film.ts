@@ -10,7 +10,7 @@ import { validaProposta, type PropostaIn } from "@/lib/film-validazione";
 
 export type EsitoProposta =
   | { ok: true; filmId: string }
-  | { ok: false; motivo: "limite" | "non_valido" | "non_autorizzato" };
+  | { ok: false; motivo: "limite" | "non_valido" | "non_autorizzato" | "gia_proposto" };
 
 export async function proponiFilm(client: Client, input: PropostaIn): Promise<EsitoProposta> {
   const verifica = validaProposta(input);
@@ -19,15 +19,15 @@ export async function proponiFilm(client: Client, input: PropostaIn): Promise<Es
   const { data, error } = await client.rpc("proponi_film", {
     p_titolo: v.titolo,
     p_anno: v.anno,
-    p_paese: v.paese,
-    p_motivazione: v.motivazione,
-    p_categoria: v.categoria,
-    p_link: v.link ?? null,
+    p_paese: v.paese ?? null,
+    p_trama: v.trama ?? null,
+    p_tmdb_id: v.tmdbId ?? null,
     p_mostra_nome: v.mostraNome,
   });
   if (error) {
     if (/limite/.test(error.message)) return { ok: false, motivo: "limite" };
     if (/non_autorizzato/.test(error.message)) return { ok: false, motivo: "non_autorizzato" };
+    if (/gia_proposto/.test(error.message)) return { ok: false, motivo: "gia_proposto" };
     return { ok: false, motivo: "non_valido" };
   }
   return { ok: true, filmId: data as string };

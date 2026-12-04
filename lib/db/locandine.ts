@@ -7,7 +7,7 @@
 import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { daBase64, inBase64 } from "@/lib/locandine/base64";
-import { scaricaLocandinaDaTmdb, type Locandina } from "@/lib/locandine/tmdb";
+import { scaricaLocandinaDaTmdb, scaricaLocandinaPerId, type Locandina } from "@/lib/locandine/tmdb";
 
 /** Id dei film che hanno già una locandina. */
 export async function filmConLocandina(): Promise<Set<string>> {
@@ -37,10 +37,14 @@ export async function leggiLocandina(filmId: string): Promise<Locandina | null> 
 export async function scaricaLocandinaFilm(filmId: string): Promise<boolean> {
   try {
     const db = clientDiServizio();
-    const film = await db.from("film").select("titolo, anno").eq("id", filmId).maybeSingle();
+    const film = await db.from("film").select("titolo, anno, tmdb_id").eq("id", filmId).maybeSingle();
     if (film.error || !film.data) return false;
-    const { titolo, anno } = film.data as { titolo: string; anno: number };
-    const locandina = await scaricaLocandinaDaTmdb({ titolo, anno, chiave: process.env.TMDB_API_KEY });
+    const { titolo, anno, tmdb_id: tmdbId } = film.data as { titolo: string; anno: number; tmdb_id: number | null };
+    const chiave = process.env.TMDB_API_KEY;
+    // Con l'id di TMDB si va dritti al film giusto; senza (i film iniziali) si cerca per titolo e anno.
+    const locandina = tmdbId
+      ? await scaricaLocandinaPerId({ id: tmdbId, chiave })
+      : await scaricaLocandinaDaTmdb({ titolo, anno, chiave });
     if (!locandina) return false;
     const { error } = await db
       .from("locandine")

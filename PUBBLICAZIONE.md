@@ -1,4 +1,4 @@
-# Pubblicazione del Cineforum
+# Pubblicazione del Sassifraga Film Club
 
 Guida per mettere online `cineforum.sassifraga.org`. Niente di quanto segue è
 stato fatto: l'app è completa e provata in locale, ma nessun servizio esterno è
@@ -47,7 +47,7 @@ GitHub Actions (pulizia notturna).
 - Aggiungi il dominio `cineforum.sassifraga.org` a Resend e
   inserisci nel DNS i record SPF, DKIM e (consigliato) DMARC che Resend elenca.
 - Crea una chiave API e usala come password SMTP in Supabase.
-- Mittente: `Cineforum Ronco Canavese <noreply@cineforum.sassifraga.org>`.
+- Mittente: `Sassifraga Film Club <noreply@cineforum.sassifraga.org>`.
 
 ## 4. Segreti sul sito (Cloudflare)
 
@@ -100,7 +100,7 @@ Dopo il prossimo accesso vedrai «Amministrazione». Per togliere il ruolo:
 
 ## 7. Da decidere prima di aprire
 
-- **Informativa privacy**: va estesa al Cineforum (email, nome pubblico scelto,
+- **Informativa privacy**: va estesa al Sassifraga Film Club (email, nome pubblico scelto,
   proposte, voti, valutazioni, presenze). Poi aggiorna `URL_INFORMATIVA_PRIVACY`
   in `config/limits.ts` se l'indirizzo cambia.
 - **Orario e luogo** delle serate: si inseriscono dal pannello di amministrazione
@@ -150,3 +150,7 @@ Le locandine vengono da [TMDB](https://www.themoviedb.org), si scaricano **una v
 4. In **Amministrazione → Film approvati** c'è il pulsante «Cerca locandina» (o «Aggiorna locandina»). Quando approvi una proposta nuova, la locandina si cerca da sola.
 
 Senza chiave, o se TMDB non trova il film, il sito funziona lo stesso senza locandina. La citazione di TMDB sta nel piè di pagina: va tenuta (è la condizione d'uso di TMDB).
+
+### Proporre un film con il solo titolo
+
+Chi propone scrive il titolo, sceglie il film giusto tra i risultati di TMDB e **anno, paese, trama e locandina arrivano da soli** (la trama in italiano, al massimo 500 caratteri). Senza `TMDB_API_KEY`, o se TMDB non trova il film, si scrivono titolo e anno a mano. Lo stesso film non si può proporre due volte finché è in attesa o approvato.
