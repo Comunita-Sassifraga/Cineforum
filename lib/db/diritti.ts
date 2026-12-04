@@ -1,6 +1,6 @@
 /**
- * Diritti della persona sui propri dati: cancellare l'account e scegliere il
- * nome pubblico. Chi chiama (azione di /impostazioni) ha già verificato la
+ * Diritti della persona sui propri dati: cancellare l'account, scegliere il
+ * nome pubblico e scaricarne una copia. Chi chiama (azione di /impostazioni) ha già verificato la
  * sessione e passa l'id di quella persona.
  */
 
@@ -38,4 +38,15 @@ export async function nomePubblicoAttuale(client: Client, utenteId: string): Pro
   const { data, error } = await client.from("utenti").select("nome_pubblico").eq("id", utenteId).maybeSingle();
   if (error) throw erroreDb(error);
   return (data as { nome_pubblico: string | null } | null)?.nome_pubblico ?? null;
+}
+
+/**
+ * Tutto ciò che il sito conserva sulla persona (profilo, voti, presenze,
+ * valutazioni, proposte), in un solo documento. Col client della persona: la
+ * funzione del database legge solo i dati di chi la chiama.
+ */
+export async function mieiDati(client: Client): Promise<unknown> {
+  const { data, error } = await client.rpc("miei_dati");
+  if (error) throw erroreDb(error);
+  return data;
 }

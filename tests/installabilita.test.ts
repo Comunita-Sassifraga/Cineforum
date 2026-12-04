@@ -179,6 +179,7 @@ describe("la copia locale conserva il solo calendario", () => {
     "/classifica",
     "/proponi",
     "/impostazioni",
+    "/impostazioni/dati",
     "/amministrazione",
     "/accedi",
     "/esci",

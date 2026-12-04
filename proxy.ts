@@ -11,7 +11,18 @@ import { clientDaRichiesta } from "@/lib/db/proxy";
 export async function proxy(request: NextRequest) {
   const { client, risposta } = clientDaRichiesta(request);
   // getUser() validates the token with Supabase and triggers the refresh.
-  await client.auth.getUser();
+  const { data } = await client.auth.getUser();
+  // Chi è collegato tiene vivo il proprio account: l'ultimo accesso si aggiorna
+  // al più una volta al giorno (segna_attivita), così la cancellazione degli
+  // account inattivi non tocca chi usa il sito senza rifare l'accesso. Un
+  // errore qui non deve mai impedire di aprire la pagina.
+  if (data.user) {
+    try {
+      await client.rpc("segna_attivita");
+    } catch {
+      // niente: la prossima visita riprova
+    }
+  }
   return risposta();
 }
 

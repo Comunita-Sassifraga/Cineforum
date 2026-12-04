@@ -39,6 +39,14 @@ export default async function Impostazioni({ searchParams }: { searchParams: Par
         <SelettoreLingua lingua={lingua} />
       </section>
 
+      <section className="flex flex-col gap-2">
+        <h2 className="text-titolo-sezione font-grassetto">{i.datiTitolo}</h2>
+        <p className="text-nota text-testo-secondario">{i.datiSpiegazione}</p>
+        <p>
+          <a href="/impostazioni/dati" download className={bottoneSecondario}>{i.datiPulsante}</a>
+        </p>
+      </section>
+
       {amministratore ? (
         <p><Link href="/amministrazione">{i.amministrazione}</Link></p>
       ) : null}

@@ -32,3 +32,57 @@ describe("porta dei mestieri automatici", () => {
     expect(() => rifiutaSenzaSegreto(richiesta("Bearer qualcosa"))).toThrow(/CRON_SECRET/);
   });
 });
+
+describe("pulizia notturna", () => {
+  const chiamate: { nome: string; argomenti: unknown }[] = [];
+  let rispostaDi: (nome: string) => { data: unknown; error: unknown };
+
+  beforeEach(async () => {
+    chiamate.length = 0;
+    rispostaDi = (nome) => ({ data: nome === "pulisci_accessi_incompleti" ? 3 : 2, error: null });
+    vi.stubEnv("CRON_SECRET", "segreto-di-prova");
+    vi.resetModules();
+    vi.doMock("@/lib/db/servizio", () => ({
+      clientDiServizio: () => ({
+        rpc: async (nome: string, argomenti: unknown) => {
+          chiamate.push({ nome, argomenti });
+          return rispostaDi(nome);
+        },
+      }),
+    }));
+  });
+  afterEach(() => {
+    vi.doUnmock("@/lib/db/servizio");
+    vi.unstubAllEnvs();
+  });
+
+  const lancia = async () => {
+    const { GET } = await import("@/app/api/mestieri/pulizie/route");
+    return GET(richiesta("Bearer segreto-di-prova"));
+  };
+
+  test("toglie gli accessi mai completati e gli account inattivi da 24 mesi, e risponde solo con i conteggi", async () => {
+    const risposta = await lancia();
+    expect(risposta.status).toBe(200);
+    expect(await risposta.json()).toEqual({ ok: true, rimossi: 3, inattivi: 2 });
+    expect(chiamate).toEqual([
+      { nome: "pulisci_accessi_incompleti", argomenti: { p_ore: 24 } },
+      { nome: "pulisci_account_inattivi", argomenti: { p_mesi: 24 } },
+    ]);
+  });
+
+  test("se la pulizia degli account inattivi fallisce risponde 500, senza dettagli", async () => {
+    rispostaDi = (nome) =>
+      nome === "pulisci_account_inattivi" ? { data: null, error: { message: "dettaglio interno" } } : { data: 1, error: null };
+    const risposta = await lancia();
+    expect(risposta.status).toBe(500);
+    expect(JSON.stringify(await risposta.json())).not.toContain("dettaglio");
+  });
+
+  test("se fallisce la prima pulizia, non lancia la seconda", async () => {
+    rispostaDi = () => ({ data: null, error: { message: "x" } });
+    const risposta = await lancia();
+    expect(risposta.status).toBe(500);
+    expect(chiamate.map((c) => c.nome)).toEqual(["pulisci_accessi_incompleti"]);
+  });
+});
