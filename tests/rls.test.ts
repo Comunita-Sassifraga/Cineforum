@@ -293,14 +293,14 @@ describe("vincoli", () => {
     expect(inProgramma.filter((f) => parole(f.motivazione) < 35 || parole(f.motivazione) > 50).map((f) => f.titolo)).toEqual([]);
   });
 
-  test("dati iniziali: 12 serate di mercoledì (10 votabili: il 3 marzo è la serata ospite, il 12 maggio è già deciso) e 10 film in gara", async () => {
+  test("dati iniziali: 24 serate di mercoledì (22 votabili: il 3 marzo è la serata ospite, il 12 maggio è già deciso) e 10 film in gara", async () => {
     const serate = await admin<{ data: string; votabile: boolean }>(
       "select to_char(data,'YYYY-MM-DD') as data, votabile from public.serate where data < '2028-01-01' order by data",
     );
-    expect(serate).toHaveLength(12);
-    expect(serate.filter((s) => s.votabile)).toHaveLength(10);
+    expect(serate).toHaveLength(24);
+    expect(serate.filter((s) => s.votabile)).toHaveLength(22);
     expect(serate[0].data).toBe("2027-01-20");
-    expect(serate[11].data).toBe("2027-06-23");
+    expect(serate[23].data).toBe("2027-06-30");
     const film = await admin<{ categoria: string }>("select categoria from public.film where ordine_iniziale between 1 and 10");
     expect(film).toHaveLength(10);
     expect(film.filter((f) => f.categoria === "bambini").length).toBeGreaterThanOrEqual(2);
