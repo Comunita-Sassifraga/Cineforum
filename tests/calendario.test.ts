@@ -10,22 +10,24 @@ import {
 } from "@/lib/calendario";
 import { formattaData, giornoSettimana, giorniTra } from "@/lib/dates";
 
-const DODICI_SERATE = [
-  "2027-01-20", "2027-02-03", "2027-02-17", "2027-03-03", "2027-03-17", "2027-03-31",
-  "2027-04-14", "2027-04-28", "2027-05-12", "2027-05-26", "2027-06-09", "2027-06-23",
+const VENTIQUATTRO_SERATE = [
+  "2027-01-20", "2027-01-27", "2027-02-03", "2027-02-10", "2027-02-17", "2027-02-24",
+  "2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-31", "2027-04-07",
+  "2027-04-14", "2027-04-21", "2027-04-28", "2027-05-05", "2027-05-12", "2027-05-19",
+  "2027-05-26", "2027-06-02", "2027-06-09", "2027-06-16", "2027-06-23", "2027-06-30",
 ];
 
 describe("date delle serate", () => {
-  test("ogni 2 mercoledì dal 20 gennaio al 30 giugno 2027 sono esattamente 12", () => {
-    expect(generaDateSerate("2027-01-20", 14, "2027-06-30")).toEqual(DODICI_SERATE);
+  test("ogni mercoledì dal 20 gennaio al 30 giugno 2027 sono esattamente 24", () => {
+    expect(generaDateSerate("2027-01-20", 7, "2027-06-30")).toEqual(VENTIQUATTRO_SERATE);
   });
 
-  test("con i valori di configurazione dà le stesse 12 date", () => {
-    expect(generaDateSerate(PRIMA_SERATA, PASSO_GIORNI, ULTIMA_DATA)).toEqual(DODICI_SERATE);
+  test("con i valori di configurazione dà le stesse 24 date", () => {
+    expect(generaDateSerate(PRIMA_SERATA, PASSO_GIORNI, ULTIMA_DATA)).toEqual(VENTIQUATTRO_SERATE);
   });
 
   test("ogni serata cade di mercoledì (3 = ISO mercoledì)", () => {
-    for (const data of DODICI_SERATE) expect(giornoSettimana(data), data).toBe(3);
+    for (const data of VENTIQUATTRO_SERATE) expect(giornoSettimana(data), data).toBe(3);
   });
 
   test("l'ultima data è inclusa se coincide con la fine, esclusa se la supera", () => {

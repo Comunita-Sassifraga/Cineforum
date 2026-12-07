@@ -1,8 +1,8 @@
 # Sassifraga Film Club
 
 Piattaforma web del Sassifraga Film Club (Ronco Canavese), di Comunità Sassifraga APS: la
-comunità propone e vota i film delle serate (ogni 2 mercoledì dal 20 gennaio al
-23 giugno 2027) e, dopo ogni proiezione, chi era in sala dà un voto da 1 a 10.
+comunità propone e vota i film delle serate (ogni mercoledì dal 20 gennaio al
+30 giugno 2027) e, dopo ogni proiezione, chi era in sala dà un voto da 1 a 10.
 
 Progetto: `docs/superpowers/specs/2026-12-03-cineforum-design.md`.
 Piano: `docs/superpowers/plans/2026-12-03-cineforum.md`.

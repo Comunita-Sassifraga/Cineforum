@@ -24,8 +24,8 @@ export const COOKIE_LINGUA = "lingua";
 
 /** Prima serata: un mercoledì. */
 export const PRIMA_SERATA = "2027-01-20";
-/** Distanza tra due serate: ogni 2 mercoledì. */
-export const PASSO_GIORNI = 14;
+/** Distanza tra due serate: ogni mercoledì. */
+export const PASSO_GIORNI = 7;
 /** Ultimo giorno in cui può cadere una serata (incluso). */
 export const ULTIMA_DATA = "2027-06-30";
 /** Quante serate sono decise dal voto; le altre restano "poi vediamo". */

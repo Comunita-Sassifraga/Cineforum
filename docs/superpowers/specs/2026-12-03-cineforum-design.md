@@ -37,8 +37,8 @@ Dopo ogni proiezione, chi era in sala dà un voto da 1 a 10 e si costruisce una 
 
 ## Vincoli
 
-- Date: ogni 2 mercoledì dal 20 gennaio 2027, 12 serate: 20 gen, 3 feb, 17 feb, 3 mar, 17 mar, 31 mar, 14 apr,
-  28 apr, 12 mag, 26 mag, 9 giu, 23 giu. Fuso Europe/Rome.
+- Date: ogni mercoledì dal 20 gennaio al 30 giugno 2027, 24 serate (decisione del 7 dicembre 2026: prima erano ogni
+  2 mercoledì, 12 serate). Fuso Europe/Rome.
 - La prima serata chiude il voto il 13 gennaio: il sito con le proposte deve essere pubblicato con anticipo.
 - Base tecnica come Wild-Working: Next.js, React, Supabase (database, accesso con link email, regole di accesso ai dati),
   Tailwind, pubblicazione su Cloudflare, installabile su telefono, testi in file separato.
@@ -60,7 +60,7 @@ Decise dall'utente:
 - Il voto sceglie 8 serate. Il resto del calendario: si vedrà.
 - Dopo la proiezione, voto da 1 a 10 al film, poi classifica generale.
 - Il codice mostrato in sala conferma la presenza.
-- Date: ogni 2 mercoledì dal 20 gennaio.
+- Date: ogni mercoledì dal 20 gennaio.
 
 Scelte mie, da controllare:
 - Le 8 serate votate sono le prime 8 (20 gen - 28 apr). Le altre 4 compaiono come "da decidere"; l'amministratore le apre al voto.
