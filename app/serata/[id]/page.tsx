@@ -17,6 +17,7 @@ import { LuogoConMappa } from "@/components/LuogoConMappa";
 import { SEDE_NOME } from "@/config/cineforum";
 import { metaFilm } from "@/lib/film-meta";
 import { Locandina } from "@/components/Locandina";
+import { ordinaCandidati } from "@/lib/voto/ordine-candidati";
 import { filmDellaSerata, vintoPrima } from "@/lib/voto/programma";
 import { descrizioneSerata, metadatiCondivisione } from "@/lib/anteprima";
 import { linguaCorrente } from "@/lib/lingua-corrente";
@@ -75,7 +76,7 @@ export default async function PaginaSerata({
   const serateFisse = new Set(vista.serate.filter((s) => s.aCuraDi || !s.votabile).map((s) => s.id));
   const riservati = new Set(vista.programma.filter((v) => serateFisse.has(v.serataId) && v.filmId).map((v) => v.filmId));
   const candidati: Candidato[] = serata.votabile
-    ? vista.film
+    ? ordinaCandidati(vista.film
         .filter((film) => !riservati.has(film.id))
         .map((film) => ({
           film,
@@ -83,8 +84,7 @@ export default async function PaginaSerata({
           inTesta: voce?.filmId === film.id,
           giaInProgramma: vintoPrima(vista.programma, id, film.id),
           votatoDaMe: mioFilmVotato === film.id,
-        }))
-        .sort((a, b) => b.voti - a.voti || a.film.titolo.localeCompare(b.film.titolo, lingua))
+        })))
     : [];
 
   const filmDellaSerata = vista.film.find((f) => f.id === voce?.filmId) ?? null;
