@@ -59,3 +59,6 @@ export const ORA_INVIO_AVVISO = 9;
 
 /** Pausa tra un'email e l'altra: Resend accetta 2 richieste al secondo. */
 export const PAUSA_TRA_EMAIL_MS = 600;
+
+/** Film a cui la pulizia notturna cerca, al più, l'id di TMDB mancante (per la scheda). */
+export const MAX_ID_TMDB_PER_NOTTE = 30;

@@ -47,3 +47,16 @@ export const SEDE_NOME = "Teatro comunale di Ronco Canavese";
 export const SEDE_PAESE = "Ronco Canavese";
 /** Posizione esatta della sede (latitudine,longitudine) per il pin su Google Maps. */
 export const SEDE_COORDINATE = "45.498981973419504,7.546036827413942";
+
+/**
+ * Scheda approfondita di ogni film: TMDB (The Movie Database), la stessa base
+ * dati da cui arrivano locandine, trame e registi. È comunitaria, senza
+ * pubblicità nelle schede e tradotta: si apre nella lingua di chi legge.
+ */
+export const SITO_SCHEDE_FILM = "https://www.themoviedb.org";
+export const LINGUA_SCHEDE_FILM: Record<Lingua, string> = {
+  it: "it-IT",
+  fr: "fr-FR",
+  en: "en-US",
+  es: "es-ES",
+};

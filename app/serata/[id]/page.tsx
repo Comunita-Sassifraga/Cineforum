@@ -17,6 +17,7 @@ import { LuogoConMappa } from "@/components/LuogoConMappa";
 import { SEDE_NOME } from "@/config/cineforum";
 import { metaFilm } from "@/lib/film-meta";
 import { Locandina } from "@/components/Locandina";
+import { linkScheda } from "@/lib/scheda-film";
 import { ordinaCandidati } from "@/lib/voto/ordine-candidati";
 import { filmDellaSerata, vintoPrima } from "@/lib/voto/programma";
 import { descrizioneSerata, metadatiCondivisione } from "@/lib/anteprima";
@@ -107,6 +108,9 @@ export default async function PaginaSerata({
             ) : null}
             <p className="text-nota text-testo-secondario">{metaFilm(t, filmDellaSerata)}</p>
             {filmDellaSerata.motivazione ? <p>{filmDellaSerata.motivazione}</p> : null}
+            <p>
+              <a href={linkScheda(filmDellaSerata, lingua)} target="_blank" rel="noopener noreferrer">{t.serata.scheda}</a>
+            </p>
           </div>
         </div>
       ) : null}
@@ -118,7 +122,7 @@ export default async function PaginaSerata({
         <section className="flex flex-col gap-4">
           <h2 className="text-titolo-sezione font-grassetto">{t.serata.candidati}</h2>
           {!stato.aperto ? <p>{t.serata.votoChiuso}</p> : null}
-          <ElencoCandidati serataId={id} candidati={candidati} t={t} puoVotare={puoVotare} connesso={utente !== null} />
+          <ElencoCandidati serataId={id} candidati={candidati} t={t} lingua={lingua} puoVotare={puoVotare} connesso={utente !== null} />
           {puoVotare && !utente ? (
             <p><Link href={`/accedi?dopo=${encodeURIComponent(`/serata/${id}`)}`}>{t.serata.accediPerVotare}</Link></p>
           ) : null}

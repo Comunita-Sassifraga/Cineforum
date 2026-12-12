@@ -42,6 +42,7 @@ describe("pulizia notturna", () => {
     rispostaDi = (nome) => ({ data: nome === "pulisci_accessi_incompleti" ? 3 : 2, error: null });
     vi.stubEnv("CRON_SECRET", "segreto-di-prova");
     vi.resetModules();
+    vi.doMock("@/lib/db/schede", () => ({ completaIdTmdb: async () => 4 }));
     vi.doMock("@/lib/db/servizio", () => ({
       clientDiServizio: () => ({
         rpc: async (nome: string, argomenti: unknown) => {
@@ -53,6 +54,7 @@ describe("pulizia notturna", () => {
   });
   afterEach(() => {
     vi.doUnmock("@/lib/db/servizio");
+    vi.doUnmock("@/lib/db/schede");
     vi.unstubAllEnvs();
   });
 
@@ -64,7 +66,7 @@ describe("pulizia notturna", () => {
   test("toglie gli accessi mai completati e gli account inattivi da 24 mesi, e risponde solo con i conteggi", async () => {
     const risposta = await lancia();
     expect(risposta.status).toBe(200);
-    expect(await risposta.json()).toEqual({ ok: true, rimossi: 3, inattivi: 2 });
+    expect(await risposta.json()).toEqual({ ok: true, rimossi: 3, inattivi: 2, schede: 4 });
     expect(chiamate).toEqual([
       { nome: "pulisci_accessi_incompleti", argomenti: { p_ore: 24 } },
       { nome: "pulisci_account_inattivi", argomenti: { p_mesi: 24 } },
