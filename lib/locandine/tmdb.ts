@@ -176,3 +176,12 @@ export async function scaricaLocandinaDaTmdb(
   const percorso = corpo?.results?.find((r) => typeof r.poster_path === "string" && r.poster_path.startsWith("/"))?.poster_path;
   return percorso ? scaricaImmagine(percorso, fetchFn) : null;
 }
+
+/** L'id di TMDB del primo film trovato per titolo e anno (i film iniziali non lo hanno). Null se non c'è. */
+export async function cercaIdTmdb(
+  { titolo, anno, chiave }: { titolo: string; anno: number; chiave: string | undefined },
+  fetchFn: FetchLike = fetch,
+): Promise<number | null> {
+  const [primo] = await cercaFilmTmdb({ query: titolo, anno, chiave }, fetchFn);
+  return primo ? primo.id : null;
+}

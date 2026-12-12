@@ -69,6 +69,8 @@ Scelte mie, da controllare:
 - Un film si proietta una sola volta: le serate si chiudono in ordine di data, e un film già vinto esce dalle scelte delle serate successive.
 - Chiunque abbia un account può proporre (massimo 3 proposte a testa). Ogni proposta ha titolo, anno, paese, motivazione, categoria
   (montagna, mondo, bambini) e link facoltativo. Entra tra i votabili solo dopo approvazione dell'amministratore (controllo licenze).
+- Ogni film mostra un link «Scheda del film» per una descrizione più approfondita: la scheda su TMDB, la stessa base dati
+  di locandine e trame, nella lingua di chi legge. Il link facoltativo messo a mano vince; senza id di TMDB si apre la ricerca per titolo.
 - Codice di presenza: uno per serata, generato dall'amministratore e mostrato in sala. Vale dall'inizio della serata fino alle 23:59 dello stesso giorno.
   Chi lo inserisce risulta presente e può dare il voto 1-10, modificabile fino a 7 giorni dopo la serata.
 - Classifica: media dei voti per film; sotto i 5 voti compare come "pochi voti". I voti singoli non si vedono.

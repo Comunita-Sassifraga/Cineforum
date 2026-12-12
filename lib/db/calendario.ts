@@ -21,6 +21,8 @@ export type FilmPubblico = {
   categoria: Categoria | null;
   regista: string | null;
   link: string | null;
+  /** Id del film su TMDB, per la scheda approfondita; manca finché non si trova. */
+  tmdbId: number | null;
   nomeProponente: string | null;
   /** C'è una locandina conservata: sta su /locandina/<id>. */
   haLocandina: boolean;
@@ -49,7 +51,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
     db.from("serate_pubbliche").select("id, data, ora_inizio, luogo, votabile, a_cura_di").order("data"),
     db
       .from("film_pubblici")
-      .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente, regista"),
+      .select("id, titolo, anno, paese, motivazione, categoria, link, nome_proponente, regista, tmdb_id"),
     leggiProgramma(),
     filmConLocandina(),
   ]);
@@ -71,7 +73,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
     film: (film.data as Array<{
       id: string; titolo: string; anno: number; paese: string | null; motivazione: string | null;
       categoria: Categoria | null; link: string | null; nome_proponente: string | null;
-      regista: string | null;
+      regista: string | null; tmdb_id: number | null;
     }>).map((f) => ({
       id: f.id,
       titolo: f.titolo,
@@ -81,6 +83,7 @@ export async function leggiVistaCalendario(): Promise<VistaCalendario> {
       categoria: f.categoria,
       regista: f.regista,
       link: f.link,
+      tmdbId: f.tmdb_id,
       nomeProponente: f.nome_proponente,
       haLocandina: conLocandina.has(f.id),
     })),

@@ -3,7 +3,8 @@ import { bottonePrimario, bottoneSecondario } from "@/components/controlli";
 import type { FilmPubblico } from "@/lib/db/calendario";
 import { Locandina } from "@/components/Locandina";
 import { metaFilm } from "@/lib/film-meta";
-import { riempi, type Messaggi } from "@/lib/i18n";
+import { riempi, type Lingua, type Messaggi } from "@/lib/i18n";
+import { linkScheda } from "@/lib/scheda-film";
 
 export type Candidato = {
   film: FilmPubblico;
@@ -15,11 +16,12 @@ export type Candidato = {
 
 /** I film tra cui scegliere, con i conteggi e il pulsante per votare. */
 export function ElencoCandidati({
-  serataId, candidati, t, puoVotare, connesso,
+  serataId, candidati, t, lingua, puoVotare, connesso,
 }: {
   serataId: string;
   candidati: Candidato[];
   t: Messaggi;
+  lingua: Lingua;
   /** Il voto è aperto per questa serata. */
   puoVotare: boolean;
   connesso: boolean;
@@ -40,11 +42,9 @@ export function ElencoCandidati({
           {film.nomeProponente ? (
             <p className="text-nota text-testo-secondario">{riempi(t.serata.proposto, { nome: film.nomeProponente })}</p>
           ) : null}
-          {film.link ? (
-            <p>
-              <a href={film.link} rel="noopener noreferrer">{t.serata.scheda}</a>
-            </p>
-          ) : null}
+          <p>
+            <a href={linkScheda(film, lingua)} target="_blank" rel="noopener noreferrer">{t.serata.scheda}</a>
+          </p>
           <p className="font-grassetto">
             {riempi(t.serata.voti, { voti })}
             {inTesta ? ` · ${t.serata.inTesta}` : ""}
