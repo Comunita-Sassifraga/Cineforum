@@ -28,6 +28,7 @@ Controllo del 23 dicembre 2026. La lista generale è in `docs/guida-nuove-app.md
 | Anteprima e icone | `lib/anteprima.ts`, `app/manifest.ts` |
 | Immagini e copie | Locandine w500 con misure dichiarate, un giorno di copia; `public/_headers` per i file con impronta |
 | README | Avvio, test e prova completa |
+| Intestazioni di sicurezza | `config/intestazioni.ts`, `next.config.ts`: X-Frame-Options, CSP frame-ancestors, nosniff, Referrer-Policy, Permissions-Policy; niente X-Powered-By |
 
 ## Non serve
 
@@ -46,6 +47,7 @@ Controllo del 23 dicembre 2026. La lista generale è in `docs/guida-nuove-app.md
 | Sorveglianza esterna | Un servizio gratuito che chiami `/api/salute` ogni 5 minuti |
 | Ambiente di prova | Un secondo progetto Supabase e i segreti di anteprima. Oggi: anteprime senza dati e Supabase in locale |
 | Prestazioni e statistiche | Tempi e errori del server ci sono in Cloudflare. Per i visitatori serve decidere se misurare, e aggiornare l'informativa |
+| CSP completa (script-src) | Da provare sul sito vero: le pagine hanno script in riga |
 | Condizioni d'uso | Una pagina breve su proposte, voti e rimozioni, approvata dall'associazione |
 | Protezione di `main` | GitHub → Settings → Branches: solo pull request, con i due controlli della CI obbligatori |
 | Orario dell'avviso | Previsto alle 9:00, ma GitHub lo fa partire ore dopo, anche di notte. Primo avviso vero: 13 gennaio 2027. Da spostare su un Cron Trigger di Cloudflare |

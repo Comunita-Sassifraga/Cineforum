@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { INTESTAZIONI_SICUREZZA } from "./config/intestazioni";
 
 const nextConfig: NextConfig = {
+  // Non annunciare la tecnologia del sito in ogni risposta.
+  poweredByHeader: false,
   logging: {
     // The sign-in link carries its token in the URL. The dev server prints
     // every incoming URL: keep that one out (CLAUDE.md rule 4). The token is
@@ -27,6 +30,8 @@ const nextConfig: NextConfig = {
   // is asked to check this one every time.
   async headers() {
     return [
+      // Le intestazioni di sicurezza su ogni pagina e risorsa.
+      { source: "/:percorso*", headers: [...INTESTAZIONI_SICUREZZA] },
       {
         source: "/sw.js",
         headers: [{ key: "Cache-Control", value: "no-cache, must-revalidate" }],
