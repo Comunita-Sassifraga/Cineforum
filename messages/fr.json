@@ -12,7 +12,8 @@
     "accedi": "Se connecter",
     "esci": "Se déconnecter",
     "impostazioni": "Réglages",
-    "logoSito": "Comunità Sassifraga : retour au site sassifraga.org"
+    "logoSito": "Comunità Sassifraga : retour au site sassifraga.org",
+    "saltaAlContenuto": "Aller au contenu"
   },
   "accesso": {
     "titolo": "Entrer dans le Sassifraga Film Club",
@@ -208,5 +209,14 @@
     "disiscrizione": "Vous ne voulez plus recevoir ces avis ? Vous pouvez les désactiver dans les Paramètres :",
     "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
     "saluto": "Bonjour,"
+  },
+  "guasti": {
+    "nonTrovataTitolo": "Page introuvable",
+    "nonTrovataTesto": "Cette adresse ne mène à aucune page. Le lien est peut-être incomplet ou la page n'existe plus.",
+    "erroreTitolo": "Quelque chose n'a pas fonctionné",
+    "erroreTesto": "Ce n'est pas votre faute. Réessayez dans un moment ; si cela se reproduit, écrivez à info@sassifraga.org.",
+    "riprova": "Réessayer",
+    "calendario": "Retour au calendrier",
+    "codice": "Code de l'erreur : {codice}"
   }
 }

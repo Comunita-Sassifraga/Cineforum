@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { metadatiPagina } from "@/lib/anteprima";
+import { messaggi } from "@/lib/i18n";
+import { linguaCorrente } from "@/lib/lingua-corrente";
 import { notFound, redirect } from "next/navigation";
 import { AdminPersone } from "@/components/AdminPersone";
 import { AdminProposte } from "@/components/AdminProposte";
@@ -12,6 +16,12 @@ import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { eUuid } from "@/lib/rete";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lingua = await linguaCorrente();
+  const t = messaggi(lingua);
+  return metadatiPagina(lingua, t.amministrazione.titolo, { privata: true });
+}
 
 /** Chi non è amministratore trova "pagina non trovata", come se non esistesse. */
 export default async function Amministrazione({ searchParams }: { searchParams: ParametriRicerca }) {

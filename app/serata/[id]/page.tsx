@@ -13,6 +13,8 @@ import { formattaData } from "@/lib/dates";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { riempi } from "@/lib/i18n";
 import { eUuid } from "@/lib/rete";
+import { DatiStrutturati } from "@/components/DatiStrutturati";
+import { datiSerata } from "@/lib/dati-strutturati";
 import { LuogoConMappa } from "@/components/LuogoConMappa";
 import { SEDE_NOME } from "@/config/cineforum";
 import { metaFilm } from "@/lib/film-meta";
@@ -41,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     lingua,
     titolo: film ? `${film.titolo} · ${t.app.nome}` : t.app.nome,
     descrizione: descrizioneSerata(t, lingua, serata, film),
+    percorso: `/serata/${id}`,
     immagine: film?.haLocandina ? `/locandina/${film.id}` : undefined,
   });
 }
@@ -93,6 +96,7 @@ export default async function PaginaSerata({
 
   return (
     <article className="flex flex-col gap-6">
+      <DatiStrutturati dati={datiSerata(t, serata, filmDellaSerata)} />
       <Link href="/">{t.serata.indietro}</Link>
       <h1 className="text-titolo-pagina font-grassetto">{riempi(t.serata.titolo, { data: formattaData(serata.data, lingua) })}</h1>
       <Esito codice={primo((await searchParams).esito)} t={t} />

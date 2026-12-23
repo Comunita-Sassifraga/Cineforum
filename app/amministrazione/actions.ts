@@ -9,6 +9,7 @@ import { decidiFilm, type Decisione } from "@/lib/db/film";
 import { scaricaLocandinaFilm } from "@/lib/db/locandine";
 import { generaCodicePresenza } from "@/lib/db/presenze";
 import { clientServer } from "@/lib/db/server";
+import { registraErrore } from "@/lib/registro";
 import { eUuid } from "@/lib/rete";
 
 /** Ogni azione riparte dalla sessione: chi non è amministratore trova "pagina non trovata". */
@@ -24,7 +25,8 @@ async function esegui(lavoro: () => Promise<void>, dopo = "/amministrazione"): P
   let esito = "fatto";
   try {
     await lavoro();
-  } catch {
+  } catch (errore) {
+    registraErrore("amministrazione", errore);
     esito = "errore";
   }
   revalidatePath("/", "layout");
@@ -78,7 +80,8 @@ export async function mostraCodiceAction(formData: FormData): Promise<void> {
   const serataId = identificativo(formData, "serataId");
   try {
     await generaCodicePresenza(id, serataId);
-  } catch {
+  } catch (errore) {
+    registraErrore("amministrazione.codice", errore);
     redirect("/amministrazione?esito=errore");
   }
   redirect(`/amministrazione?codice=${serataId}`);

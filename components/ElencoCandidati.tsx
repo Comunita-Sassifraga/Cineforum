@@ -1,5 +1,6 @@
 import { votaAction, togliVotoAction } from "@/app/serata/[id]/actions";
 import { bottonePrimario, bottoneSecondario } from "@/components/controlli";
+import { BottoneInvio } from "@/components/InAttesa";
 import type { FilmPubblico } from "@/lib/db/calendario";
 import { Locandina } from "@/components/Locandina";
 import { metaFilm } from "@/lib/film-meta";
@@ -56,13 +57,13 @@ export function ElencoCandidati({
             votatoDaMe ? (
               <form action={togliVotoAction}>
                 <input type="hidden" name="serataId" value={serataId} />
-                <button type="submit" className={bottoneSecondario}>{t.serata.togliVoto}</button>
+                <BottoneInvio className={bottoneSecondario}>{t.serata.togliVoto}</BottoneInvio>
               </form>
             ) : (
               <form action={votaAction}>
                 <input type="hidden" name="serataId" value={serataId} />
                 <input type="hidden" name="filmId" value={film.id} />
-                <button type="submit" className={bottonePrimario}>{t.serata.votaQuesto}</button>
+                <BottoneInvio className={bottonePrimario}>{t.serata.votaQuesto}</BottoneInvio>
               </form>
             )
           ) : null}

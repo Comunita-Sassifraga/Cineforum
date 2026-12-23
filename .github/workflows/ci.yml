@@ -1,0 +1,67 @@
+# Controlli a ogni pull request e a ogni modifica del ramo principale.
+# La pubblicazione la fa Cloudflare (Workers Builds) quando si unisce a main.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controlli:
+    name: Tipi, stile e test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: cineforum_test
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Vulnerabilità note nelle dipendenze del sito
+        run: npm audit --omit=dev --audit-level=high
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+
+  worker:
+    name: Worker compilato e provato
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run cloudflare:build
+      - name: Avvia il Worker e fa la prova di fumo
+        run: |
+          set -euo pipefail
+          # Valori finti: qui il database non c'è, si prova che il programma parta.
+          printf '%s\n' SUPABASE_URL=http://127.0.0.1:9 SUPABASE_ANON_KEY=finta \
+            SUPABASE_SERVICE_ROLE_KEY=finta CHIAVE_IMPRONTE_ACCESSO=finta CRON_SECRET=finto > "$RUNNER_TEMP/prova.env"
+          npx wrangler dev --port 8787 --env-file "$RUNNER_TEMP/prova.env" > "$RUNNER_TEMP/worker.log" 2>&1 &
+          for _ in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8787/robots.txt && break; sleep 1; done
+          node strumenti/prova-fumo.mjs http://127.0.0.1:8787 --senza-database \
+            || { tail -50 "$RUNNER_TEMP/worker.log"; exit 1; }

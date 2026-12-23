@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { esciAction } from "@/app/esci/actions";
 import { bottoneSecondario } from "@/components/controlli";
+import { BottoneInvio, TestoCollegamento } from "@/components/InAttesa";
 import { URL_SITO } from "@/config/limits";
 import type { Messaggi } from "@/lib/i18n";
 
@@ -20,20 +21,20 @@ export function Intestazione({ t, connesso }: { t: Messaggi; connesso: boolean }
           </Link>
         </div>
         <nav aria-label={t.app.nome} className="flex flex-wrap items-center gap-4">
-          <Link href="/">{t.intestazione.calendario}</Link>
-          <Link href="/classifica">{t.intestazione.classifica}</Link>
-          <Link href="/proponi">{t.intestazione.proponi}</Link>
+          <Link href="/"><TestoCollegamento>{t.intestazione.calendario}</TestoCollegamento></Link>
+          <Link href="/classifica"><TestoCollegamento>{t.intestazione.classifica}</TestoCollegamento></Link>
+          <Link href="/proponi"><TestoCollegamento>{t.intestazione.proponi}</TestoCollegamento></Link>
           {connesso ? (
             <>
-              <Link href="/impostazioni">{t.intestazione.impostazioni}</Link>
+              <Link href="/impostazioni"><TestoCollegamento>{t.intestazione.impostazioni}</TestoCollegamento></Link>
               <form action={esciAction}>
-                <button type="submit" className={bottoneSecondario}>
+                <BottoneInvio className={bottoneSecondario}>
                   {t.intestazione.esci}
-                </button>
+                </BottoneInvio>
               </form>
             </>
           ) : (
-            <Link href="/accedi">{t.intestazione.accedi}</Link>
+            <Link href="/accedi"><TestoCollegamento>{t.intestazione.accedi}</TestoCollegamento></Link>
           )}
         </nav>
       </div>

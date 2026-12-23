@@ -1,8 +1,8 @@
 # Pubblicazione del Sassifraga Film Club
 
-Guida per mettere online `cineforum.sassifraga.org`. Niente di quanto segue è
-stato fatto: l'app è completa e provata in locale, ma nessun servizio esterno è
-stato toccato e nulla è stato inviato a GitHub.
+Guida alla pubblicazione di `cineforum.sassifraga.org`. Il sito è online da
+dicembre 2026: i passi 1-6 servono per rifarlo da capo o controllarlo. Cosa manca
+ancora è in `docs/stato-lista.md`.
 
 Servizi: Supabase (database e accesso), Cloudflare (sito), Resend (email),
 GitHub Actions (pulizia notturna).
@@ -45,7 +45,10 @@ GitHub Actions (pulizia notturna).
 ## 3. Mittente email (Resend)
 
 - Aggiungi il dominio `cineforum.sassifraga.org` a Resend e
-  inserisci nel DNS i record SPF, DKIM e (consigliato) DMARC che Resend elenca.
+  inserisci nel DNS i record SPF, DKIM e DMARC che Resend elenca. Senza DMARC
+  chiunque può scrivere fingendosi il dominio. Per iniziare basta un record TXT
+  `_dmarc.cineforum.sassifraga.org` con `v=DMARC1; p=none; rua=mailto:info@sassifraga.org`;
+  dopo qualche settimana senza problemi, `p=quarantine`.
 - Crea una chiave API e usala come password SMTP in Supabase.
 - Mittente: `Sassifraga Film Club <noreply@cineforum.sassifraga.org>`.
 
@@ -146,8 +149,49 @@ repository** (è pubblico) e cancella le copie vecchie (tienine al massimo 3
 mesi, e dillo nell'informativa). Una copia automatica con GitHub Actions è
 possibile, ma solo se salva in un posto privato: in un repository pubblico
 anche un file cifrato sarebbe scaricabile da chiunque abbia un account GitHub.
-Una copia che non hai mai provato a ripristinare è una scommessa: ogni tanto
-prova a caricarla in un progetto Supabase di prova.
+Una copia che non hai mai provato a ripristinare è una scommessa. Caricata così
+com'è si ferma sui doppioni, perché le migrazioni mettono già serate e film: lo
+script svuota prima, e fa tutto in una transazione. Prova sul tuo computer, con Docker
+e `psql` (su Windows: da WSL o Git Bash):
+
+```bash
+npx supabase@latest start && npm run db:reset
+strumenti/ripristina-dati.sh dati-AAAA-MM-GG.sql postgresql://postgres:postgres@127.0.0.1:54322/postgres
+npx supabase@latest stop --no-backup     # toglie dal computer i dati veri
+```
+
+Alla fine lo script stampa quante righe ha ogni tabella: confrontale con quelle del
+sito e annota la data della prova. Lo script è stato provato su Postgres 16 con dati
+finti, non ancora con una copia vera di Supabase.
+
+## 5d. Quando qualcosa si rompe
+
+**Come te ne accorgi.** `Sorveglianza` prova il sito ogni mezz'ora e dopo ogni
+pubblicazione; se fallisce, o se falliscono gli avvisi o le pulizie, `Allarmi` apre
+una segnalazione (issue) e GitHub scrive a chi segue la repo: **Watch → All activity**.
+Gli orari di GitHub possono slittare di ore, quindi serve anche un servizio esterno
+(per esempio UptimeRobot) su `https://cineforum.sassifraga.org/api/salute`: 200 va bene, 503 no.
+
+**Cosa guardare.** Cloudflare → Workers → `cineforum` → Observability. Gli errori gestiti
+sono righe JSON con `"livello":"errore"` e `dove` (`accesso.invio`, `serata.vota`,
+`mestieri.avvisi`…). La pagina d'errore mostra un codice: è il `digest` nel registro.
+
+**Tornare alla versione precedente** (il guasto è iniziato con una pubblicazione):
+
+```bash
+npx wrangler deployments list
+npx wrangler rollback            # torna alla versione prima; oppure: rollback <id>
+```
+
+Oppure dal pannello: `cineforum` → Deployments. Poi annulla la modifica anche su
+GitHub (**Revert** nella pull request), altrimenti la prossima pubblicazione riporta il
+guasto. Il database **non** torna indietro: una migrazione sbagliata si corregge con una
+migrazione nuova. Perciò le migrazioni si applicano prima del codice che le usa, e
+una colonna si toglie solo quando nessuna versione in uso la legge.
+
+**Una chiave è uscita** (chat, log, repo): si sostituisce subito dove è nata (Supabase,
+Resend, TMDB), poi `npx wrangler secret put NOME`. `RESEND_API_KEY` va cambiata anche come
+password SMTP in Supabase; `CRON_SECRET` anche nei segreti di GitHub.
 
 ## 6. Primo amministratore
 

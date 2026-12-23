@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
+import { metadatiPagina } from "@/lib/anteprima";
+import { linguaCorrente } from "@/lib/lingua-corrente";
 import { richiediAccesso } from "@/app/accedi/actions";
 import { bottonePrimario, campo, notaControllo } from "@/components/controlli";
+import { BottoneInvio } from "@/components/InAttesa";
 import { VALIDITA_LINK_MINUTI } from "@/config/limits";
-import { riempi } from "@/lib/i18n";
+import { messaggi, riempi } from "@/lib/i18n";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 import { percorsoInterno } from "@/lib/rete";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lingua = await linguaCorrente();
+  const t = messaggi(lingua);
+  return metadatiPagina(lingua, t.intestazione.accedi, { privata: true });
+}
 
 export default async function Accedi({ searchParams }: { searchParams: ParametriRicerca }) {
   const { t } = await contestoPagina();
@@ -32,7 +42,7 @@ export default async function Accedi({ searchParams }: { searchParams: Parametri
         <input type="hidden" name="dopo" value={dopo} />
         <label htmlFor="email" className={notaControllo}>{t.accesso.etichettaEmail}</label>
         <input id="email" name="email" type="email" required autoComplete="email" inputMode="email" className={campo} />
-        <button type="submit" className={bottonePrimario}>{t.accesso.pulsante}</button>
+        <BottoneInvio className={bottonePrimario}>{t.accesso.pulsante}</BottoneInvio>
       </form>
     </div>
   );

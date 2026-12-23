@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
+import { metadatiPagina } from "@/lib/anteprima";
+import { linguaCorrente } from "@/lib/lingua-corrente";
 import { MIN_VOTI_CLASSIFICA } from "@/config/cineforum";
 import { leggiClassifica } from "@/lib/db/classifica";
-import { riempi } from "@/lib/i18n";
+import { messaggi, riempi } from "@/lib/i18n";
 import { contestoPagina } from "@/lib/pagina";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lingua = await linguaCorrente();
+  const t = messaggi(lingua);
+  return metadatiPagina(lingua, t.classifica.titolo, { percorso: "/classifica", descrizione: t.classifica.introduzione });
+}
 
 /** La classifica generale: si vede senza account. */
 export default async function Classifica() {

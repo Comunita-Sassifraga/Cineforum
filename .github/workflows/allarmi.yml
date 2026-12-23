@@ -1,0 +1,42 @@
+# Un lavoro automatico fallisce: si apre una segnalazione (issue), e GitHub
+# scrive a chi segue il repository. Quando torna a funzionare si chiude da sola.
+# Una sola segnalazione aperta per lavoro, così un guasto lungo non ne crea decine.
+
+name: Allarmi
+
+on:
+  workflow_run:
+    workflows: [Sorveglianza, Avvisi delle serate, Pulizie notturne]
+    types: [completed]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: allarmi-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+
+jobs:
+  segnala:
+    if: github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LAVORO: ${{ github.event.workflow_run.name }}
+          ESITO: ${{ github.event.workflow_run.conclusion }}
+          PAGINA: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          titolo="Allarme: $LAVORO non funziona"
+          aperta=$(gh issue list --state open --limit 200 --json number,title,author \
+            | jq -r --arg t "$titolo" '[.[] | select(.title == $t and .author.is_bot)][0].number // empty')
+          if [ "$ESITO" = success ]; then
+            [ -z "$aperta" ] || gh issue close "$aperta" --comment "Funziona di nuovo: $PAGINA"
+          elif [ -z "$aperta" ]; then
+            gh issue create --title "$titolo" --body "Dettagli: $PAGINA
+
+          Cosa fare: PUBBLICAZIONE.md, «Quando qualcosa si rompe»."
+          fi

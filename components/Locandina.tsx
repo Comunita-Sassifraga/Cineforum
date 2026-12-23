@@ -1,3 +1,4 @@
+import { forma } from "@/config/tokens";
 import type { FilmPubblico } from "@/lib/db/calendario";
 import { riempi, type Messaggi } from "@/lib/i18n";
 
@@ -13,6 +14,8 @@ export function Locandina({ film, t, className = "w-28" }: { film: FilmPubblico 
     <img
       src={`/locandina/${film.id}`}
       alt={riempi(t.serata.locandinaAlt, { titolo: film.titolo })}
+      width={forma.locandina.larghezza}
+      height={forma.locandina.altezza}
       loading="lazy"
       className={`h-auto shrink-0 rounded-controllo ${className}`}
     />

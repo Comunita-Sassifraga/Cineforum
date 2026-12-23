@@ -3,13 +3,15 @@
  *
  * Pure functions over a Supabase client: the Next.js layer (server actions,
  * route handler) and the tests call the same code. Nothing here reads
- * cookies, headers or the environment, and nothing here logs: an email
- * address or a link token must never end up in a log (CLAUDE.md rule 4).
+ * cookies, headers or the environment. An email address or a link token must
+ * never end up in a log (CLAUDE.md rule 4): when sending fails, only the error
+ * code and status are recorded.
  */
 
 import { MAX_LINK_PER_EMAIL_ORA, MAX_LINK_PER_RETE_ORA } from "@/config/limits";
 import type { Lingua } from "@/config/cineforum";
 import type { Client } from "@/lib/db/client";
+import { registraErrore } from "@/lib/registro";
 import { impronta, normalizzaEmail } from "./impronte";
 
 export type EsitoRichiestaLink =
@@ -48,7 +50,10 @@ export async function richiediLink(client: Client, richiesta: RichiestaLink): Pr
     p_max_email: MAX_LINK_PER_EMAIL_ORA,
     p_max_rete: MAX_LINK_PER_RETE_ORA,
   });
-  if (erroreLimite) return "ERRORE";
+  if (erroreLimite) {
+    registraErrore("accesso.limite", new Error(`codice ${erroreLimite.code}`));
+    return "ERRORE";
+  }
   if (!consentita) return "LIMITE";
 
   // shouldCreateUser: registration and sign-in are one flow (§6.1). The
@@ -60,7 +65,10 @@ export async function richiediLink(client: Client, richiesta: RichiestaLink): Pr
       ...(richiesta.lingua ? { data: { lingua: richiesta.lingua } } : {}),
     },
   });
-  if (error) return "ERRORE";
+  if (error) {
+    registraErrore("accesso.invio", new Error(`codice ${error.code ?? "?"}, stato ${error.status ?? "?"}`));
+    return "ERRORE";
+  }
   return "INVIATO";
 }
 

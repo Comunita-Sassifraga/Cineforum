@@ -18,6 +18,11 @@ npm run lint
 npm test             # richiede il database di prova, vedi sotto
 ```
 
+Prova di fumo del sito pubblicato: `node strumenti/prova-fumo.mjs https://cineforum.sassifraga.org`.
+A ogni pull request la CI esegue tipi, stile, test e la stessa prova sul Worker compilato.
+
+Guasti, ritorno indietro e copie: `PUBBLICAZIONE.md` (§5b e §5d). Cosa manca: `docs/stato-lista.md`.
+
 ## Prove senza Docker
 
 I test del database girano su un Postgres 16 locale con uno shim di Supabase

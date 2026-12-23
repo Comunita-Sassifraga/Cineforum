@@ -2,6 +2,7 @@ import Link from "next/link";
 import { statoVoto } from "@/lib/calendario";
 import type { FilmPubblico, SerataPubblica } from "@/lib/db/calendario";
 import { formattaData } from "@/lib/dates";
+import { TestoCollegamento } from "@/components/InAttesa";
 import { Locandina } from "@/components/Locandina";
 import { metaFilm } from "@/lib/film-meta";
 import { riempi, type Lingua, type Messaggi } from "@/lib/i18n";
@@ -48,7 +49,7 @@ export function CartaSerata({
           <span className="text-nota text-testo-secondario">{riempi(t.calendario.aCuraDi, { chi: serata.aCuraDi })}</span>
         ) : null}
         {riga ? <span className="font-grassetto text-verde-testo">{riga}</span> : null}
-        <span className="text-verde-testo underline">{t.calendario.apri}</span>
+        <TestoCollegamento className="text-verde-testo underline">{t.calendario.apri}</TestoCollegamento>
         </span>
       </Link>
     </li>

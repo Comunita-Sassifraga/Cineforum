@@ -7,6 +7,7 @@ import { valutaFilm } from "@/lib/db/valutazioni";
 import { ritiraVoto, votaSerata } from "@/lib/db/voti";
 import { utenteAttuale } from "@/lib/auth/sessione";
 import { eUuid } from "@/lib/rete";
+import { registraErrore } from "@/lib/registro";
 
 /** L'identità viene sempre dalla sessione: mai da un campo del modulo. */
 async function conIdentita(formData: FormData) {
@@ -27,7 +28,8 @@ export async function votaAction(formData: FormData): Promise<void> {
   try {
     const r = await votaSerata(await clientServer(), serataId, filmId);
     esito = r.ok ? "votoOk" : r.motivo;
-  } catch {
+  } catch (errore) {
+    registraErrore("serata.vota", errore);
     esito = "errore";
   }
   torna(serataId, esito);
@@ -38,7 +40,8 @@ export async function togliVotoAction(formData: FormData): Promise<void> {
   let esito: string;
   try {
     esito = (await ritiraVoto(await clientServer(), serataId)).ok ? "votoTolto" : "chiuso";
-  } catch {
+  } catch (errore) {
+    registraErrore("serata.togliVoto", errore);
     esito = "errore";
   }
   torna(serataId, esito);
@@ -50,7 +53,8 @@ export async function codiceAction(formData: FormData): Promise<void> {
   try {
     const r = await inserisciCodice(utente.id, serataId, String(formData.get("codice") ?? ""), new Date());
     esito = r.ok ? "codiceOk" : r.motivo;
-  } catch {
+  } catch (errore) {
+    registraErrore("serata.codice", errore);
     esito = "errore";
   }
   torna(serataId, esito);
@@ -63,7 +67,8 @@ export async function valutaAction(formData: FormData): Promise<void> {
   try {
     const r = await valutaFilm(utente.id, serataId, voto, new Date());
     esito = r.ok ? "valutazioneOk" : r.motivo;
-  } catch {
+  } catch (errore) {
+    registraErrore("serata.valuta", errore);
     esito = "errore";
   }
   torna(serataId, esito);

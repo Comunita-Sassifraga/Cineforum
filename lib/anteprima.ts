@@ -21,6 +21,8 @@ export function metadatiCondivisione(parametri: {
   descrizione: string;
   /** Percorso di un'immagine propria della pagina (la locandina del film). */
   immagine?: string;
+  /** Indirizzo proprio della pagina, senza parametri (`?esito=…`): quello da tenere nei motori di ricerca. */
+  percorso?: string;
 }): Metadata {
   const t = messaggi(parametri.lingua);
   const alt = t.app.immagineCondivisione;
@@ -29,6 +31,7 @@ export function metadatiCondivisione(parametri: {
     metadataBase: new URL(URL_APP),
     title: parametri.titolo,
     description: parametri.descrizione,
+    ...(parametri.percorso ? { alternates: { canonical: parametri.percorso } } : {}),
     openGraph: {
       type: "website",
       siteName: t.app.nome,
@@ -39,6 +42,22 @@ export function metadatiCondivisione(parametri: {
     },
     twitter: { card: "summary_large_image", title: parametri.titolo, description: parametri.descrizione, images: [immagine.url] },
   };
+}
+
+/** Titolo della pagina, con il nome del sito. Le pagine personali non vanno nei motori di ricerca. */
+export function metadatiPagina(
+  lingua: Lingua,
+  titolo: string,
+  opzioni: { percorso: string; descrizione?: string } | { privata: true },
+): Metadata {
+  const t = messaggi(lingua);
+  const base = metadatiCondivisione({
+    lingua,
+    titolo: `${titolo} · ${t.app.nome}`,
+    descrizione: "percorso" in opzioni ? (opzioni.descrizione ?? t.app.descrizione) : t.app.descrizione,
+    percorso: "percorso" in opzioni ? opzioni.percorso : undefined,
+  });
+  return "privata" in opzioni ? { ...base, robots: { index: false } } : base;
 }
 
 /** «mercoledì 20 gennaio · alle 21:00 · Teatro … — Italia, 2005 · Montagna»: le parti che mancano si saltano. */

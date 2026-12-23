@@ -111,6 +111,8 @@ export const forma = {
   contornoFuoco: { spessore: 2, distanza: 2 },
   /** px. Maximum width of a text column, and height of the header logo. [derivato] */
   larghezze: { contenuto: 720, logo: 40 },
+  /** px. Poster size as TMDB serves it (w500, ratio 2:3): reserves the space before it loads. */
+  locandina: { larghezza: 500, altezza: 750 },
 } as const;
 
 /**

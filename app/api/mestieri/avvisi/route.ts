@@ -12,6 +12,7 @@
 import { inviaAvvisi } from "@/lib/avvisi";
 import { dipendenzeReali } from "@/lib/db/avvisi";
 import { rifiutaSenzaSegreto } from "@/lib/mestieri";
+import { registraErrore } from "@/lib/registro";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,8 @@ export async function GET(richiesta: Request): Promise<Response> {
   try {
     const esito = await inviaAvvisi(new Date(), dipendenzeReali());
     return Response.json({ ok: true, ...esito });
-  } catch {
+  } catch (errore) {
+    registraErrore("mestieri.avvisi", errore);
     return Response.json({ ok: false }, { status: 500 });
   }
 }
