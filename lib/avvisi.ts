@@ -8,6 +8,7 @@ import { avvisoDaInviare } from "@/lib/calendario";
 import { testoAvvisoSerata } from "@/lib/email/avviso-serata";
 import type { Lingua } from "@/lib/i18n";
 import type { Messaggio } from "@/lib/email/resend";
+import { registraErrore } from "@/lib/registro";
 
 export type FilmAvviso = {
   titolo: string;
@@ -52,7 +53,8 @@ export async function inviaAvvisi(adesso: Date, dip: Dipendenze): Promise<EsitoA
       try {
         await dip.invia({ a: d.email, ...testoAvvisoSerata(d.lingua, piena) });
         esito.inviati += 1;
-      } catch {
+      } catch (errore) {
+        registraErrore("avvisi.invio", errore);
         falliti.push(d.utenteId);
       }
     }

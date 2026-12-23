@@ -1,5 +1,6 @@
 import { cercaLocandinaAction, decidiAction } from "@/app/amministrazione/actions";
 import { bottoneDistruttivo, bottonePrimario, bottoneSecondario } from "@/components/controlli";
+import { BottoneInvio } from "@/components/InAttesa";
 import type { PropostaInAttesa } from "@/lib/db/amministrazione";
 import type { FilmPubblico } from "@/lib/db/calendario";
 import { metaFilm } from "@/lib/film-meta";
@@ -10,7 +11,7 @@ function Decisione({ filmId, decisione, etichetta, primario }: { filmId: string;
     <form action={decidiAction}>
       <input type="hidden" name="filmId" value={filmId} />
       <input type="hidden" name="decisione" value={decisione} />
-      <button type="submit" className={primario ? bottonePrimario : bottoneDistruttivo}>{etichetta}</button>
+      <BottoneInvio className={primario ? bottonePrimario : bottoneDistruttivo}>{etichetta}</BottoneInvio>
     </form>
   );
 }
@@ -50,9 +51,9 @@ export function AdminProposte({ attesa, approvati, t }: { attesa: PropostaInAtte
               <div className="flex flex-wrap gap-2">
                 <form action={cercaLocandinaAction}>
                   <input type="hidden" name="filmId" value={f.id} />
-                  <button type="submit" className={bottoneSecondario}>
+                  <BottoneInvio className={bottoneSecondario}>
                     {f.haLocandina ? a.aggiornaLocandina : a.cercaLocandina}
-                  </button>
+                  </BottoneInvio>
                 </form>
                 <Decisione filmId={f.id} decisione="ritira" etichetta={a.ritira} />
               </div>

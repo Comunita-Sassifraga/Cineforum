@@ -1,13 +1,22 @@
+import type { Metadata } from "next";
+import { metadatiPagina } from "@/lib/anteprima";
+import { linguaCorrente } from "@/lib/lingua-corrente";
 import Link from "next/link";
 import { Esito } from "@/components/Esito";
 import { FormProposta } from "@/components/FormProposta";
 import { MAX_PROPOSTE_PER_PERSONA } from "@/config/cineforum";
 import { mieProposte } from "@/lib/db/personale";
 import { clientServer } from "@/lib/db/server";
-import { riempi } from "@/lib/i18n";
+import { messaggi, riempi } from "@/lib/i18n";
 import { contestoPagina, primo, type ParametriRicerca } from "@/lib/pagina";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lingua = await linguaCorrente();
+  const t = messaggi(lingua);
+  return metadatiPagina(lingua, t.proponi.titolo, { percorso: "/proponi", descrizione: t.proponi.spiegazione });
+}
 
 export default async function Proponi({ searchParams }: { searchParams: ParametriRicerca }) {
   const { t, utente } = await contestoPagina();

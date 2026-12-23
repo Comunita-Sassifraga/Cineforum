@@ -6,4 +6,6 @@
 - Nessun valore visivo letterale nei componenti: solo i token di `config/tokens.ts`.
 - Tutti i testi letti dalle persone stanno in `messages/<lingua>.json`, in tutte e 4 le lingue.
 - Ogni tabella nasce chiusa (RLS, nessun permesso) e ogni permesso si concede in una migration.
+- Prima di una funzione nuova leggi `docs/guida-nuove-app.md`; se cambia una voce, aggiorna `docs/stato-lista.md`.
+- Una route o azione nuova va aggiunta a `tests/porte.test.ts`; un `catch` che va avanti chiama `registraErrore`.
 - Mai un indirizzo email, di posta o di rete, in un log.

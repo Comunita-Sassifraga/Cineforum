@@ -11,9 +11,11 @@
  */
 
 import { MESI_INATTIVITA_ACCOUNT, ORE_RICHIESTE_INCOMPLETE } from "@/config/limits";
+import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { completaIdTmdb } from "@/lib/db/schede";
 import { rifiutaSenzaSegreto } from "@/lib/mestieri";
+import { registraErrore } from "@/lib/registro";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +25,15 @@ export async function GET(richiesta: Request): Promise<Response> {
 
   const servizio = clientDiServizio();
   const incompleti = await servizio.rpc("pulisci_accessi_incompleti", { p_ore: ORE_RICHIESTE_INCOMPLETE });
-  if (incompleti.error) return Response.json({ ok: false }, { status: 500 });
+  if (incompleti.error) {
+    registraErrore("mestieri.pulizie.incompleti", erroreDb(incompleti.error));
+    return Response.json({ ok: false }, { status: 500 });
+  }
   const inattivi = await servizio.rpc("pulisci_account_inattivi", { p_mesi: MESI_INATTIVITA_ACCOUNT });
-  if (inattivi.error) return Response.json({ ok: false }, { status: 500 });
+  if (inattivi.error) {
+    registraErrore("mestieri.pulizie.inattivi", erroreDb(inattivi.error));
+    return Response.json({ ok: false }, { status: 500 });
+  }
   // Al meglio possibile: non fa mai fallire la pulizia.
   const schede = await completaIdTmdb();
   return Response.json({ ok: true, rimossi: incompleti.data, inattivi: inattivi.data, schede });

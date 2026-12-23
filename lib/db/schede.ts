@@ -8,6 +8,7 @@
 import { MAX_ID_TMDB_PER_NOTTE } from "@/config/limits";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { cercaIdTmdb } from "@/lib/locandine/tmdb";
+import { registraErrore } from "@/lib/registro";
 
 /** Quanti film hanno ricevuto l'id. */
 export async function completaIdTmdb(): Promise<number> {
@@ -30,7 +31,8 @@ export async function completaIdTmdb(): Promise<number> {
       if (!scritto.error) completati += 1;
     }
     return completati;
-  } catch {
+  } catch (errore) {
+    registraErrore("schede", errore);
     return 0;
   }
 }

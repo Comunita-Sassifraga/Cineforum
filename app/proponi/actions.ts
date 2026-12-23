@@ -7,6 +7,7 @@ import { scaricaLocandinaFilm } from "@/lib/db/locandine";
 import { ANNO_MAX, ANNO_MIN, validaProposta } from "@/lib/film-validazione";
 import { cercaFilmTmdb, dettagliFilmTmdb, type RisultatoTmdb } from "@/lib/locandine/tmdb";
 import { utenteAttuale } from "@/lib/auth/sessione";
+import { registraErrore } from "@/lib/registro";
 
 /**
  * Il modulo ha tre momenti, tutti nello stesso <form>:
@@ -75,6 +76,7 @@ export async function proponiAction(_precedente: StatoProposta, formData: FormDa
   } catch (errore) {
     // redirect() lancia di proposito: va lasciato passare.
     if ((errore as { digest?: string }).digest?.startsWith("NEXT_REDIRECT")) throw errore;
+    registraErrore("proponi", errore);
     esito = "errore";
   }
   return { ...base, fase: mossa === "manuale" ? "a_mano" : undefined, esito };

@@ -1,5 +1,6 @@
 import { apriAlVotoAction, impostaSerataAction, mostraCodiceAction } from "@/app/amministrazione/actions";
 import { bottonePrimario, bottoneSecondario, campo, notaControllo } from "@/components/controlli";
+import { BottoneInvio } from "@/components/InAttesa";
 import type { SerataPubblica } from "@/lib/db/calendario";
 import { formattaData } from "@/lib/dates";
 import { riempi, type Lingua, type Messaggi } from "@/lib/i18n";
@@ -35,19 +36,19 @@ export function AdminSerate({
               <input id={`ora-${s.id}`} name="ora" defaultValue={s.oraInizio ?? ""} inputMode="numeric" className={campo} />
               <label htmlFor={`luogo-${s.id}`} className={notaControllo}>{a.luogo}</label>
               <input id={`luogo-${s.id}`} name="luogo" defaultValue={s.luogo ?? ""} maxLength={100} className={campo} />
-              <button type="submit" className={bottoneSecondario}>{a.salva}</button>
+              <BottoneInvio className={bottoneSecondario}>{a.salva}</BottoneInvio>
             </form>
 
             <div className="flex flex-wrap gap-2">
               {!s.votabile ? (
                 <form action={apriAlVotoAction}>
                   <input type="hidden" name="serataId" value={s.id} />
-                  <button type="submit" className={bottonePrimario}>{a.apriAlVoto}</button>
+                  <BottoneInvio className={bottonePrimario}>{a.apriAlVoto}</BottoneInvio>
                 </form>
               ) : null}
               <form action={mostraCodiceAction}>
                 <input type="hidden" name="serataId" value={s.id} />
-                <button type="submit" className={bottoneSecondario}>{a.mostraCodice}</button>
+                <BottoneInvio className={bottoneSecondario}>{a.mostraCodice}</BottoneInvio>
               </form>
             </div>
 

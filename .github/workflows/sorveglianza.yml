@@ -1,0 +1,32 @@
+# Il sito pubblicato risponde? Ogni mezz'ora, e subito dopo ogni pubblicazione di
+# Cloudflare. Se un controllo fallisce, allarmi.yml apre una segnalazione.
+# GitHub può far partire gli orari con ore di ritardo: per sapere subito di un
+# guasto serve anche un servizio esterno su /api/salute (vedi PUBBLICAZIONE.md).
+
+name: Sorveglianza
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fumo:
+    name: Prova di fumo sul sito pubblicato
+    if: >-
+      github.event_name != 'check_run' ||
+      (github.event.check_run.name == 'Workers Builds: cineforum' &&
+       github.event.check_run.conclusion == 'success' &&
+       github.event.check_run.check_suite.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: node strumenti/prova-fumo.mjs https://cineforum.sassifraga.org

@@ -1,5 +1,6 @@
 import { rimuoviPersonaAction } from "@/app/amministrazione/actions";
 import { bottoneDistruttivo } from "@/components/controlli";
+import { BottoneInvio } from "@/components/InAttesa";
 import type { Persona } from "@/lib/db/amministrazione";
 import { riempi, type Messaggi } from "@/lib/i18n";
 
@@ -22,7 +23,7 @@ export function AdminPersone({ persone, t }: { persone: Persona[]; t: Messaggi }
                 <input type="checkbox" name="conferma" />
                 {a.confermaRimozione}
               </label>
-              <button type="submit" className={bottoneDistruttivo}>{a.rimuovi}</button>
+              <BottoneInvio className={bottoneDistruttivo}>{a.rimuovi}</BottoneInvio>
             </form>
           </li>
         ))}

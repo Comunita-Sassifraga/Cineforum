@@ -31,8 +31,9 @@ export const config = {
   // fetches to install the app (§12 step 13), which belong to no session and
   // must not cost a Supabase call each: `sw.js` is asked for on every visit,
   // and the browser re-checks it on its own besides. Posters (`/locandina/…`)
-  // are public images, cached for a day: no session, no Supabase call.
+  // are public images, cached for a day: no session, no Supabase call. Same for
+  // what search engines read and for the health check.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|sw\\.js|locandina/|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap\\.xml|api/salute|sw\\.js|locandina/|manifest\\.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|woff2?)$).*)",
   ],
 };

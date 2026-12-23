@@ -1,5 +1,6 @@
 import { valutaAction } from "@/app/serata/[id]/actions";
 import { bottonePrimario, campo, notaControllo } from "@/components/controlli";
+import { BottoneInvio } from "@/components/InAttesa";
 import { GIORNI_MODIFICA_VALUTAZIONE, VOTO_MAX, VOTO_MIN } from "@/config/cineforum";
 import { riempi, type Messaggi } from "@/lib/i18n";
 
@@ -21,7 +22,7 @@ export function FormVoto({ serataId, votoAttuale, t }: { serataId: string; votoA
           <option key={v} value={v}>{v}</option>
         ))}
       </select>
-      <button type="submit" className={bottonePrimario}>{t.presenza.pulsanteVoto}</button>
+      <BottoneInvio className={bottonePrimario}>{t.presenza.pulsanteVoto}</BottoneInvio>
     </form>
   );
 }

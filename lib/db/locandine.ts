@@ -8,6 +8,7 @@ import { erroreDb } from "@/lib/db/errore";
 import { clientDiServizio } from "@/lib/db/servizio";
 import { daBase64, inBase64 } from "@/lib/locandine/base64";
 import { cercaIdTmdb, scaricaLocandinaDaTmdb, scaricaLocandinaPerId, type Locandina } from "@/lib/locandine/tmdb";
+import { registraErrore } from "@/lib/registro";
 
 /** Id dei film che hanno già una locandina. */
 export async function filmConLocandina(): Promise<Set<string>> {
@@ -56,7 +57,8 @@ export async function scaricaLocandinaFilm(filmId: string): Promise<boolean> {
       .from("locandine")
       .upsert({ film_id: filmId, tipo: locandina.tipo, dati: inBase64(locandina.dati), scaricata_il: new Date().toISOString() });
     return !error;
-  } catch {
+  } catch (errore) {
+    registraErrore("locandine", errore);
     return false;
   }
 }

@@ -9,6 +9,7 @@ import { NextResponse } from "next/server";
 import { utenteAttuale } from "@/lib/auth/sessione";
 import { mieiDati } from "@/lib/db/diritti";
 import { clientServer } from "@/lib/db/server";
+import { registraErrore } from "@/lib/registro";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,8 @@ export async function GET(richiesta: Request): Promise<Response> {
         "cache-control": "no-store",
       },
     });
-  } catch {
+  } catch (errore) {
+    registraErrore("impostazioni.dati", errore);
     return Response.json({ ok: false }, { status: 500 });
   }
 }

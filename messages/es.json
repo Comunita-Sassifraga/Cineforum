@@ -12,7 +12,8 @@
     "accedi": "Entrar",
     "esci": "Salir",
     "impostazioni": "Ajustes",
-    "logoSito": "Comunità Sassifraga: volver al sitio sassifraga.org"
+    "logoSito": "Comunità Sassifraga: volver al sitio sassifraga.org",
+    "saltaAlContenuto": "Ir al contenido"
   },
   "accesso": {
     "titolo": "Entrar en el Sassifraga Film Club",
@@ -208,5 +209,14 @@
     "disiscrizione": "¿No quieres recibir más estos avisos? Puedes desactivarlos en Ajustes:",
     "firma": "Sassifraga Film Club · Comunità Sassifraga APS",
     "saluto": "Hola,"
+  },
+  "guasti": {
+    "nonTrovataTitolo": "Página no encontrada",
+    "nonTrovataTesto": "Esta dirección no lleva a ninguna página. Quizá el enlace está incompleto o la página ya no existe.",
+    "erroreTitolo": "Algo no ha funcionado",
+    "erroreTesto": "No es culpa tuya. Inténtalo de nuevo en un momento; si vuelve a pasar, escribe a info@sassifraga.org.",
+    "riprova": "Reintentar",
+    "calendario": "Volver al calendario",
+    "codice": "Código del error: {codice}"
   }
 }

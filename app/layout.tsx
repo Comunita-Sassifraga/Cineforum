@@ -6,6 +6,7 @@ import { messaggi } from "@/lib/i18n";
 import { metadatiCondivisione } from "@/lib/anteprima";
 import { RegistraCopiaLocale } from "@/components/RegistraCopiaLocale";
 import { Intestazione } from "@/components/Intestazione";
+import { TestiGuasti } from "@/components/TestiGuasti";
 import { SelettoreLingua } from "@/components/SelettoreLingua";
 import { URL_INFORMATIVA_PRIVACY } from "@/config/limits";
 import { utenteAttuale } from "@/lib/auth/sessione";
@@ -32,9 +33,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang={lingua} className={inclusiveSans.variable}>
       <body className="flex min-h-dvh flex-col">
+        <a href="#contenuto" className="sr-only focus:not-sr-only focus:p-4">{t.intestazione.saltaAlContenuto}</a>
         <RegistraCopiaLocale />
         <Intestazione t={t} connesso={connesso} />
-        <main className="mx-auto w-full max-w-contenuto flex-1 px-4 py-10">{children}</main>
+        <main id="contenuto" tabIndex={-1} className="mx-auto w-full max-w-contenuto flex-1 px-4 py-10">
+          <TestiGuasti testi={t.guasti}>{children}</TestiGuasti>
+        </main>
         <footer className="mx-auto flex w-full max-w-contenuto flex-col gap-4 px-4 pb-8">
           <SelettoreLingua lingua={lingua} />
           <p className="text-nota text-testo-secondario">
